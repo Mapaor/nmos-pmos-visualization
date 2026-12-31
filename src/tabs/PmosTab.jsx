@@ -25,9 +25,15 @@ export default function PmosTab({ gateVoltage, drainVoltage, onGateVoltageChange
             <marker id="pmos-current-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 z" fill="#858b80" /></marker>
             <marker id="pmos-hole-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 z" fill="#d48342" /></marker>
             <marker id="pmos-corner-current-arrow" markerWidth="4" markerHeight="4" refX="3" refY="2" orient="auto"><path d="M0 0 L4 2 L0 4 z" fill="#858b80" /></marker>
+
           </defs>
-          <circle cx="55" cy="420" r="52" className="lamp-bulb circuit-corner-circle" />
-          <g className="circuit-corner-symbol">
+          <circle cx="55" cy="420" r="52" className="lamp-bulb circuit-corner-circle pmos-dimmed" fillOpacity="0.35" strokeOpacity="0.35" />
+          <circle cx="215" cy="420" r="52" className="lamp-bulb circuit-corner-circle" />
+          <line x1="112" y1="420" x2="158" y2="420" className="corner-current-arrow pmos-dimmed" markerEnd="url(#pmos-corner-current-arrow)" />
+          <g className="corner-current-arrow pmos-dimmed" transform="translate(126 397) scale(0.75)">
+            <path d="M16 8h5V3m0 5l-2-2q-3-3-7-3a9 9 0 1 0 9 9" />
+          </g>
+          <g className="circuit-corner-symbol pmos-dimmed">
             <line x1="55" y1="395" x2="55" y2="407" className="corner-terminal-wire" />
             <line x1="55" y1="433" x2="55" y2="445" className="corner-terminal-wire" />
             <line x1="55" y1="407" x2="55" y2="433" className="corner-channel" />
@@ -37,6 +43,17 @@ export default function PmosTab({ gateVoltage, drainVoltage, onGateVoltageChange
             <text x="55" y="456" textAnchor="middle" className="corner-terminal-label">S</text>
             <text x="36" y="423" textAnchor="end" className="corner-terminal-label">G</text>
             <line x1="73" y1="432" x2="73" y2="408" className="corner-current-arrow" markerEnd="url(#pmos-corner-current-arrow)" />
+          </g>
+          <g className="circuit-corner-symbol" transform="translate(160 0)">
+            <line x1="55" y1="395" x2="55" y2="407" className="corner-terminal-wire" />
+            <line x1="55" y1="433" x2="55" y2="445" className="corner-terminal-wire" />
+            <line x1="55" y1="407" x2="55" y2="433" className="corner-channel" />
+            <line x1="38" y1="420" x2="49" y2="420" className="corner-gate-wire" />
+            <line x1="49" y1="407" x2="49" y2="433" className="corner-gate" />
+            <text x="55" y="392" textAnchor="middle" className="corner-terminal-label">S</text>
+            <text x="55" y="456" textAnchor="middle" className="corner-terminal-label">D</text>
+            <text x="36" y="423" textAnchor="end" className="corner-terminal-label">G</text>
+            <line x1="73" y1="408" x2="73" y2="432" className="corner-current-arrow" markerEnd="url(#pmos-corner-current-arrow)" />
           </g>
           <text x="170" y="75" textAnchor="middle" className="particle-part-label">BATTERY</text>
           <text x="130" y="220" textAnchor="end" className="gate-voltage-label">VDS {drainBias < 0 ? '−' : '+'}{Math.round(Math.abs(drainBias) * 100)}%</text>

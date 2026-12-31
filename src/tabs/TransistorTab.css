@@ -84,6 +84,9 @@
 .circuit-corner-circle {
   fill: #fbfbf7;
 }
+.pmos-tab .pmos-dimmed {
+  opacity: 0.35;
+}
 .circuit-corner-symbol {
   opacity: 1;
 }
