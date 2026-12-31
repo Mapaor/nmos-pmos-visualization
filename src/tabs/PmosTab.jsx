@@ -39,7 +39,10 @@ export default function PmosTab({ gateVoltage, drainVoltage, onGateVoltageChange
           <path d="M380 110 H530 V170" className={`particle-wire${conducting ? ' wire-conducting' : ''}`} />
           <path d="M340 72 L332 63 M350 68 V55 M360 72 L368 63" className={`lamp-ray${conducting ? ' ray-visible' : ''}`} style={{ opacity: lampIntensity }} />
           <line x1="530" y1="170" x2="530" y2="250" className={`particle-channel${channelFormed ? ' channel-opened' : ''}`} />
-          <line x1="565" y1="210" x2="610" y2="210" className="gate-control-wire" />
+          <line x1="565" y1="210" x2="610" y2="210" className="gate-control-wire secondary-circuit-wire" />
+          <line x1="425" y1="210" x2="425" y2="350" className="gate-control-wire secondary-circuit-wire" />
+          <line x1="610" y1="210" x2="610" y2="350" className="gate-control-wire secondary-circuit-wire" />
+          <line x1="425" y1="350" x2="610" y2="350" className="gate-control-wire secondary-circuit-wire" />
           <line x1="500" y1="180" x2="500" y2="240" className="particle-gate" />
           <path d="M425 210 H500" className="gate-control-wire" />
           <text x="425" y="185" textAnchor="middle" className="particle-part-label">GATE</text>
