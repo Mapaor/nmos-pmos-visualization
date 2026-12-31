@@ -58,6 +58,7 @@ export default function NmosBasicSimplifiedTab({ gateVoltage, drainVoltage, onGa
             <circle cx="610" cy="240" r="9" fill="#747d72" />
             <text x="610" y="244" textAnchor="middle" fill="#fff" fontSize="13" fontWeight="700">−</text>
           </g>
+          <text x="610" y="270" textAnchor="middle" className="terminal-label">VB</text>
           <line x1="450" y1="210" x2="450" y2="246" className="gate-control-wire secondary-circuit-wire" />
           <g aria-hidden="true">
             <circle cx="450" cy="240" r="9" fill="#747d72" />
@@ -66,7 +67,7 @@ export default function NmosBasicSimplifiedTab({ gateVoltage, drainVoltage, onGa
           <line x1="500" y1="180" x2="500" y2="240" className="particle-gate secondary-circuit-wire" />
           <path d="M450 210 H500" className="gate-control-wire secondary-circuit-wire" />
           <text x="480" y="201" textAnchor="middle" className="particle-part-label">GATE</text>
-          <text x="450" y="270" textAnchor="middle" className="gate-voltage-label">VGB +{Math.round(gateVoltage * 100)}%</text>
+          <text x="450" y="270" textAnchor="middle" className="gate-voltage-label">VG +{Math.round(gateVoltage * 100)}%</text>
           <text x="553" y="210" textAnchor="middle" transform="rotate(-90 553 210)" className="particle-small-label">{channelFormed ? 'INDUCED CHANNEL' : 'NO CHANNEL'}</text>
           <text x="530" y="159" textAnchor="middle" className="terminal-label">DRAIN +</text>
           <text x="530" y="272" textAnchor="middle" className="terminal-label">SOURCE −</text>
@@ -83,7 +84,7 @@ export default function NmosBasicSimplifiedTab({ gateVoltage, drainVoltage, onGa
       <aside className="particle-controls">
         <p className="tutorial-kicker">YOU CONTROL THE GATE</p><h3>Change the electric field.</h3>
         <p>The insulated gate sets up an electric field. That field controls whether a channel exists between source and drain. A separate voltage across source and drain (VDS) pushes electrons through an existing channel. Their illustrative speed rises until VDSsat, then stays constant.</p>
-        <label className="slider-label" htmlFor="nmos-gate-voltage"><span>Gate-to-body voltage · VGB</span><output>+{Math.round(gateVoltage * 100)}%</output></label>
+        <label className="slider-label" htmlFor="nmos-gate-voltage"><span>Gate voltage · VG</span><output>+{Math.round(gateVoltage * 100)}%</output></label>
         <div className={`gate-slider-wrap${channelFormed ? ' threshold-crossed' : ''}`} style={{ '--threshold-position': `${threshold * 100}%` }}><input id="nmos-gate-voltage" type="range" min="0" max="100" value={Math.round(gateVoltage * 100)} onChange={(event) => onGateVoltageChange(Number(event.target.value) / 100)} style={{ '--slider-position': `${gateVoltage * 100}%` }} /><span className="threshold-mark" aria-hidden="true" /><span className="threshold-label">Vₜ</span></div>
         <div className="slider-ends"><span>0%</span><span>100%</span></div><p className="threshold-explainer">Vₜ marks the approximate point where a conducting channel starts to form.</p>
         <label className="slider-label second-slider-label" htmlFor="nmos-drain-voltage"><span>Drain-to-source voltage · VDS = VD − VS</span><output>{drainVoltage > 0 ? '+' : ''}{Math.round(drainVoltage * 100)}%</output></label>
@@ -94,6 +95,6 @@ export default function NmosBasicSimplifiedTab({ gateVoltage, drainVoltage, onGa
         <p className="accuracy-note">Electrons move source → drain through the channel. Carriers do not cross the insulated gate. Motion is illustrative, not a device-level simulation.</p>
       </aside>
     </div>
-    <div className="particle-footnote"><span>VGB CONTROLS THE CHANNEL · VDS DRIVES CURRENT</span><span>NO ELECTRONS CROSS THE INSULATED GATE</span></div>
+    <div className="particle-footnote"><span>VG CONTROLS THE CHANNEL · VDS DRIVES CURRENT</span><span>NO ELECTRONS CROSS THE INSULATED GATE</span></div>
   </section>;
 }
