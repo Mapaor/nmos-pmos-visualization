@@ -4,6 +4,8 @@ import './style.css';
 import NmosBasicTab from './tabs/NmosBasicTab';
 import NmosBasicGndTab from './tabs/NmosBasicGndTab';
 import NmosBasicSimplifiedTab from './tabs/NmosBasicSimplifiedTab';
+import NmosConnectedSimplifiedTab from './tabs/NmosConnectedSimplifiedTab';
+import NmosConnectedSimplifiedGndTab from './tabs/NmosConnectedSimplifiedGndTab';
 import NmosBasicSimplifiedGndTab from './tabs/NmosBasicSimplifiedGndTab';
 import NmosConnectedTab from './tabs/NmosConnectedTab';
 import NmosRealTab from './tabs/NmosRealTab';
@@ -11,6 +13,8 @@ import NmosRealGndTab from './tabs/NmosRealGndTab';
 import PmosBasicTab from './tabs/PmosBasicTab';
 import PmosBasicGndTab from './tabs/PmosBasicGndTab';
 import PmosBasicSimplifiedTab from './tabs/PmosBasicSimplifiedTab';
+import PmosConnectedSimplifiedTab from './tabs/PmosConnectedSimplifiedTab';
+import PmosConnectedSimplifiedGndTab from './tabs/PmosConnectedSimplifiedGndTab';
 import PmosBasicSimplifiedGndTab from './tabs/PmosBasicSimplifiedGndTab';
 import PmosConnectedTab from './tabs/PmosConnectedTab';
 import PmosRealTab from './tabs/PmosRealTab';
@@ -31,6 +35,8 @@ const nmosViews = {
   'basic-simplified': NmosBasicSimplifiedTab,
   'basic-simplified-gnd': NmosBasicSimplifiedGndTab,
   connected: NmosConnectedTab,
+  'connected-simplified': NmosConnectedSimplifiedTab,
+    'connected-simplified-gnd': NmosConnectedSimplifiedGndTab,
   real: NmosRealTab,
   'real-gnd': NmosRealGndTab,
 };
@@ -40,6 +46,8 @@ const pmosViews = {
   'basic-simplified': PmosBasicSimplifiedTab,
   'basic-simplified-gnd': PmosBasicSimplifiedGndTab,
   connected: PmosConnectedTab,
+  'connected-simplified': PmosConnectedSimplifiedTab,
+    'connected-simplified-gnd': PmosConnectedSimplifiedGndTab,
   real: PmosRealTab,
   'real-gnd': PmosRealGndTab,
 };
@@ -60,7 +68,11 @@ const transistorGroups = [
     id: 'connected',
     name: 'Connected',
     defaultView: 'connected',
-    views: [{ id: 'connected', name: 'Normal' }],
+    views: [
+      { id: 'connected', name: 'Normal' },
+      { id: 'connected-simplified', name: 'Simplified' },
+      { id: 'connected-simplified-gnd', name: 'Simplified+GND' },
+    ],
   },
   {
     id: 'real',
