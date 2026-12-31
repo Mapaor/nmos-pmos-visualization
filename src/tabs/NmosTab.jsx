@@ -50,7 +50,7 @@ export default function NmosTab({ gateVoltage, drainVoltage, onGateVoltageChange
           <line x1="500" y1="180" x2="500" y2="240" className="particle-gate secondary-circuit-wire" />
           <path d="M450 210 H500" className="gate-control-wire secondary-circuit-wire" />
           <text x="450" y="185" textAnchor="middle" className="particle-part-label">GATE</text>
-          <text x="450" y="246" textAnchor="middle" className="gate-voltage-label">VGS +{Math.round(gateVoltage * 100)}%</text>
+          <text x="530" y="380" textAnchor="middle" className="gate-voltage-label">VGS +{Math.round(gateVoltage * 100)}%</text>
           <text x="553" y="210" textAnchor="middle" transform="rotate(-90 553 210)" className="particle-small-label">{channelFormed ? 'INDUCED CHANNEL' : 'NO CHANNEL'}</text>
           <text x="530" y="159" textAnchor="middle" className="terminal-label">DRAIN +</text>
           <text x="530" y="272" textAnchor="middle" className="terminal-label">SOURCE −</text>

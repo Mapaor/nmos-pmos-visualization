@@ -51,17 +51,17 @@ export default function PmosTab({ gateVoltage, drainVoltage, onGateVoltageChange
           <line x1="500" y1="180" x2="500" y2="240" className="particle-gate secondary-circuit-wire" />
           <path d="M450 210 H500" className="gate-control-wire secondary-circuit-wire" />
           <text x="450" y="185" textAnchor="middle" className="particle-part-label">GATE</text>
-          <text x="450" y="246" textAnchor="middle" className="gate-voltage-label">VGS −{Math.round(gateVoltage * 100)}%</text>
+          <text x="530" y="380" textAnchor="middle" className="gate-voltage-label">VGS −{Math.round(gateVoltage * 100)}%</text>
           <text x="553" y="210" textAnchor="middle" transform="rotate(-90 553 210)" className="particle-small-label">{channelFormed ? 'INDUCED CHANNEL' : 'NO CHANNEL'}</text>
           <text x="530" y="159" textAnchor="middle" className="terminal-label">DRAIN −</text>
           <text x="530" y="272" textAnchor="middle" className="terminal-label">SOURCE +</text>
           <path d="M565 180 V240" className="field-indicator" />
           <text x="575" y="205" className="field-label">SUBSTRATE</text>
           {carriers.map((particle, index) => <circle key={index} cx={particle.x} cy={particle.y} r="4.5" className="hole-particle" style={{ opacity: conducting ? particle.edgeOpacity : 0 }} />)}
-          <line x1="470" y1="403" x2="570" y2="403" className="current-direction" markerEnd="url(#pmos-current-arrow)" />
-          <text x="363" y="407" textAnchor="end" className="current-label">CONVENTIONAL CURRENT · S → D</text>
-          <line x1="570" y1="438" x2="470" y2="438" className="hole-direction" markerEnd="url(#pmos-hole-arrow)" />
-          <text x="580" y="442" className="hole-label">HOLES · S → D</text>
+          <line x1="675" y1="405" x2="675" y2="355" className="current-direction" markerEnd="url(#pmos-current-arrow)" />
+          <text x="650" y="380" textAnchor="middle" transform="rotate(-90 650 380)" className="current-label">CONVENTIONAL CURRENT · S → D</text>
+          <line x1="725" y1="405" x2="725" y2="355" className="hole-direction" markerEnd="url(#pmos-hole-arrow)" />
+          <text x="700" y="380" textAnchor="middle" transform="rotate(-90 700 380)" className="hole-label">HOLES · S → D</text>
         </svg>
         <div className="particle-status"><span className={`state-led${conducting ? ' led-on' : ''}`} /><strong>{conducting ? `CHANNEL + VDS − · CURRENT FLOWS` : channelFormed ? 'CHANNEL EXISTS · VDS IS ZERO' : 'NO INDUCED CHANNEL'}</strong><span>{conducting ? 'holes move source → drain' : channelFormed ? 'no source-to-drain push, so no current' : 'gate field has not formed a channel'}</span></div>
       </div>
@@ -69,10 +69,10 @@ export default function PmosTab({ gateVoltage, drainVoltage, onGateVoltageChange
         <p className="tutorial-kicker">YOU CONTROL THE GATE</p><h3>Change the electric field.</h3>
         <p>The insulated gate sets up an electric field. A sufficiently negative gate-to-source voltage forms a PMOS channel. A separate voltage across source and drain (VDS) pushes holes through that channel.</p>
         <label className="slider-label" htmlFor="pmos-gate-voltage"><span>Gate-to-source voltage · VGS</span><output>−{Math.round(gateVoltage * 100)}%</output></label>
-        <div className={`gate-slider-wrap reverse-gate-slider${channelFormed ? ' threshold-crossed' : ''}`} style={{ '--threshold-position': `${threshold * 100}%` }}><input id="pmos-gate-voltage" type="range" min="0" max="100" value={Math.round(gateVoltage * 100)} onChange={(event) => onGateVoltageChange(Number(event.target.value) / 100)} style={{ '--slider-position': `${gateVoltage * 100}%` }} /><span className="threshold-mark" aria-hidden="true" /><span className="threshold-label">Vₜ</span></div>
+        <div className={`gate-slider-wrap reverse-gate-slider${channelFormed ? ' threshold-crossed' : ''}`} style={{ '--threshold-position': `${threshold * 100}%` }}><input id="pmos-gate-voltage" type="range" min="0" max="100" value={Math.round(gateVoltage * 100)} onChange={(event) => onGateVoltageChange(Number(event.target.value) / 100)} style={{ '--slider-position': `${gateVoltage * 100}%`, '--slider-thumb-color': gateVoltage > 0 ? '#75bb55' : '#aeb3a9' }} /><span className="threshold-mark" aria-hidden="true" /><span className="threshold-label">Vₜ</span></div>
         <div className="slider-ends reverse-slider-ends"><span>−100%</span><span>0%</span></div><p className="threshold-explainer">Vₜ marks the approximate point where a conducting channel starts to form.</p>
         <label className="slider-label second-slider-label" htmlFor="pmos-drain-voltage"><span>Drain-to-source voltage · VDS = VD − VS</span><output>{signedDrainVoltage < 0 ? '−' : ''}{Math.round(Math.abs(signedDrainVoltage) * 100)}%</output></label>
-        <input id="pmos-drain-voltage" type="range" min="0" max="100" value={Math.round(drainVoltage * 100)} onChange={(event) => onDrainVoltageChange(Number(event.target.value) / 100)} style={{ '--slider-position': `${drainVoltage * 100}%` }} className="reverse-drain-slider" />
+        <input id="pmos-drain-voltage" type="range" min="0" max="100" value={Math.round(drainVoltage * 100)} onChange={(event) => onDrainVoltageChange(Number(event.target.value) / 100)} style={{ '--slider-position': `${drainVoltage * 100}%`, '--slider-thumb-color': drainVoltage > 0 ? '#75bb55' : '#aeb3a9' }} className="reverse-drain-slider" />
         <div className="slider-ends reverse-slider-ends"><span>−100% VDS</span><span>0 VDS</span></div>
         <div className="physical-rule"><span className="rule-glyph">{conducting ? '↔' : channelFormed ? '∥' : '⊣'}</span><p><strong>{conducting ? 'Channel exists and VDS drives current.' : channelFormed ? 'Channel exists, but VDS is zero.' : 'Gate field has not formed a channel.'}</strong><small>PMOS channel forms as VGS becomes sufficiently negative relative to its source.</small></p></div>
         <div className="flow-key"><span><i className="hole-swatch" />Holes (+)</span><span><i className="current-swatch" />Conventional current (+)</span></div>

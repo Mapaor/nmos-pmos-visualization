@@ -264,19 +264,20 @@
   appearance: none;
   border: 2px solid #fff;
   border-radius: 50%;
-  background: #75bb55;
-  box-shadow: 0 0 0 1px #75bb55;
+  background: var(--slider-thumb-color, #75bb55);
+  box-shadow: 0 0 0 1px var(--slider-thumb-color, #75bb55);
 }
 .particle-controls input[type="range"]::-moz-range-thumb {
   width: 11px;
   height: 11px;
   border: 2px solid #fff;
   border-radius: 50%;
-  background: #75bb55;
-  box-shadow: 0 0 0 1px #75bb55;
+  background: var(--slider-thumb-color, #75bb55);
+  box-shadow: 0 0 0 1px var(--slider-thumb-color, #75bb55);
 }
 .reverse-gate-slider input[type="range"],
-.reverse-drain-slider {
+.particle-controls input[type="range"].reverse-drain-slider {
+  direction: rtl;
   background: linear-gradient(
     to left,
     #8bd66a var(--slider-position, 0%),

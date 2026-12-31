@@ -31,7 +31,7 @@ function App() {
   const [activeTab, setActiveTab] = useState('nmos');
   const [nmosGateVoltage, setNmosGateVoltage] = useState(0.2);
   const [nmosDrainVoltage, setNmosDrainVoltage] = useState(0);
-  const [pmosGateVoltage, setPmosGateVoltage] = useState(0.2);
+  const [pmosGateVoltage, setPmosGateVoltage] = useState(0);
   const [pmosDrainVoltage, setPmosDrainVoltage] = useState(0);
   const [inputA, setInputA] = useState(0);
   const [inputB, setInputB] = useState(0);
