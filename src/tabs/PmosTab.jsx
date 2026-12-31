@@ -2,18 +2,19 @@ import React from 'react';
 import './TransistorTab.css';
 
 const threshold = 0.52;
+const drainSaturation = 0.6;
 
 export default function PmosTab({ gateVoltage, drainVoltage, onGateVoltageChange, onDrainVoltageChange, useCarrierPositions }) {
   const channelFormed = gateVoltage > threshold;
   const drainBias = -drainVoltage;
   const conducting = channelFormed && Math.abs(drainBias) > 0.05;
   const signedDrainVoltage = drainBias;
-  const carriers = useCarrierPositions(conducting, 1, 5, Math.abs(drainBias)).map((position) => ({
+  const carriers = useCarrierPositions(conducting, 1, 5, Math.min(Math.abs(drainBias), drainSaturation)).map((position) => ({
     x: 530,
     y: 258 - position * 96,
     edgeOpacity: Math.max(0, Math.min(1, position / 0.2, (1 - position) / 0.2)),
   }));
-  const lampIntensity = conducting ? 0.12 + 0.88 * Math.min(1, Math.max(0, (Math.abs(drainBias) - 0.05) / (0.6 - 0.05))) ** 1.8 : 0;
+  const lampIntensity = conducting ? 0.3 + 0.7 * Math.min(1, Math.max(0, (Math.abs(drainBias) - 0.05) / (drainSaturation - 0.05))) ** 1.8 : 0;
 
   return <section className="particle-lesson pmos-tab">
     <div className="particle-heading"><div><p className="tutorial-kicker">P-CHANNEL MOSFET · PHYSICAL PICTURE</p><h2>PMOS: build a channel</h2><p>Increase the negative gate-to-source voltage and watch the path appear.</p></div><span className="particle-step">ONE TRANSISTOR</span></div>
@@ -25,6 +26,7 @@ export default function PmosTab({ gateVoltage, drainVoltage, onGateVoltageChange
             <marker id="pmos-hole-arrow" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 z" fill="#d48342" /></marker>
           </defs>
           <text x="170" y="75" textAnchor="middle" className="particle-part-label">BATTERY</text>
+          <text x="130" y="220" textAnchor="end" className="gate-voltage-label">VDS {drainBias < 0 ? '−' : '+'}{Math.round(Math.abs(drainBias) * 100)}%</text>
           <text x="350" y="75" textAnchor="middle" className="particle-part-label">LAMP</text>
           <path d="M170 195 V110 H320" className={`particle-wire${conducting ? ' wire-conducting' : ''}`} />
           <path d="M530 250 V310 H170 V235" className={`particle-wire${conducting ? ' wire-conducting' : ''}`} />
@@ -37,11 +39,13 @@ export default function PmosTab({ gateVoltage, drainVoltage, onGateVoltageChange
           <line x1="362" y1="110" x2="380" y2="110" className={`particle-wire${conducting ? ' wire-conducting' : ''}`} />
           <path d="M338 110 L344 102 L350 118 L356 102 L362 110" className={`lamp-filament${conducting ? ' filament-on' : ''}`} />
           <path d="M380 110 H530 V170" className={`particle-wire${conducting ? ' wire-conducting' : ''}`} />
-          <path d="M340 72 L332 63 M350 68 V55 M360 72 L368 63" className={`lamp-ray${conducting ? ' ray-visible' : ''}`} style={{ opacity: lampIntensity }} />
+
           <line x1="530" y1="170" x2="530" y2="250" className={`particle-channel${channelFormed ? ' channel-opened' : ''}`} />
           <line x1="565" y1="210" x2="610" y2="210" className="gate-control-wire secondary-circuit-wire" />
           <line x1="450" y1="210" x2="450" y2="350" className="gate-control-wire secondary-circuit-wire" />
-          <line x1="610" y1="210" x2="610" y2="350" className="gate-control-wire secondary-circuit-wire" />
+          <line x1="610" y1="210" x2="610" y2="240" className="gate-control-wire secondary-circuit-wire" />
+          <line x1="610" y1="320" x2="610" y2="350" className="gate-control-wire secondary-circuit-wire" />
+                    <path d="M602 240 H618 M605 245 H615 M608 250 H612 M602 320 H618 M605 315 H615 M608 310 H612" className="gate-control-wire secondary-circuit-wire" />
           <line x1="450" y1="350" x2="520" y2="350" className="gate-control-wire secondary-circuit-wire" />
           <line x1="540" y1="350" x2="610" y2="350" className="gate-control-wire secondary-circuit-wire" />
           <line x1="520" y1="342" x2="520" y2="358" className="battery-terminal short secondary-circuit-wire" />
@@ -50,13 +54,13 @@ export default function PmosTab({ gateVoltage, drainVoltage, onGateVoltageChange
           <text x="540" y="334" textAnchor="middle" className="battery-polarity secondary-circuit-wire">+</text>
           <line x1="500" y1="180" x2="500" y2="240" className="particle-gate secondary-circuit-wire" />
           <path d="M450 210 H500" className="gate-control-wire secondary-circuit-wire" />
-          <text x="450" y="185" textAnchor="middle" className="particle-part-label">GATE</text>
+          <text x="480" y="201" textAnchor="middle" className="particle-part-label">GATE</text>
           <text x="530" y="380" textAnchor="middle" className="gate-voltage-label">VGS −{Math.round(gateVoltage * 100)}%</text>
           <text x="553" y="210" textAnchor="middle" transform="rotate(-90 553 210)" className="particle-small-label">{channelFormed ? 'INDUCED CHANNEL' : 'NO CHANNEL'}</text>
           <text x="530" y="159" textAnchor="middle" className="terminal-label">DRAIN −</text>
           <text x="530" y="272" textAnchor="middle" className="terminal-label">SOURCE +</text>
           <path d="M565 180 V240" className="field-indicator" />
-          <text x="575" y="205" className="field-label">SUBSTRATE</text>
+          <text x="575" y="201" className="field-label">SUBSTRATE</text>
           {carriers.map((particle, index) => <circle key={index} cx={particle.x} cy={particle.y} r="4.5" className="hole-particle" style={{ opacity: conducting ? particle.edgeOpacity : 0 }} />)}
           <line x1="590" y1="165" x2="590" y2="128" className="current-direction" markerEnd="url(#pmos-current-arrow)" />
           <line x1="610" y1="165" x2="610" y2="128" className="hole-direction" markerEnd="url(#pmos-hole-arrow)" />
@@ -72,7 +76,7 @@ export default function PmosTab({ gateVoltage, drainVoltage, onGateVoltageChange
         <div className={`gate-slider-wrap reverse-gate-slider${channelFormed ? ' threshold-crossed' : ''}`} style={{ '--threshold-position': `${threshold * 100}%` }}><input id="pmos-gate-voltage" type="range" min="0" max="100" value={Math.round(gateVoltage * 100)} onChange={(event) => onGateVoltageChange(Number(event.target.value) / 100)} style={{ '--slider-position': `${gateVoltage * 100}%`, '--slider-thumb-color': gateVoltage > 0 ? '#75bb55' : '#aeb3a9' }} /><span className="threshold-mark" aria-hidden="true" /><span className="threshold-label">Vₜ</span></div>
         <div className="slider-ends reverse-slider-ends"><span>−100%</span><span>0%</span></div><p className="threshold-explainer">Vₜ marks the approximate point where a conducting channel starts to form.</p>
         <label className="slider-label second-slider-label" htmlFor="pmos-drain-voltage"><span>Drain-to-source voltage · VDS = VD − VS</span><output>{signedDrainVoltage < 0 ? '−' : ''}{Math.round(Math.abs(signedDrainVoltage) * 100)}%</output></label>
-        <div className="drain-slider-wrap reverse-drain-slider-wrap" style={{ '--saturation-position': '40%' }}><input id="pmos-drain-voltage" type="range" min="0" max="100" value={Math.round(drainVoltage * 100)} onChange={(event) => onDrainVoltageChange(Number(event.target.value) / 100)} style={{ '--slider-position': `${drainVoltage * 100}%`, '--slider-thumb-color': drainVoltage > 0 ? '#75bb55' : '#aeb3a9' }} className="reverse-drain-slider" /><span className="saturation-mark" aria-hidden="true" /><span className="saturation-label">V<sub>DSsat</sub></span></div>
+        <div className="drain-slider-wrap reverse-drain-slider-wrap" style={{ '--saturation-position': `${drainSaturation * 100}%` }}><input id="pmos-drain-voltage" type="range" min="0" max="100" value={Math.round(drainVoltage * 100)} onChange={(event) => onDrainVoltageChange(Number(event.target.value) / 100)} style={{ '--slider-position': `${drainVoltage * 100}%`, '--slider-thumb-color': drainVoltage > 0 ? '#75bb55' : '#aeb3a9' }} className="reverse-drain-slider" /><span className="saturation-mark" aria-hidden="true" /><span className="saturation-label">V<sub>DSsat</sub></span></div>
         <div className="slider-ends reverse-slider-ends"><span>−100% VDS</span><span>0 VDS</span></div>
         <div className="physical-rule"><span className="rule-glyph">{conducting ? '↔' : channelFormed ? '∥' : '⊣'}</span><p><strong>{conducting ? 'Channel exists and VDS drives current.' : channelFormed ? 'Channel exists, but VDS is zero.' : 'Gate field has not formed a channel.'}</strong><small>PMOS channel forms as VGS becomes sufficiently negative relative to its source.</small></p></div>
         <div className="flow-key"><span><i className="hole-swatch" />Holes (+)</span><span><i className="current-swatch" />Conventional current (+)</span></div>

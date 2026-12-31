@@ -12,7 +12,7 @@ export default function NmosTab({ gateVoltage, drainVoltage, onGateVoltageChange
     y: 258 - position * 96,
     edgeOpacity: Math.max(0, Math.min(1, position / 0.2, (1 - position) / 0.2)),
   }));
-  const lampIntensity = conducting ? 0.12 + 0.88 * Math.min(1, Math.max(0, (drainVoltage - 0.05) / (0.6 - 0.05))) ** 1.8 : 0;
+  const lampIntensity = conducting ? 0.3 + 0.7 * Math.min(1, Math.max(0, (drainVoltage - 0.05) / (0.6 - 0.05))) ** 1.8 : 0;
 
   return <section className="particle-lesson nmos-tab">
     <div className="particle-heading"><div><p className="tutorial-kicker">N-CHANNEL MOSFET · PHYSICAL PICTURE</p><h2>NMOS: build a channel</h2><p>Raise the gate control and watch the path appear.</p></div><span className="particle-step">ONE TRANSISTOR</span></div>
@@ -24,6 +24,7 @@ export default function NmosTab({ gateVoltage, drainVoltage, onGateVoltageChange
             <marker id="nmos-electron-arrow" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 z" fill="#548fdf" /></marker>
           </defs>
           <text x="170" y="75" textAnchor="middle" className="particle-part-label">BATTERY</text>
+          <text x="130" y="220" textAnchor="end" className="gate-voltage-label">VDS +{Math.round(drainVoltage * 100)}%</text>
           <text x="350" y="75" textAnchor="middle" className="particle-part-label">LAMP</text>
           <path d="M170 195 V110 H320" className={`particle-wire${conducting ? ' wire-conducting' : ''}`} />
           <path d="M530 250 V310 H170 V235" className={`particle-wire${conducting ? ' wire-conducting' : ''}`} />
@@ -36,11 +37,13 @@ export default function NmosTab({ gateVoltage, drainVoltage, onGateVoltageChange
           <line x1="362" y1="110" x2="380" y2="110" className={`particle-wire${conducting ? ' wire-conducting' : ''}`} />
           <path d="M338 110 L344 102 L350 118 L356 102 L362 110" className={`lamp-filament${conducting ? ' filament-on' : ''}`} />
           <path d="M380 110 H530 V170" className={`particle-wire${conducting ? ' wire-conducting' : ''}`} />
-          <path d="M340 72 L332 63 M350 68 V55 M360 72 L368 63" className={`lamp-ray${conducting ? ' ray-visible' : ''}`} style={{ opacity: lampIntensity }} />
+
           <line x1="530" y1="170" x2="530" y2="250" className={`particle-channel${channelFormed ? ' channel-opened' : ''}`} />
           <line x1="565" y1="210" x2="610" y2="210" className="gate-control-wire secondary-circuit-wire" />
           <line x1="450" y1="210" x2="450" y2="350" className="gate-control-wire secondary-circuit-wire" />
-          <line x1="610" y1="210" x2="610" y2="350" className="gate-control-wire secondary-circuit-wire" />
+          <line x1="610" y1="210" x2="610" y2="240" className="gate-control-wire secondary-circuit-wire" />
+          <line x1="610" y1="320" x2="610" y2="350" className="gate-control-wire secondary-circuit-wire" />
+                    <path d="M602 240 H618 M605 245 H615 M608 250 H612 M602 320 H618 M605 315 H615 M608 310 H612" className="gate-control-wire secondary-circuit-wire" />
           <line x1="450" y1="350" x2="520" y2="350" className="gate-control-wire secondary-circuit-wire" />
           <line x1="540" y1="350" x2="610" y2="350" className="gate-control-wire secondary-circuit-wire" />
           <line x1="520" y1="338" x2="520" y2="362" className="battery-terminal secondary-circuit-wire" />
@@ -49,13 +52,13 @@ export default function NmosTab({ gateVoltage, drainVoltage, onGateVoltageChange
           <text x="540" y="334" textAnchor="middle" className="battery-polarity secondary-circuit-wire">−</text>
           <line x1="500" y1="180" x2="500" y2="240" className="particle-gate secondary-circuit-wire" />
           <path d="M450 210 H500" className="gate-control-wire secondary-circuit-wire" />
-          <text x="450" y="185" textAnchor="middle" className="particle-part-label">GATE</text>
+          <text x="480" y="201" textAnchor="middle" className="particle-part-label">GATE</text>
           <text x="530" y="380" textAnchor="middle" className="gate-voltage-label">VGS +{Math.round(gateVoltage * 100)}%</text>
           <text x="553" y="210" textAnchor="middle" transform="rotate(-90 553 210)" className="particle-small-label">{channelFormed ? 'INDUCED CHANNEL' : 'NO CHANNEL'}</text>
           <text x="530" y="159" textAnchor="middle" className="terminal-label">DRAIN +</text>
           <text x="530" y="272" textAnchor="middle" className="terminal-label">SOURCE −</text>
           <path d="M565 180 V240" className="field-indicator" />
-          <text x="575" y="205" className="field-label">SUBSTRATE</text>
+          <text x="575" y="201" className="field-label">SUBSTRATE</text>
           {carriers.map((particle, index) => <circle key={index} cx={particle.x} cy={particle.y} r="4.5" className="electron-particle" style={{ opacity: conducting ? particle.edgeOpacity : 0 }} />)}
           <line x1="590" y1="128" x2="590" y2="165" className="current-direction" markerEnd="url(#nmos-current-arrow)" />
           <line x1="610" y1="165" x2="610" y2="128" className="electron-direction" markerEnd="url(#nmos-electron-arrow)" />
