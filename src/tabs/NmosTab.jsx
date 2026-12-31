@@ -38,6 +38,7 @@ export default function NmosTab({ gateVoltage, drainVoltage, onGateVoltageChange
           <path d="M380 110 H530 V170" className={`particle-wire${conducting ? ' wire-conducting' : ''}`} />
           <path d="M340 72 L332 63 M350 68 V55 M360 72 L368 63" className={`lamp-ray${conducting ? ' ray-visible' : ''}`} style={{ opacity: lampIntensity }} />
           <line x1="530" y1="170" x2="530" y2="250" className={`particle-channel${channelFormed ? ' channel-opened' : ''}`} />
+          <line x1="565" y1="210" x2="610" y2="210" className="gate-control-wire" />
           <line x1="500" y1="180" x2="500" y2="240" className="particle-gate" />
           <path d="M425 210 H500" className="gate-control-wire" />
           <text x="425" y="185" textAnchor="middle" className="particle-part-label">GATE</text>
@@ -45,8 +46,8 @@ export default function NmosTab({ gateVoltage, drainVoltage, onGateVoltageChange
           <text x="553" y="210" textAnchor="middle" transform="rotate(-90 553 210)" className="particle-small-label">{channelFormed ? 'INDUCED CHANNEL' : 'NO CHANNEL'}</text>
           <text x="530" y="159" textAnchor="middle" className="terminal-label">DRAIN +</text>
           <text x="530" y="272" textAnchor="middle" className="terminal-label">SOURCE −</text>
-          <path d="M565 171 V249" className={`field-indicator${channelFormed ? ' field-active' : ''}`} />
-          <text x="575" y="214" className="field-label">SUBSTRATE</text>
+          <path d="M565 180 V240" className="field-indicator" />
+          <text x="575" y="205" className="field-label">SUBSTRATE</text>
           {carriers.map((particle, index) => <circle key={index} cx={particle.x} cy={particle.y} r="4.5" className="electron-particle" style={{ opacity: conducting ? particle.edgeOpacity : 0 }} />)}
           <line x1="570" y1="403" x2="470" y2="403" className="current-direction" markerEnd="url(#nmos-current-arrow)" />
           <text x="363" y="407" textAnchor="end" className="current-label">CONVENTIONAL CURRENT · D → S</text>
