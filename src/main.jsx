@@ -70,10 +70,10 @@ const transistorGroups = [
     defaultView: 'connected',
     views: [
       { id: 'connected', name: 'Normal' },
-      { id: 'connected-simplified', name: 'Simplified' },
-      { id: 'connected-simplified-gnd', name: 'Simplified+GND' },
       { id: 'real', name: 'Equivalent' },
       { id: 'real-gnd', name: 'Equivalent+GND' },
+      { id: 'connected-simplified', name: 'Simplified' },
+      { id: 'connected-simplified-gnd', name: 'Simplified+GND' },
     ],
   },
 ];
