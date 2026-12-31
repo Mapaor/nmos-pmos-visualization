@@ -126,6 +126,9 @@
   stroke: #747d72;
   stroke-width: 2;
 }
+.secondary-circuit-wire {
+  opacity: 0.45;
+}
 .gate-voltage-label {
   fill: #535c51;
 }
