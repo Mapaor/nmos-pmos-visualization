@@ -72,13 +72,6 @@ const transistorGroups = [
       { id: 'connected', name: 'Normal' },
       { id: 'connected-simplified', name: 'Simplified' },
       { id: 'connected-simplified-gnd', name: 'Simplified+GND' },
-    ],
-  },
-  {
-    id: 'real',
-    name: 'Equivalent',
-    defaultView: 'real',
-    views: [
       { id: 'real', name: 'Equivalent' },
       { id: 'real-gnd', name: 'Equivalent+GND' },
     ],
