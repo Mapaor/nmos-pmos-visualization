@@ -54,12 +54,14 @@ export default function NmosBasicSimplifiedTab({ gateVoltage, drainVoltage, onGa
           <line x1="530" y1="170" x2="530" y2="250" className={`particle-channel${channelFormed ? ' channel-opened' : ''}`} />
           <line x1="565" y1="210" x2="610" y2="210" className="gate-control-wire secondary-circuit-wire" />
           <line x1="610" y1="210" x2="610" y2="240" className="gate-control-wire secondary-circuit-wire" />
-
-          <path d="M602 240 H618 M605 245 H615 M608 250 H612" className="gate-control-wire secondary-circuit-wire" />
+          <g aria-hidden="true">
+            <circle cx="610" cy="240" r="9" fill="#747d72" />
+            <text x="610" y="244" textAnchor="middle" fill="#fff" fontSize="13" fontWeight="700">−</text>
+          </g>
           <line x1="450" y1="210" x2="450" y2="246" className="gate-control-wire secondary-circuit-wire" />
           <g aria-hidden="true">
-            <circle cx="450" cy="246" r="9" fill="#747d72" />
-            <text x="450" y="251" textAnchor="middle" fill="#fff" fontSize="13" fontWeight="700">+</text>
+            <circle cx="450" cy="240" r="9" fill="#747d72" />
+            <text x="450" y="245" textAnchor="middle" fill="#fff" fontSize="13" fontWeight="700">+</text>
           </g>
           <line x1="500" y1="180" x2="500" y2="240" className="particle-gate secondary-circuit-wire" />
           <path d="M450 210 H500" className="gate-control-wire secondary-circuit-wire" />

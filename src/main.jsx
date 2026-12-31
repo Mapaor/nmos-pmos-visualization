@@ -4,12 +4,14 @@ import './style.css';
 import NmosBasicTab from './tabs/NmosBasicTab';
 import NmosBasicGndTab from './tabs/NmosBasicGndTab';
 import NmosBasicSimplifiedTab from './tabs/NmosBasicSimplifiedTab';
+import NmosBasicSimplifiedGndTab from './tabs/NmosBasicSimplifiedGndTab';
 import NmosConnectedTab from './tabs/NmosConnectedTab';
 import NmosRealTab from './tabs/NmosRealTab';
 import NmosRealGndTab from './tabs/NmosRealGndTab';
 import PmosBasicTab from './tabs/PmosBasicTab';
 import PmosBasicGndTab from './tabs/PmosBasicGndTab';
 import PmosBasicSimplifiedTab from './tabs/PmosBasicSimplifiedTab';
+import PmosBasicSimplifiedGndTab from './tabs/PmosBasicSimplifiedGndTab';
 import PmosConnectedTab from './tabs/PmosConnectedTab';
 import PmosRealTab from './tabs/PmosRealTab';
 import PmosRealGndTab from './tabs/PmosRealGndTab';
@@ -27,6 +29,7 @@ const nmosViews = {
   basic: NmosBasicTab,
   'basic-gnd': NmosBasicGndTab,
   'basic-simplified': NmosBasicSimplifiedTab,
+  'basic-simplified-gnd': NmosBasicSimplifiedGndTab,
   connected: NmosConnectedTab,
   real: NmosRealTab,
   'real-gnd': NmosRealGndTab,
@@ -35,6 +38,7 @@ const pmosViews = {
   basic: PmosBasicTab,
   'basic-gnd': PmosBasicGndTab,
   'basic-simplified': PmosBasicSimplifiedTab,
+  'basic-simplified-gnd': PmosBasicSimplifiedGndTab,
   connected: PmosConnectedTab,
   real: PmosRealTab,
   'real-gnd': PmosRealGndTab,
@@ -134,6 +138,15 @@ function App() {
             onClick={() => setTransistorView('basic-simplified')}
           >
             Basic Simplified
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={transistorView === 'basic-simplified-gnd'}
+            className={transistorView === 'basic-simplified-gnd' ? 'concept-active' : ''}
+            onClick={() => setTransistorView('basic-simplified-gnd')}
+          >
+            Basic Simplified + GND
           </button>
           <button
             type="button"
