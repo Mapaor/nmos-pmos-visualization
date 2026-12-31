@@ -60,8 +60,8 @@ export default function PmosConnectedSimplifiedGndTab({ gateVoltage, drainVoltag
           <text x="350" y="75" textAnchor="middle" className="particle-part-label">LAMP</text>
           <path d="M170 195 V110 H320" className={`particle-wire${conducting ? ' wire-conducting' : ''}`} />
           <path d="M530 250 V310 H170 V235" className={`particle-wire${conducting ? ' wire-conducting' : ''}`} />
-          <line x1="530" y1="250" x2="530" y2="260" className="gate-control-wire secondary-circuit-wire" style={{ visibility: 'hidden' }} />
-          <line x1="530" y1="260" x2="610" y2="260" className="gate-control-wire secondary-circuit-wire" />
+          <line x1="530" y1="260" x2="575" y2="260" className="gate-control-wire secondary-circuit-wire" />
+          <path d="M575 252 V268 M580 255 V265 M585 258 V262" className="gate-control-wire secondary-circuit-wire" />
           <line x1="153" y1="235" x2="187" y2="235" className="battery-terminal" />
           <line x1="161" y1="195" x2="179" y2="195" className="battery-terminal short" />
           <text x="196" y="199" className="battery-polarity">−</text>
@@ -76,7 +76,6 @@ export default function PmosConnectedSimplifiedGndTab({ gateVoltage, drainVoltag
           <line x1="565" y1="210" x2="610" y2="210" className="gate-control-wire secondary-circuit-wire" />
           <line x1="610" y1="210" x2="610" y2="240" className="gate-control-wire secondary-circuit-wire" />
           <path d="M602 240 H618 M605 245 H615 M608 250 H612" className="gate-control-wire secondary-circuit-wire" />
-          <line x1="610" y1="250" x2="610" y2="260" className="gate-control-wire secondary-circuit-wire" />
           <line x1="450" y1="210" x2="450" y2="246" className="gate-control-wire secondary-circuit-wire" />
           <g aria-hidden="true">
             <circle cx="450" cy="240" r="9" fill="#747d72" />

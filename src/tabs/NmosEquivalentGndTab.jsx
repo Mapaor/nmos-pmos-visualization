@@ -3,7 +3,7 @@ import './TransistorTab.css';
 
 const threshold = 0.52;
 
-export default function NmosRealTab({ gateVoltage, drainVoltage, onGateVoltageChange, onDrainVoltageChange, useCarrierPositions }) {
+export default function NmosEquivalentGndTab({ gateVoltage, drainVoltage, onGateVoltageChange, onDrainVoltageChange, useCarrierPositions }) {
   const channelFormed = gateVoltage > threshold;
   const conducting = channelFormed && drainVoltage > 0.05;
   const signedDrainVoltage = drainVoltage;
@@ -52,17 +52,17 @@ export default function NmosRealTab({ gateVoltage, drainVoltage, onGateVoltageCh
           <path d="M380 110 H530 V170" className={`particle-wire${conducting ? ' wire-conducting' : ''}`} />
 
           <line x1="530" y1="170" x2="530" y2="250" className={`particle-channel${channelFormed ? ' channel-opened' : ''}`} />
-          <line x1="530" y1="260" x2="610" y2="260" className="gate-control-wire secondary-circuit-wire" />
-
+          <line x1="530" y1="260" x2="575" y2="260" className="gate-control-wire secondary-circuit-wire" />
+          <path d="M575 252 V268 M580 255 V265 M585 258 V262" className="gate-control-wire secondary-circuit-wire" />
           <line x1="565" y1="210" x2="610" y2="210" className="gate-control-wire secondary-circuit-wire" />
-          <line x1="610" y1="210" x2="610" y2="260" className="gate-control-wire secondary-circuit-wire" />
           <line x1="450" y1="210" x2="450" y2="260" className="gate-control-wire secondary-circuit-wire" />
           <line x1="450" y1="280" x2="450" y2="310" className="gate-control-wire secondary-circuit-wire" />
           <line x1="438" y1="260" x2="462" y2="260" className="battery-terminal secondary-circuit-wire" />
           <line x1="442" y1="280" x2="458" y2="280" className="battery-terminal short secondary-circuit-wire" />
           <text x="474" y="265" className="battery-polarity secondary-circuit-wire">+</text>
           <text x="474" y="285" className="battery-polarity secondary-circuit-wire">−</text>
-
+          <line x1="610" y1="210" x2="610" y2="240" className="gate-control-wire secondary-circuit-wire" />
+          <path d="M602 240 H618 M605 245 H615 M608 250 H612" className="gate-control-wire secondary-circuit-wire" />
           <line x1="500" y1="180" x2="500" y2="240" className="particle-gate secondary-circuit-wire" />
           <path d="M450 210 H500" className="gate-control-wire secondary-circuit-wire" />
           <text x="480" y="201" textAnchor="middle" className="particle-part-label">GATE</text>

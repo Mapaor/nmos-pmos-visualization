@@ -8,8 +8,8 @@ import NmosConnectedSimplifiedTab from './tabs/NmosConnectedSimplifiedTab';
 import NmosConnectedSimplifiedGndTab from './tabs/NmosConnectedSimplifiedGndTab';
 import NmosBasicSimplifiedGndTab from './tabs/NmosBasicSimplifiedGndTab';
 import NmosConnectedTab from './tabs/NmosConnectedTab';
-import NmosRealTab from './tabs/NmosRealTab';
-import NmosRealGndTab from './tabs/NmosRealGndTab';
+import NmosEquivalentTab from './tabs/NmosEquivalentTab';
+import NmosEquivalentGndTab from './tabs/NmosEquivalentGndTab';
 import PmosBasicTab from './tabs/PmosBasicTab';
 import PmosBasicGndTab from './tabs/PmosBasicGndTab';
 import PmosBasicSimplifiedTab from './tabs/PmosBasicSimplifiedTab';
@@ -17,8 +17,8 @@ import PmosConnectedSimplifiedTab from './tabs/PmosConnectedSimplifiedTab';
 import PmosConnectedSimplifiedGndTab from './tabs/PmosConnectedSimplifiedGndTab';
 import PmosBasicSimplifiedGndTab from './tabs/PmosBasicSimplifiedGndTab';
 import PmosConnectedTab from './tabs/PmosConnectedTab';
-import PmosRealTab from './tabs/PmosRealTab';
-import PmosRealGndTab from './tabs/PmosRealGndTab';
+import PmosEquivalentTab from './tabs/PmosEquivalentTab';
+import PmosEquivalentGndTab from './tabs/PmosEquivalentGndTab';
 import LogicGateTab from './tabs/LogicGateTab';
 
 const tabs = [
@@ -37,8 +37,8 @@ const nmosViews = {
   connected: NmosConnectedTab,
   'connected-simplified': NmosConnectedSimplifiedTab,
     'connected-simplified-gnd': NmosConnectedSimplifiedGndTab,
-  real: NmosRealTab,
-  'real-gnd': NmosRealGndTab,
+  real: NmosEquivalentTab,
+  'real-gnd': NmosEquivalentGndTab,
 };
 const pmosViews = {
   basic: PmosBasicTab,
@@ -48,8 +48,8 @@ const pmosViews = {
   connected: PmosConnectedTab,
   'connected-simplified': PmosConnectedSimplifiedTab,
     'connected-simplified-gnd': PmosConnectedSimplifiedGndTab,
-  real: PmosRealTab,
-  'real-gnd': PmosRealGndTab,
+  real: PmosEquivalentTab,
+  'real-gnd': PmosEquivalentGndTab,
 };
 
 const transistorGroups = [
@@ -76,11 +76,11 @@ const transistorGroups = [
   },
   {
     id: 'real',
-    name: 'Real',
+    name: 'Equivalent',
     defaultView: 'real',
     views: [
-      { id: 'real', name: 'Normal' },
-      { id: 'real-gnd', name: 'Normal+GND' },
+      { id: 'real', name: 'Equivalent' },
+      { id: 'real-gnd', name: 'Equivalent+GND' },
     ],
   },
 ];

@@ -4,7 +4,7 @@ import './TransistorTab.css';
 const threshold = 0.52;
 const drainSaturation = 0.6;
 
-export default function PmosRealTab({ gateVoltage, drainVoltage, onGateVoltageChange, onDrainVoltageChange, useCarrierPositions }) {
+export default function PmosEquivalentTab({ gateVoltage, drainVoltage, onGateVoltageChange, onDrainVoltageChange, useCarrierPositions }) {
   const channelFormed = gateVoltage > threshold;
   const drainBias = -drainVoltage;
   const conducting = channelFormed && Math.abs(drainBias) > 0.05;
