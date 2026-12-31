@@ -20,8 +20,8 @@ export default function NmosTab({ gateVoltage, drainVoltage, onGateVoltageChange
       <div className="particle-stage">
         <svg className="particle-circuit" viewBox="0 0 760 470" role="img" aria-label={`NMOS transistor. Gate to source voltage ${Math.round(gateVoltage * 100)} percent; drain to source voltage ${Math.round(drainVoltage * 100)} percent. ${conducting ? 'Channel conducts.' : 'No current flows.'}`}>
           <defs>
-            <marker id="nmos-current-arrow" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 z" fill="#858b80" /></marker>
-            <marker id="nmos-electron-arrow" markerWidth="7" height="7" refX="5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 z" fill="#548fdf" /></marker>
+            <marker id="nmos-current-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 z" fill="#858b80" /></marker>
+            <marker id="nmos-electron-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 z" fill="#548fdf" /></marker>
             <marker id="nmos-corner-current-arrow" markerWidth="4" markerHeight="4" refX="3" refY="2" orient="auto"><path d="M0 0 L4 2 L0 4 z" fill="#858b80" /></marker>
           </defs>
           <circle cx="55" cy="420" r="52" className="lamp-bulb circuit-corner-circle" />
@@ -78,7 +78,7 @@ export default function NmosTab({ gateVoltage, drainVoltage, onGateVoltageChange
           <text x="630" y="145" className="current-label pmos-direction-label">CONVENTIONAL CURRENT · D → S</text>
           <text x="630" y="158" className="electron-label pmos-direction-label">ELECTRONS · S → D</text>
         </svg>
-        {(conducting || channelFormed) && <div className="particle-status"><span className={`state-led${conducting ? ' led-on' : ''}`} /><strong>{conducting ? `CHANNEL + VDS ${signedDrainVoltage > 0 ? '+' : '−'} · CURRENT FLOWS` : 'CHANNEL EXISTS · VDS IS ZERO'}</strong><span>{conducting ? `electrons move source → drain · ${Math.round(drainVoltage * 100)}% speed` : 'no source-to-drain push, so no current'}</span></div>}
+
       </div>
       <aside className="particle-controls">
         <p className="tutorial-kicker">YOU CONTROL THE GATE</p><h3>Change the electric field.</h3>
