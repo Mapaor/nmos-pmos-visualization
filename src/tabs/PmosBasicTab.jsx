@@ -92,7 +92,7 @@ export default function PmosBasicTab({ gateVoltage, drainVoltage, onGateVoltageC
           <text x="530" y="272" textAnchor="middle" className="terminal-label">SOURCE +</text>
           <path d="M565 180 V240" className="field-indicator" />
           <text x="575" y="201" className="field-label">SUBSTRATE</text>
-          {carriers.map((particle, index) => <circle key={index} cx={particle.x} cy={particle.y} r="4.5" className="hole-particle" style={{ opacity: conducting ? particle.edgeOpacity : 0 }} />)}
+          {carriers.map((particle, index) => <g key={index} className="hole-particle" style={{ opacity: conducting ? particle.edgeOpacity : 0 }}><circle cx={particle.x} cy={particle.y} r="4.5" /><circle cx={particle.x} cy={particle.y} r="2" className="hole-void" /></g>)}
           <line x1="590" y1="165" x2="590" y2="128" className="current-direction" markerEnd="url(#pmos-current-arrow)" />
           <line x1="610" y1="165" x2="610" y2="128" className="hole-direction" markerEnd="url(#pmos-hole-arrow)" />
           <text x="630" y="145" className="current-label pmos-direction-label">CONVENTIONAL CURRENT · S → D</text>

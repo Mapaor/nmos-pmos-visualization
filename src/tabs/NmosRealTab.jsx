@@ -82,13 +82,13 @@ export default function NmosRealTab({ gateVoltage, drainVoltage, onGateVoltageCh
       </div>
       <aside className="particle-controls">
         <p className="tutorial-kicker">YOU CONTROL THE GATE</p><h3>Change the electric field.</h3>
-        <p>The insulated gate sets up an electric field. That field controls whether a channel exists between source and drain. A separate voltage across source and drain (VDD) pushes electrons through an existing channel. Their illustrative speed rises until VDDsat, then stays constant.</p>
+        <p>The insulated gate sets up an electric field that controls whether a channel forms between source and drain. The drain supply, VDD, sets the voltage at the drain relative to ground and drives electrons through an existing channel. Their illustrative speed rises with VDD until VDDsat, then stays constant.</p>
         <label className="slider-label" htmlFor="nmos-gate-voltage"><span>Gate-to-source voltage · VGS</span><output>+{Math.round(gateVoltage * 100)}%</output></label>
         <div className={`gate-slider-wrap${channelFormed ? ' threshold-crossed' : ''}`} style={{ '--threshold-position': `${threshold * 100}%` }}><input id="nmos-gate-voltage" type="range" min="0" max="100" value={Math.round(gateVoltage * 100)} onChange={(event) => onGateVoltageChange(Number(event.target.value) / 100)} style={{ '--slider-position': `${gateVoltage * 100}%` }} /><span className="threshold-mark" aria-hidden="true" /><span className="threshold-label">Vₜ</span></div>
         <div className="slider-ends"><span>0%</span><span>100%</span></div><p className="threshold-explainer">Vₜ marks the approximate point where a conducting channel starts to form.</p>
-        <label className="slider-label second-slider-label" htmlFor="nmos-drain-voltage"><span>Drain-to-source voltage · VDD = VD − VS</span><output>{drainVoltage > 0 ? '+' : ''}{Math.round(drainVoltage * 100)}%</output></label>
+        <label className="slider-label second-slider-label" htmlFor="nmos-drain-voltage"><span>Drain supply voltage · VDD = VD (source grounded)</span><output>{drainVoltage > 0 ? '+' : ''}{Math.round(drainVoltage * 100)}%</output></label>
         <div className="drain-slider-wrap" style={{ '--saturation-position': '60%' }}><input id="nmos-drain-voltage" type="range" min="0" max="100" value={Math.round(drainVoltage * 100)} onChange={(event) => onDrainVoltageChange(Number(event.target.value) / 100)} style={{ '--slider-position': `${drainVoltage * 100}%` }} /><span className="saturation-mark" aria-hidden="true" /><span className="saturation-label">V<sub>DDsat</sub></span></div>
-        <div className="slider-ends"><span>0 VDD</span><span>+100% VDD</span></div>
+        <div className="slider-ends"><span>0 V</span><span>+100% VDD</span></div>
 
         <div className="flow-key"><span><i className="electron-swatch" />Electrons (−)</span><span><i className="current-swatch" />Conventional current (+)</span></div>
         <p className="accuracy-note">Electrons move source → drain through the channel. Carriers do not cross the insulated gate. Motion is illustrative, not a device-level simulation.</p>

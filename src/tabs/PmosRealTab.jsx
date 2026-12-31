@@ -91,7 +91,7 @@ export default function PmosRealTab({ gateVoltage, drainVoltage, onGateVoltageCh
           <text x="530" y="272" textAnchor="middle" className="terminal-label">SOURCE +</text>
           <path d="M565 180 V240" className="field-indicator" />
           <text x="575" y="201" className="field-label">SUBSTRATE</text>
-          {carriers.map((particle, index) => <circle key={index} cx={particle.x} cy={particle.y} r="4.5" className="hole-particle" style={{ opacity: conducting ? particle.edgeOpacity : 0 }} />)}
+          {carriers.map((particle, index) => <g key={index} className="hole-particle" style={{ opacity: conducting ? particle.edgeOpacity : 0 }}><circle cx={particle.x} cy={particle.y} r="4.5" /><circle cx={particle.x} cy={particle.y} r="2" className="hole-void" /></g>)}
           <line x1="590" y1="165" x2="590" y2="128" className="current-direction" markerEnd="url(#pmos-current-arrow)" />
           <line x1="610" y1="165" x2="610" y2="128" className="hole-direction" markerEnd="url(#pmos-hole-arrow)" />
           <text x="630" y="145" className="current-label pmos-direction-label">CONVENTIONAL CURRENT · S → D</text>
@@ -101,13 +101,13 @@ export default function PmosRealTab({ gateVoltage, drainVoltage, onGateVoltageCh
       </div>
       <aside className="particle-controls">
         <p className="tutorial-kicker">YOU CONTROL THE GATE</p><h3>Change the electric field.</h3>
-        <p>The insulated gate sets up an electric field. A sufficiently negative gate-to-source voltage forms a PMOS channel. A separate voltage across source and drain (VDD) pushes holes through that channel. Their illustrative speed rises with |VDD| until VDDsat, then stays constant.</p>
+        <p>The insulated gate sets up an electric field. A sufficiently negative gate-to-source voltage forms a PMOS channel. With the source grounded, the drain supply VDD is negative relative to ground and drives holes through that channel. Their illustrative speed rises with |VDD| until VDDsat, then stays constant.</p>
         <label className="slider-label" htmlFor="pmos-gate-voltage"><span>Gate-to-source voltage · VGS</span><output>−{Math.round(gateVoltage * 100)}%</output></label>
         <div className={`gate-slider-wrap reverse-gate-slider${channelFormed ? ' threshold-crossed' : ''}`} style={{ '--threshold-position': `${threshold * 100}%` }}><input id="pmos-gate-voltage" type="range" min="0" max="100" value={Math.round(gateVoltage * 100)} onChange={(event) => onGateVoltageChange(Number(event.target.value) / 100)} style={{ '--slider-position': `${gateVoltage * 100}%`, '--slider-thumb-color': gateVoltage > 0 ? '#75bb55' : '#aeb3a9' }} /><span className="threshold-mark" aria-hidden="true" /><span className="threshold-label">Vₜ</span></div>
         <div className="slider-ends reverse-slider-ends"><span>−100%</span><span>0%</span></div><p className="threshold-explainer">Vₜ marks the approximate point where a conducting channel starts to form.</p>
-        <label className="slider-label second-slider-label" htmlFor="pmos-drain-voltage"><span>Drain-to-source voltage · VDD = VD − VS</span><output>{signedDrainVoltage < 0 ? '−' : ''}{Math.round(Math.abs(signedDrainVoltage) * 100)}%</output></label>
+        <label className="slider-label second-slider-label" htmlFor="pmos-drain-voltage"><span>Drain supply voltage · VDD = VD (source grounded)</span><output>{signedDrainVoltage < 0 ? '−' : ''}{Math.round(Math.abs(signedDrainVoltage) * 100)}%</output></label>
         <div className="drain-slider-wrap reverse-drain-slider-wrap" style={{ '--saturation-position': `${drainSaturation * 100}%` }}><input id="pmos-drain-voltage" type="range" min="0" max="100" value={Math.round(drainVoltage * 100)} onChange={(event) => onDrainVoltageChange(Number(event.target.value) / 100)} style={{ '--slider-position': `${drainVoltage * 100}%`, '--slider-thumb-color': drainVoltage > 0 ? '#75bb55' : '#aeb3a9' }} className="reverse-drain-slider" /><span className="saturation-mark" aria-hidden="true" /><span className="saturation-label">V<sub>DDsat</sub></span></div>
-        <div className="slider-ends reverse-slider-ends"><span>−100% VDD</span><span>0 VDD</span></div>
+        <div className="slider-ends reverse-slider-ends"><span>−100% VDD</span><span>0 V</span></div>
 
         <div className="flow-key"><span><i className="hole-swatch" />Holes (+)</span><span><i className="current-swatch" />Conventional current (+)</span></div>
         <p className="accuracy-note">Holes move source → drain through the channel; electrons do not represent PMOS conduction here. Carriers do not cross the insulated gate. Motion is illustrative, not a device-level simulation.</p>
