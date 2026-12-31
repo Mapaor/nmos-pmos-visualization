@@ -42,7 +42,12 @@ export default function PmosTab({ gateVoltage, drainVoltage, onGateVoltageChange
           <line x1="565" y1="210" x2="610" y2="210" className="gate-control-wire secondary-circuit-wire" />
           <line x1="450" y1="210" x2="450" y2="350" className="gate-control-wire secondary-circuit-wire" />
           <line x1="610" y1="210" x2="610" y2="350" className="gate-control-wire secondary-circuit-wire" />
-          <line x1="450" y1="350" x2="610" y2="350" className="gate-control-wire secondary-circuit-wire" />
+          <line x1="450" y1="350" x2="520" y2="350" className="gate-control-wire secondary-circuit-wire" />
+          <line x1="540" y1="350" x2="610" y2="350" className="gate-control-wire secondary-circuit-wire" />
+          <line x1="520" y1="342" x2="520" y2="358" className="battery-terminal short secondary-circuit-wire" />
+          <line x1="540" y1="338" x2="540" y2="362" className="battery-terminal secondary-circuit-wire" />
+          <text x="520" y="334" textAnchor="middle" className="battery-polarity secondary-circuit-wire">−</text>
+          <text x="540" y="334" textAnchor="middle" className="battery-polarity secondary-circuit-wire">+</text>
           <line x1="500" y1="180" x2="500" y2="240" className="particle-gate secondary-circuit-wire" />
           <path d="M450 210 H500" className="gate-control-wire secondary-circuit-wire" />
           <text x="450" y="185" textAnchor="middle" className="particle-part-label">GATE</text>
