@@ -118,6 +118,14 @@ button {
   left: 0;
   right: 0;
 }
+.transistor-view-nav {
+  margin: -19px 0 19px;
+  border-top: 0;
+}
+.transistor-view-nav button:focus-visible {
+  outline: 2px solid #81c760;
+  outline-offset: 2px;
+}
 .bottom-up-note {
   display: grid;
   grid-template-columns: 170px 1fr;
@@ -193,6 +201,9 @@ button {
   }
   .concept-nav button span {
     font-size: 7px;
+  }
+  .transistor-view-nav {
+    margin-top: -19px;
   }
   .bottom-up-note {
     grid-template-columns: 1fr;

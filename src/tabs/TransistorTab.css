@@ -179,6 +179,9 @@
 .secondary-circuit-wire {
   opacity: 0.45;
 }
+.ground-symbols-hidden {
+  display: none;
+}
 .gate-voltage-label {
   fill: #535c51;
 }

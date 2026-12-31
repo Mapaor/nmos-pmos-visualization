@@ -1,8 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './style.css';
-import NmosTab from './tabs/NmosTab';
-import PmosTab from './tabs/PmosTab';
+import NmosBasicTab from './tabs/NmosBasicTab';
+import NmosBasicGndTab from './tabs/NmosBasicGndTab';
+import NmosRealTab from './tabs/NmosRealTab';
+import NmosRealGndTab from './tabs/NmosRealGndTab';
+import PmosBasicTab from './tabs/PmosBasicTab';
+import PmosBasicGndTab from './tabs/PmosBasicGndTab';
+import PmosRealTab from './tabs/PmosRealTab';
+import PmosRealGndTab from './tabs/PmosRealGndTab';
 import LogicGateTab from './tabs/LogicGateTab';
 
 const tabs = [
@@ -12,6 +18,19 @@ const tabs = [
   { id: 'nand', name: 'NAND gate', tag: 'FOUR TRANSISTORS' },
   { id: 'nor', name: 'NOR gate', tag: 'FOUR TRANSISTORS' },
 ];
+
+const nmosViews = {
+  basic: NmosBasicTab,
+  'basic-gnd': NmosBasicGndTab,
+  real: NmosRealTab,
+  'real-gnd': NmosRealGndTab,
+};
+const pmosViews = {
+  basic: PmosBasicTab,
+  'basic-gnd': PmosBasicGndTab,
+  real: PmosRealTab,
+  'real-gnd': PmosRealGndTab,
+};
 
 function carrierPositions(conducting, direction, count = 8, velocity = 1) {
   const [positions, setPositions] = useState(() => Array.from({ length: count }, (_, index) => index / count));
@@ -29,12 +48,15 @@ function carrierPositions(conducting, direction, count = 8, velocity = 1) {
 
 function App() {
   const [activeTab, setActiveTab] = useState('nmos');
+  const [transistorView, setTransistorView] = useState('basic-gnd');
   const [nmosGateVoltage, setNmosGateVoltage] = useState(0.2);
   const [nmosDrainVoltage, setNmosDrainVoltage] = useState(0);
   const [pmosGateVoltage, setPmosGateVoltage] = useState(0);
   const [pmosDrainVoltage, setPmosDrainVoltage] = useState(0);
   const [inputA, setInputA] = useState(0);
   const [inputB, setInputB] = useState(0);
+  const NmosComponent = nmosViews[transistorView];
+  const PmosComponent = pmosViews[transistorView];
 
   return (
     <main className="tutorial-shell">
@@ -63,8 +85,49 @@ function App() {
         ))}
       </nav>
 
+      {['nmos', 'pmos'].includes(activeTab) && (
+        <nav className="concept-nav transistor-view-nav" aria-label="Transistor diagram view" role="tablist">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={transistorView === 'basic'}
+            className={transistorView === 'basic' ? 'concept-active' : ''}
+            onClick={() => setTransistorView('basic')}
+          >
+            Basic
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={transistorView === 'basic-gnd'}
+            className={transistorView === 'basic-gnd' ? 'concept-active' : ''}
+            onClick={() => setTransistorView('basic-gnd')}
+          >
+            Basic+GND
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={transistorView === 'real'}
+            className={transistorView === 'real' ? 'concept-active' : ''}
+            onClick={() => setTransistorView('real')}
+          >
+            Real
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={transistorView === 'real-gnd'}
+            className={transistorView === 'real-gnd' ? 'concept-active' : ''}
+            onClick={() => setTransistorView('real-gnd')}
+          >
+            Real+GND
+          </button>
+        </nav>
+      )}
+
       {activeTab === 'nmos' && (
-        <NmosTab
+        <NmosComponent
           gateVoltage={nmosGateVoltage}
           drainVoltage={nmosDrainVoltage}
           onGateVoltageChange={setNmosGateVoltage}
@@ -73,7 +136,7 @@ function App() {
         />
       )}
       {activeTab === 'pmos' && (
-        <PmosTab
+        <PmosComponent
           gateVoltage={pmosGateVoltage}
           drainVoltage={pmosDrainVoltage}
           onGateVoltageChange={setPmosGateVoltage}
