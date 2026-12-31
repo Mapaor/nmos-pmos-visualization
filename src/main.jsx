@@ -19,10 +19,12 @@ import PmosBasicSimplifiedGndTab from './tabs/nmospmos/PmosBasicSimplifiedGndTab
 import PmosConnectedTab from './tabs/nmospmos/PmosConnectedTab';
 import PmosEquivalentTab from './tabs/nmospmos/PmosEquivalentTab';
 import PmosEquivalentGndTab from './tabs/nmospmos/PmosEquivalentGndTab';
+import PullUpTab from './tabs/pullupdown/PullUpTab';
+import PullDownTab from './tabs/pullupdown/PullDownTab';
 
 const tabs = [
-  { id: 'nmos', name: 'NMOS channel', tag: 'ONE TRANSISTOR' },
-  { id: 'pmos', name: 'PMOS channel', tag: 'ONE TRANSISTOR' },
+  { id: 'nmos', name: 'NMOS', tag: 'ONE TRANSISTOR' },
+  { id: 'pmos', name: 'PMOS', tag: 'ONE TRANSISTOR' },
   { id: 'pull-up', name: 'Pull-Up', tag: 'PMOS NETWORK' },
   { id: 'pull-down', name: 'Pull-Down', tag: 'NMOS NETWORK' },
   { id: 'cmos', name: 'CMOS', tag: 'COMPLEMENTARY NETWORK' },
@@ -201,7 +203,9 @@ function App() {
           useCarrierPositions={carrierPositions}
         />
       )}
-      {!['nmos', 'pmos'].includes(activeTab) && (
+      {activeTab === 'pull-up' && <PullUpTab />}
+      {activeTab === 'pull-down' && <PullDownTab />}
+      {!['nmos', 'pmos', 'pull-up', 'pull-down'].includes(activeTab) && (
         <section className="blank-concept-tab" aria-label={`${selectedTab.name} lesson content`} />
       )}
 
