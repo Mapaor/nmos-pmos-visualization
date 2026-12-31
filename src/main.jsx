@@ -44,6 +44,35 @@ const pmosViews = {
   'real-gnd': PmosRealGndTab,
 };
 
+const transistorGroups = [
+  {
+    id: 'basic',
+    name: 'Basic',
+    defaultView: 'basic',
+    views: [
+      { id: 'basic', name: 'Normal' },
+      { id: 'basic-gnd', name: 'Normal+GND' },
+      { id: 'basic-simplified', name: 'Simplified' },
+      { id: 'basic-simplified-gnd', name: 'Simplified+GND' },
+    ],
+  },
+  {
+    id: 'connected',
+    name: 'Connected',
+    defaultView: 'connected',
+    views: [{ id: 'connected', name: 'Normal' }],
+  },
+  {
+    id: 'real',
+    name: 'Real',
+    defaultView: 'real',
+    views: [
+      { id: 'real', name: 'Normal' },
+      { id: 'real-gnd', name: 'Normal+GND' },
+    ],
+  },
+];
+
 function carrierPositions(conducting, direction, count = 8, velocity = 1) {
   const [positions, setPositions] = useState(() => Array.from({ length: count }, (_, index) => index / count));
 
@@ -60,6 +89,7 @@ function carrierPositions(conducting, direction, count = 8, velocity = 1) {
 
 function App() {
   const [activeTab, setActiveTab] = useState('nmos');
+  const [transistorGroup, setTransistorGroup] = useState('basic');
   const [transistorView, setTransistorView] = useState('basic-gnd');
   const [nmosGateVoltage, setNmosGateVoltage] = useState(0.2);
   const [nmosDrainVoltage, setNmosDrainVoltage] = useState(0);
@@ -67,6 +97,7 @@ function App() {
   const [pmosDrainVoltage, setPmosDrainVoltage] = useState(0);
   const [inputA, setInputA] = useState(0);
   const [inputB, setInputB] = useState(0);
+  const selectedTransistorGroup = transistorGroups.find((group) => group.id === transistorGroup);
   const NmosComponent = nmosViews[transistorView];
   const PmosComponent = pmosViews[transistorView];
 
@@ -111,71 +142,39 @@ function App() {
       </nav>
 
       {['nmos', 'pmos'].includes(activeTab) && (
-        <nav className="concept-nav transistor-view-nav" aria-label="Transistor diagram view" role="tablist">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={transistorView === 'basic'}
-            className={transistorView === 'basic' ? 'concept-active' : ''}
-            onClick={() => setTransistorView('basic')}
-          >
-            Basic
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={transistorView === 'basic-gnd'}
-            className={transistorView === 'basic-gnd' ? 'concept-active' : ''}
-            onClick={() => setTransistorView('basic-gnd')}
-          >
-            Basic+GND
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={transistorView === 'basic-simplified'}
-            className={transistorView === 'basic-simplified' ? 'concept-active' : ''}
-            onClick={() => setTransistorView('basic-simplified')}
-          >
-            Basic Simplified
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={transistorView === 'basic-simplified-gnd'}
-            className={transistorView === 'basic-simplified-gnd' ? 'concept-active' : ''}
-            onClick={() => setTransistorView('basic-simplified-gnd')}
-          >
-            Basic Simplified + GND
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={transistorView === 'connected'}
-            className={transistorView === 'connected' ? 'concept-active' : ''}
-            onClick={() => setTransistorView('connected')}
-          >
-            Connected
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={transistorView === 'real'}
-            className={transistorView === 'real' ? 'concept-active' : ''}
-            onClick={() => setTransistorView('real')}
-          >
-            Real
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={transistorView === 'real-gnd'}
-            className={transistorView === 'real-gnd' ? 'concept-active' : ''}
-            onClick={() => setTransistorView('real-gnd')}
-          >
-            Real+GND
-          </button>
-        </nav>
+        <>
+          <nav className="concept-nav transistor-family-nav" aria-label="Transistor diagram type" role="tablist">
+            {transistorGroups.map((group) => (
+              <button
+                type="button"
+                role="tab"
+                key={group.id}
+                aria-selected={transistorGroup === group.id}
+                className={transistorGroup === group.id ? 'concept-active' : ''}
+                onClick={() => {
+                  setTransistorGroup(group.id);
+                  setTransistorView(group.defaultView);
+                }}
+              >
+                {group.name}
+              </button>
+            ))}
+          </nav>
+          <nav className="concept-nav transistor-view-nav" aria-label={`${selectedTransistorGroup.name} diagram view`} role="tablist">
+            {selectedTransistorGroup.views.map((view) => (
+              <button
+                type="button"
+                role="tab"
+                key={view.id}
+                aria-selected={transistorView === view.id}
+                className={transistorView === view.id ? 'concept-active' : ''}
+                onClick={() => setTransistorView(view.id)}
+              >
+                {view.name}
+              </button>
+            ))}
+          </nav>
+        </>
       )}
 
       {activeTab === 'nmos' && (

@@ -138,9 +138,21 @@ button {
   left: 0;
   right: 0;
 }
-.transistor-view-nav {
-  margin: -19px 0 19px;
+.transistor-family-nav {
+  margin: -19px 0 0;
   border-top: 0;
+  border-bottom: 0;
+}
+.transistor-view-nav {
+  margin: 0 0 19px;
+  padding-left: 10px;
+  border-top: 0;
+  background: #eff1eb;
+}
+.transistor-view-nav button {
+  padding-top: 10px;
+  padding-bottom: 10px;
+  font-size: 9px;
 }
 .transistor-view-nav button:focus-visible {
   outline: 2px solid #81c760;
@@ -227,7 +239,7 @@ button {
     font-size: 7px;
   }
   .transistor-view-nav {
-    margin-top: -19px;
+    padding-left: 0;
   }
   .bottom-up-note {
     grid-template-columns: 1fr;
