@@ -3,10 +3,14 @@ import { createRoot } from 'react-dom/client';
 import './style.css';
 import NmosBasicTab from './tabs/NmosBasicTab';
 import NmosBasicGndTab from './tabs/NmosBasicGndTab';
+import NmosBasicSimplifiedTab from './tabs/NmosBasicSimplifiedTab';
+import NmosConnectedTab from './tabs/NmosConnectedTab';
 import NmosRealTab from './tabs/NmosRealTab';
 import NmosRealGndTab from './tabs/NmosRealGndTab';
 import PmosBasicTab from './tabs/PmosBasicTab';
 import PmosBasicGndTab from './tabs/PmosBasicGndTab';
+import PmosBasicSimplifiedTab from './tabs/PmosBasicSimplifiedTab';
+import PmosConnectedTab from './tabs/PmosConnectedTab';
 import PmosRealTab from './tabs/PmosRealTab';
 import PmosRealGndTab from './tabs/PmosRealGndTab';
 import LogicGateTab from './tabs/LogicGateTab';
@@ -22,12 +26,16 @@ const tabs = [
 const nmosViews = {
   basic: NmosBasicTab,
   'basic-gnd': NmosBasicGndTab,
+  'basic-simplified': NmosBasicSimplifiedTab,
+  connected: NmosConnectedTab,
   real: NmosRealTab,
   'real-gnd': NmosRealGndTab,
 };
 const pmosViews = {
   basic: PmosBasicTab,
   'basic-gnd': PmosBasicGndTab,
+  'basic-simplified': PmosBasicSimplifiedTab,
+  connected: PmosConnectedTab,
   real: PmosRealTab,
   'real-gnd': PmosRealGndTab,
 };
@@ -117,6 +125,24 @@ function App() {
             onClick={() => setTransistorView('basic-gnd')}
           >
             Basic+GND
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={transistorView === 'basic-simplified'}
+            className={transistorView === 'basic-simplified' ? 'concept-active' : ''}
+            onClick={() => setTransistorView('basic-simplified')}
+          >
+            Basic Simplified
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={transistorView === 'connected'}
+            className={transistorView === 'connected' ? 'concept-active' : ''}
+            onClick={() => setTransistorView('connected')}
+          >
+            Connected
           </button>
           <button
             type="button"
