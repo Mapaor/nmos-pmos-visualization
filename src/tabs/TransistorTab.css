@@ -305,6 +305,11 @@
   font-size: 9px;
   color: #4b7140;
 }
+.voltage-formula {
+  margin: -3px 0 5px !important;
+  font-size: 8px !important;
+  line-height: 1.4 !important;
+}
 .gate-slider-wrap,
 .drain-slider-wrap {
   position: relative;
