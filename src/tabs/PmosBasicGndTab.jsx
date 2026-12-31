@@ -72,7 +72,8 @@ export default function PmosBasicGndTab({ gateVoltage, drainVoltage, onGateVolta
 
           <line x1="530" y1="170" x2="530" y2="250" className={`particle-channel${channelFormed ? ' channel-opened' : ''}`} />
           <line x1="565" y1="210" x2="610" y2="210" className="gate-control-wire secondary-circuit-wire" />
-          <line x1="450" y1="210" x2="450" y2="350" className="gate-control-wire secondary-circuit-wire" />
+          <path d="M450 304 A6 6 0 0 1 450 316" fill="none" stroke="var(--paper)" strokeWidth="4" />
+          <path d="M450 210 V304 A6 6 0 0 1 450 316 V350" className="gate-control-wire secondary-circuit-wire" fill="none" />
           <line x1="610" y1="210" x2="610" y2="240" className="gate-control-wire secondary-circuit-wire" />
           <line x1="610" y1="320" x2="610" y2="350" className="gate-control-wire secondary-circuit-wire" />
           <path d="M602 240 H618 M605 245 H615 M608 250 H612 M602 320 H618 M605 315 H615 M608 310 H612" className="gate-control-wire secondary-circuit-wire" />
