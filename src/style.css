@@ -158,6 +158,9 @@ button {
   outline: 2px solid #81c760;
   outline-offset: 2px;
 }
+.blank-concept-tab {
+  min-height: 390px;
+}
 .bottom-up-note {
   display: grid;
   grid-template-columns: 170px 1fr;

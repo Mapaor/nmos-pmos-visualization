@@ -1,29 +1,31 @@
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './style.css';
-import NmosBasicTab from './tabs/NmosBasicTab';
-import NmosBasicGndTab from './tabs/NmosBasicGndTab';
-import NmosBasicSimplifiedTab from './tabs/NmosBasicSimplifiedTab';
-import NmosConnectedSimplifiedTab from './tabs/NmosConnectedSimplifiedTab';
-import NmosConnectedSimplifiedGndTab from './tabs/NmosConnectedSimplifiedGndTab';
-import NmosBasicSimplifiedGndTab from './tabs/NmosBasicSimplifiedGndTab';
-import NmosConnectedTab from './tabs/NmosConnectedTab';
-import NmosEquivalentTab from './tabs/NmosEquivalentTab';
-import NmosEquivalentGndTab from './tabs/NmosEquivalentGndTab';
-import PmosBasicTab from './tabs/PmosBasicTab';
-import PmosBasicGndTab from './tabs/PmosBasicGndTab';
-import PmosBasicSimplifiedTab from './tabs/PmosBasicSimplifiedTab';
-import PmosConnectedSimplifiedTab from './tabs/PmosConnectedSimplifiedTab';
-import PmosConnectedSimplifiedGndTab from './tabs/PmosConnectedSimplifiedGndTab';
-import PmosBasicSimplifiedGndTab from './tabs/PmosBasicSimplifiedGndTab';
-import PmosConnectedTab from './tabs/PmosConnectedTab';
-import PmosEquivalentTab from './tabs/PmosEquivalentTab';
-import PmosEquivalentGndTab from './tabs/PmosEquivalentGndTab';
-import LogicGateTab from './tabs/LogicGateTab';
+import NmosBasicTab from './tabs/nmospmos/NmosBasicTab';
+import NmosBasicGndTab from './tabs/nmospmos/NmosBasicGndTab';
+import NmosBasicSimplifiedTab from './tabs/nmospmos/NmosBasicSimplifiedTab';
+import NmosConnectedSimplifiedTab from './tabs/nmospmos/NmosConnectedSimplifiedTab';
+import NmosConnectedSimplifiedGndTab from './tabs/nmospmos/NmosConnectedSimplifiedGndTab';
+import NmosBasicSimplifiedGndTab from './tabs/nmospmos/NmosBasicSimplifiedGndTab';
+import NmosConnectedTab from './tabs/nmospmos/NmosConnectedTab';
+import NmosEquivalentTab from './tabs/nmospmos/NmosEquivalentTab';
+import NmosEquivalentGndTab from './tabs/nmospmos/NmosEquivalentGndTab';
+import PmosBasicTab from './tabs/nmospmos/PmosBasicTab';
+import PmosBasicGndTab from './tabs/nmospmos/PmosBasicGndTab';
+import PmosBasicSimplifiedTab from './tabs/nmospmos/PmosBasicSimplifiedTab';
+import PmosConnectedSimplifiedTab from './tabs/nmospmos/PmosConnectedSimplifiedTab';
+import PmosConnectedSimplifiedGndTab from './tabs/nmospmos/PmosConnectedSimplifiedGndTab';
+import PmosBasicSimplifiedGndTab from './tabs/nmospmos/PmosBasicSimplifiedGndTab';
+import PmosConnectedTab from './tabs/nmospmos/PmosConnectedTab';
+import PmosEquivalentTab from './tabs/nmospmos/PmosEquivalentTab';
+import PmosEquivalentGndTab from './tabs/nmospmos/PmosEquivalentGndTab';
 
 const tabs = [
   { id: 'nmos', name: 'NMOS channel', tag: 'ONE TRANSISTOR' },
   { id: 'pmos', name: 'PMOS channel', tag: 'ONE TRANSISTOR' },
+  { id: 'pull-up', name: 'Pull-Up', tag: 'PMOS NETWORK' },
+  { id: 'pull-down', name: 'Pull-Down', tag: 'NMOS NETWORK' },
+  { id: 'cmos', name: 'CMOS', tag: 'COMPLEMENTARY NETWORK' },
   { id: 'not', name: 'NOT gate', tag: 'TWO TRANSISTORS' },
   { id: 'nand', name: 'NAND gate', tag: 'FOUR TRANSISTORS' },
   { id: 'nor', name: 'NOR gate', tag: 'FOUR TRANSISTORS' },
@@ -100,8 +102,7 @@ function App() {
   const [nmosDrainVoltage, setNmosDrainVoltage] = useState(0);
   const [pmosGateVoltage, setPmosGateVoltage] = useState(0);
   const [pmosDrainVoltage, setPmosDrainVoltage] = useState(0);
-  const [inputA, setInputA] = useState(0);
-  const [inputB, setInputB] = useState(0);
+  const selectedTab = tabs.find((tab) => tab.id === activeTab);
   const selectedTransistorGroup = transistorGroups.find((group) => group.id === transistorGroup);
   const NmosComponent = nmosViews[transistorView];
   const PmosComponent = pmosViews[transistorView];
@@ -200,14 +201,8 @@ function App() {
           useCarrierPositions={carrierPositions}
         />
       )}
-      {['not', 'nand', 'nor'].includes(activeTab) && (
-        <LogicGateTab
-          gate={activeTab}
-          inputA={inputA}
-          inputB={inputB}
-          onInputAChange={setInputA}
-          onInputBChange={setInputB}
-        />
+      {!['nmos', 'pmos'].includes(activeTab) && (
+        <section className="blank-concept-tab" aria-label={`${selectedTab.name} lesson content`} />
       )}
 
       <section className="bottom-up-note">
