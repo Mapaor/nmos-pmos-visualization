@@ -11,48 +11,194 @@
   --line: #e1e3db;
   --green: #8bd66a;
   --green-ink: #426533;
-  --mono: 'DM Mono', monospace;
+  --mono: "DM Mono", monospace;
 }
 
-* { box-sizing: border-box; }
-body { margin: 0; min-width: 320px; }
-button { font: inherit; }
-.tutorial-shell { max-width: 1180px; margin: 0 auto; padding: 0 52px; }
-.tutorial-header { height: 68px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
-.tutorial-logo { font-family: Arial, sans-serif; text-decoration: none; color: var(--ink); font-size: 16px; font-weight: 800; letter-spacing: -.07em; }
-.tutorial-logo span { font-weight: 500; color: #7e847a; margin-left: 3px; }
-.tutorial-header>span, .tutorial-kicker, .tutorial-footer, .concept-nav button span, .fundamental-label { font-family: var(--mono); font-size: 8px; letter-spacing: .08em; color: var(--muted); }
-.tutorial-intro { padding: 48px 0 28px; max-width: 680px; }
-.tutorial-intro h1 { font-family: Arial, sans-serif; font-size: clamp(42px, 5.6vw, 64px); line-height: 1.04; letter-spacing: -.075em; font-weight: 600; margin: 12px 0; }
-.tutorial-intro h1 span { color: #92978e; }
-.tutorial-intro>p:last-child { font-size: 13px; line-height: 1.7; color: #70766e; max-width: 480px; margin: 0; }
-.concept-nav { display: flex; gap: 5px; overflow-x: auto; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-bottom: 19px; }
-.concept-nav button { position: relative; flex: none; display: flex; gap: 9px; align-items: center; padding: 13px 14px; border: 0; background: transparent; color: #7d8379; font-size: 10px; cursor: pointer; }
-.concept-nav button span { font-size: 8px; }
-.concept-nav button.concept-active { color: #30372e; background: #edf5e8; }
-.concept-nav button.concept-active::after { content: ''; height: 2px; background: #81c760; position: absolute; bottom: 0; left: 0; right: 0; }
-.bottom-up-note { display: grid; grid-template-columns: 170px 1fr; gap: 22px; margin: 26px 0 20px; padding: 18px 20px; border: 1px solid var(--line); background: var(--paper); }
-.bottom-up-note>.tutorial-kicker { margin: 3px 0 0; }
-.bottom-up-note div p { margin: 0; font-size: 10px; line-height: 1.7; color: #70766e; }
-.bottom-up-note div p strong { color: var(--ink); }
-.bottom-up-note div>span { display: block; margin-top: 10px; font-family: var(--mono); font-size: 8px; letter-spacing: .08em; color: #789365; }
-.tutorial-footer { display: flex; justify-content: space-between; padding: 16px 0 22px; border-top: 1px solid var(--line); }
-.tutorial-footer span:first-child { color: #4e5849; font-weight: 600; }
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-width: 320px;
+}
+button {
+  font: inherit;
+}
+.tutorial-shell {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 52px;
+}
+.tutorial-header {
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+.tutorial-logo {
+  font-family: Arial, sans-serif;
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.07em;
+}
+.tutorial-logo span {
+  font-weight: 500;
+  color: #7e847a;
+  margin-left: 3px;
+}
+.tutorial-header > span,
+.tutorial-kicker,
+.tutorial-footer,
+.concept-nav button span,
+.fundamental-label {
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.tutorial-intro {
+  padding: 48px 0 28px;
+  max-width: 680px;
+}
+.tutorial-intro h1 {
+  font-family: Arial, sans-serif;
+  font-size: clamp(42px, 5.6vw, 64px);
+  line-height: 1.04;
+  letter-spacing: -0.075em;
+  font-weight: 600;
+  margin: 12px 0;
+}
+.tutorial-intro h1 span {
+  color: #92978e;
+}
+.tutorial-intro > p:last-child {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #70766e;
+  max-width: 480px;
+  margin: 0;
+}
+.concept-nav {
+  display: flex;
+  gap: 5px;
+  overflow-x: auto;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 19px;
+}
+.concept-nav button {
+  position: relative;
+  flex: none;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  padding: 13px 14px;
+  border: 0;
+  background: transparent;
+  color: #7d8379;
+  font-size: 10px;
+  cursor: pointer;
+}
+.concept-nav button span {
+  font-size: 8px;
+}
+.concept-nav button.concept-active {
+  color: #30372e;
+  background: #edf5e8;
+}
+.concept-nav button.concept-active::after {
+  content: "";
+  height: 2px;
+  background: #81c760;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+.bottom-up-note {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 22px;
+  margin: 26px 0 20px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+.bottom-up-note > .tutorial-kicker {
+  margin: 3px 0 0;
+}
+.bottom-up-note div p {
+  margin: 0;
+  font-size: 10px;
+  line-height: 1.7;
+  color: #70766e;
+}
+.bottom-up-note div p strong {
+  color: var(--ink);
+}
+.bottom-up-note div > span {
+  display: block;
+  margin-top: 10px;
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.08em;
+  color: #789365;
+}
+.tutorial-footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 16px 0 22px;
+  border-top: 1px solid var(--line);
+}
+.tutorial-footer span:first-child {
+  color: #4e5849;
+  font-weight: 600;
+}
 
 @media (max-width: 800px) {
-  .tutorial-shell { padding: 0 25px; }
-  .bottom-up-note { grid-template-columns: 135px 1fr; }
+  .tutorial-shell {
+    padding: 0 25px;
+  }
+  .bottom-up-note {
+    grid-template-columns: 135px 1fr;
+  }
 }
 
 @media (max-width: 620px) {
-  .tutorial-shell { padding: 0 14px; }
-  .tutorial-header { height: 58px; }
-  .tutorial-header>span { font-size: 7px; }
-  .tutorial-intro { padding: 38px 0 22px; }
-  .tutorial-intro h1 { font-size: 44px; }
-  .concept-nav { gap: 0; }
-  .concept-nav button { padding: 12px 9px; font-size: 8px; gap: 5px; }
-  .concept-nav button span { font-size: 7px; }
-  .bottom-up-note { grid-template-columns: 1fr; gap: 10px; }
-  .bottom-up-note div>span { line-height: 1.8; }
+  .tutorial-shell {
+    padding: 0 14px;
+  }
+  .tutorial-header {
+    height: 58px;
+  }
+  .tutorial-header > span {
+    font-size: 7px;
+  }
+  .tutorial-intro {
+    padding: 38px 0 22px;
+  }
+  .tutorial-intro h1 {
+    font-size: 44px;
+  }
+  .concept-nav {
+    gap: 0;
+  }
+  .concept-nav button {
+    padding: 12px 9px;
+    font-size: 8px;
+    gap: 5px;
+  }
+  .concept-nav button span {
+    font-size: 7px;
+  }
+  .bottom-up-note {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .bottom-up-note div > span {
+    line-height: 1.8;
+  }
 }

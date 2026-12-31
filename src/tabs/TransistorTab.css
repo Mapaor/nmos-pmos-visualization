@@ -1,1 +1,450 @@
-.particle-lesson{border:1px solid var(--line);background:var(--paper)}.particle-heading{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 25px 16px;border-bottom:1px solid var(--line)}.particle-heading .tutorial-kicker{margin:0}.particle-heading h2{font-size:23px;letter-spacing:-.05em;margin:7px 0 3px}.particle-heading>div>p:last-child{color:#70766e;font-size:11px;margin:0}.particle-step{font-family:var(--mono);font-size:8px;letter-spacing:.08em;color:var(--muted)}.particle-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(270px,.75fr)}.particle-stage{min-width:0;padding:20px 19px 15px;border-right:1px solid var(--line)}.particle-circuit{display:block;width:100%;min-height:350px;overflow:visible}.particle-part-label,.battery-polarity,.particle-small-label,.gate-voltage-label,.current-label,.electron-label,.hole-label{font-family:var(--mono);font-size:9px;letter-spacing:.05em;fill:#858b80}.particle-part-label{font-size:8px;letter-spacing:.12em}.battery-body{fill:#e9efe3;stroke:#7f887b;stroke-width:2}.battery-terminal{stroke:#4d544b;stroke-width:3}.battery-terminal.short{stroke-width:2}.battery-polarity{fill:#51594f;font-size:15px}.lamp-bulb{fill:#f3f2e8;stroke:#a2a89c;stroke-width:2}.lamp-on{fill:#ffe48a;filter:drop-shadow(0 0 13px rgba(240,193,65,var(--lamp-intensity)))}.lamp-filament{fill:none;stroke:#8b8e83;stroke-width:2}.filament-on{stroke:#b76e18;stroke-width:3}.lamp-ray{fill:none;stroke:#d7a83c;stroke-width:2;opacity:0}.ray-visible{opacity:1}.particle-wire{fill:none;stroke:#aeb3a8;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.wire-conducting{stroke:#78bd58}.particle-channel{stroke:#b8bdb2;stroke-width:5;stroke-linecap:round}.channel-opened{stroke:#89ca68}.particle-gate,.gate-control-wire{stroke:#747d72;stroke-width:2}.gate-voltage-label{fill:#535c51}.terminal-label,.field-label{font-family:var(--mono);font-size:8px;letter-spacing:.06em;fill:#747d72}.field-indicator{stroke:#d6dacf;stroke-width:2;stroke-dasharray:4 4}.field-active{stroke:#8acb68}.electron-particle{fill:#548fdf;stroke:#fff;stroke-width:1}.hole-particle{fill:#d48342;stroke:#fff;stroke-width:1}.current-direction,.electron-direction,.hole-direction{stroke-width:2}.current-direction{stroke:#858b80}.electron-direction{stroke:#548fdf}.hole-direction{stroke:#d48342}.current-label{fill:#737a70}.electron-label{fill:#548fdf}.hole-label{fill:#d48342}.particle-status{display:flex;align-items:center;gap:8px;padding:11px 12px;background:#f2f4ed;font-family:var(--mono);font-size:8px;letter-spacing:.04em;color:#646c61}.particle-status strong{color:#3e483b;font-weight:600}.particle-status>span:last-child{margin-left:auto;color:#858b80;text-align:right}.state-led{display:inline-block;width:7px;height:7px;flex:none;border-radius:50%;background:#c4c9be}.state-led.led-on{background:#88ca67;box-shadow:0 0 8px rgba(126,196,92,.5)}.particle-controls{padding:21px 23px}.particle-controls>.tutorial-kicker{margin:0}.particle-controls h3{font-size:16px;letter-spacing:-.03em;margin:7px 0}.particle-controls>p:not(.tutorial-kicker):not(.accuracy-note){font-size:10px;line-height:1.65;color:#70766e;margin:0 0 17px}.slider-label{display:flex;justify-content:space-between;gap:12px;margin:14px 0 8px;font-size:9px;color:#545c51}.slider-label output{font-family:var(--mono);font-size:9px;color:#4b7140}.gate-slider-wrap{position:relative}.particle-controls input[type=range]{width:100%;height:4px;margin:7px 0 5px;appearance:none;background:linear-gradient(to right,#8bd66a var(--slider-position,0%),#e1e4dc var(--slider-position,0%));border-radius:3px;cursor:pointer}.particle-controls input[type=range]::-webkit-slider-thumb{width:14px;height:14px;appearance:none;border:2px solid #fff;border-radius:50%;background:#75bb55;box-shadow:0 0 0 1px #75bb55}.particle-controls input[type=range]::-moz-range-thumb{width:11px;height:11px;border:2px solid #fff;border-radius:50%;background:#75bb55;box-shadow:0 0 0 1px #75bb55}.reverse-gate-slider input[type=range],.reverse-drain-slider{background:linear-gradient(to left,#8bd66a var(--slider-position,0%),#e1e4dc var(--slider-position,0%))}.threshold-mark{position:absolute;left:var(--threshold-position);top:2px;height:13px;border-left:1px dashed #a6aa9f;pointer-events:none}.threshold-label{position:absolute;left:var(--threshold-position);top:14px;transform:translateX(-50%);font-family:var(--mono);font-size:7px;color:#858b80}.threshold-crossed .threshold-mark{border-color:#6aa34d}.threshold-crossed .threshold-label{color:#55833f}.reverse-gate-slider .threshold-mark,.reverse-gate-slider .threshold-label{left:calc(100% - var(--threshold-position))}.slider-ends{display:flex;justify-content:space-between;font-family:var(--mono);font-size:7px;color:#999e94}.reverse-slider-ends span:first-child{text-align:left}.threshold-explainer{margin:10px 0 18px!important;font-size:8px!important}.second-slider-label{margin-top:18px}.physical-rule{display:flex;gap:10px;margin:19px 0 13px;padding:12px;background:#f2f4ed}.rule-glyph{font-size:17px;color:#729a5a}.physical-rule p{margin:0}.physical-rule strong,.physical-rule small{display:block}.physical-rule strong{font-size:9px;color:#424a3f}.physical-rule small{margin-top:4px;font-size:8px;line-height:1.45;color:#7d8379}.flow-key{display:flex;gap:15px;flex-wrap:wrap;font-size:8px;color:#71776d}.flow-key span{display:flex;align-items:center;gap:5px}.electron-swatch,.hole-swatch,.current-swatch{display:inline-block;width:7px;height:7px;border-radius:50%;background:#548fdf}.hole-swatch{background:#d48342}.current-swatch{height:2px;width:12px;border-radius:0;background:#858b80}.accuracy-note{margin:12px 0 0;font-size:8px;line-height:1.5;color:#858b80}.particle-footnote{display:flex;justify-content:space-between;gap:12px;padding:9px 15px;border-top:1px solid var(--line);font-family:var(--mono);font-size:7px;letter-spacing:.05em;color:#858b80}@media(max-width:800px){.particle-layout{grid-template-columns:minmax(0,1.2fr) minmax(230px,.8fr)}.particle-stage{padding-left:10px;padding-right:10px}.particle-circuit{min-height:310px}}@media(max-width:620px){.particle-heading{padding:17px 14px}.particle-heading h2{font-size:19px}.particle-layout{grid-template-columns:1fr}.particle-stage{border-right:0;border-bottom:1px solid var(--line);padding:7px 7px 12px}.particle-circuit{min-height:270px}.particle-controls{padding:20px 16px}.particle-status{font-size:7px}.particle-status>span:last-child{font-size:6px}.particle-footnote{padding:6px 9px;gap:8px;flex-wrap:wrap;font-size:6px}.particle-footnote span:last-child{width:100%}}
+.particle-lesson {
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+.particle-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 22px 25px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.particle-heading .tutorial-kicker {
+  margin: 0;
+}
+.particle-heading h2 {
+  font-size: 23px;
+  letter-spacing: -0.05em;
+  margin: 7px 0 3px;
+}
+.particle-heading > div > p:last-child {
+  color: #70766e;
+  font-size: 11px;
+  margin: 0;
+}
+.particle-step {
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.particle-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(270px, 0.75fr);
+}
+.particle-stage {
+  min-width: 0;
+  padding: 20px 19px 15px;
+  border-right: 1px solid var(--line);
+}
+.particle-circuit {
+  display: block;
+  width: 100%;
+  min-height: 350px;
+  overflow: visible;
+}
+.particle-part-label,
+.battery-polarity,
+.particle-small-label,
+.gate-voltage-label,
+.current-label,
+.electron-label,
+.hole-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.05em;
+  fill: #858b80;
+}
+.particle-part-label {
+  font-size: 8px;
+  letter-spacing: 0.12em;
+}
+.battery-body {
+  fill: #e9efe3;
+  stroke: #7f887b;
+  stroke-width: 2;
+}
+.battery-terminal {
+  stroke: #4d544b;
+  stroke-width: 3;
+}
+.battery-terminal.short {
+  stroke-width: 2;
+}
+.battery-polarity {
+  fill: #51594f;
+  font-size: 15px;
+}
+.lamp-bulb {
+  fill: #f3f2e8;
+  stroke: #a2a89c;
+  stroke-width: 2;
+}
+.lamp-on {
+  fill: #ffe48a;
+  filter: drop-shadow(0 0 13px rgba(240, 193, 65, var(--lamp-intensity)));
+}
+.lamp-filament {
+  fill: none;
+  stroke: #8b8e83;
+  stroke-width: 2;
+}
+.filament-on {
+  stroke: #b76e18;
+  stroke-width: 3;
+}
+.lamp-ray {
+  fill: none;
+  stroke: #d7a83c;
+  stroke-width: 2;
+  opacity: 0;
+}
+.ray-visible {
+  opacity: 1;
+}
+.particle-wire {
+  fill: none;
+  stroke: #aeb3a8;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.wire-conducting {
+  stroke: #78bd58;
+}
+.particle-channel {
+  stroke: #b8bdb2;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.channel-opened {
+  stroke: #89ca68;
+}
+.particle-gate,
+.gate-control-wire {
+  stroke: #747d72;
+  stroke-width: 2;
+}
+.gate-voltage-label {
+  fill: #535c51;
+}
+.terminal-label,
+.field-label {
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.06em;
+  fill: #747d72;
+}
+.field-indicator {
+  stroke: #d6dacf;
+  stroke-width: 2;
+  stroke-dasharray: 4 4;
+}
+.field-active {
+  stroke: #8acb68;
+}
+.electron-particle {
+  fill: #548fdf;
+  stroke: #fff;
+  stroke-width: 1;
+}
+.hole-particle {
+  fill: #d48342;
+  stroke: #fff;
+  stroke-width: 1;
+}
+.current-direction,
+.electron-direction,
+.hole-direction {
+  stroke-width: 2;
+}
+.current-direction {
+  stroke: #858b80;
+}
+.electron-direction {
+  stroke: #548fdf;
+}
+.hole-direction {
+  stroke: #d48342;
+}
+.current-label {
+  fill: #737a70;
+}
+.electron-label {
+  fill: #548fdf;
+}
+.hole-label {
+  fill: #d48342;
+}
+.particle-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 12px;
+  background: #f2f4ed;
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.04em;
+  color: #646c61;
+}
+.particle-status strong {
+  color: #3e483b;
+  font-weight: 600;
+}
+.particle-status > span:last-child {
+  margin-left: auto;
+  color: #858b80;
+  text-align: right;
+}
+.state-led {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: #c4c9be;
+}
+.state-led.led-on {
+  background: #88ca67;
+  box-shadow: 0 0 8px rgba(126, 196, 92, 0.5);
+}
+.particle-controls {
+  padding: 21px 23px;
+}
+.particle-controls > .tutorial-kicker {
+  margin: 0;
+}
+.particle-controls h3 {
+  font-size: 16px;
+  letter-spacing: -0.03em;
+  margin: 7px 0;
+}
+.particle-controls > p:not(.tutorial-kicker):not(.accuracy-note) {
+  font-size: 10px;
+  line-height: 1.65;
+  color: #70766e;
+  margin: 0 0 17px;
+}
+.slider-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 14px 0 8px;
+  font-size: 9px;
+  color: #545c51;
+}
+.slider-label output {
+  font-family: var(--mono);
+  font-size: 9px;
+  color: #4b7140;
+}
+.gate-slider-wrap {
+  position: relative;
+}
+.particle-controls input[type="range"] {
+  width: 100%;
+  height: 4px;
+  margin: 7px 0 5px;
+  appearance: none;
+  background: linear-gradient(
+    to right,
+    #8bd66a var(--slider-position, 0%),
+    #e1e4dc var(--slider-position, 0%)
+  );
+  border-radius: 3px;
+  cursor: pointer;
+}
+.particle-controls input[type="range"]::-webkit-slider-thumb {
+  width: 14px;
+  height: 14px;
+  appearance: none;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #75bb55;
+  box-shadow: 0 0 0 1px #75bb55;
+}
+.particle-controls input[type="range"]::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #75bb55;
+  box-shadow: 0 0 0 1px #75bb55;
+}
+.reverse-gate-slider input[type="range"],
+.reverse-drain-slider {
+  background: linear-gradient(
+    to left,
+    #8bd66a var(--slider-position, 0%),
+    #e1e4dc var(--slider-position, 0%)
+  );
+}
+.threshold-mark {
+  position: absolute;
+  left: var(--threshold-position);
+  top: 2px;
+  height: 13px;
+  border-left: 1px dashed #a6aa9f;
+  pointer-events: none;
+}
+.threshold-label {
+  position: absolute;
+  left: var(--threshold-position);
+  top: 14px;
+  transform: translateX(-50%);
+  font-family: var(--mono);
+  font-size: 7px;
+  color: #858b80;
+}
+.threshold-crossed .threshold-mark {
+  border-color: #6aa34d;
+}
+.threshold-crossed .threshold-label {
+  color: #55833f;
+}
+.reverse-gate-slider .threshold-mark,
+.reverse-gate-slider .threshold-label {
+  left: calc(100% - var(--threshold-position));
+}
+.slider-ends {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 7px;
+  color: #999e94;
+}
+.reverse-slider-ends span:first-child {
+  text-align: left;
+}
+.threshold-explainer {
+  margin: 10px 0 18px !important;
+  font-size: 8px !important;
+}
+.second-slider-label {
+  margin-top: 18px;
+}
+.physical-rule {
+  display: flex;
+  gap: 10px;
+  margin: 19px 0 13px;
+  padding: 12px;
+  background: #f2f4ed;
+}
+.rule-glyph {
+  font-size: 17px;
+  color: #729a5a;
+}
+.physical-rule p {
+  margin: 0;
+}
+.physical-rule strong,
+.physical-rule small {
+  display: block;
+}
+.physical-rule strong {
+  font-size: 9px;
+  color: #424a3f;
+}
+.physical-rule small {
+  margin-top: 4px;
+  font-size: 8px;
+  line-height: 1.45;
+  color: #7d8379;
+}
+.flow-key {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  font-size: 8px;
+  color: #71776d;
+}
+.flow-key span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.electron-swatch,
+.hole-swatch,
+.current-swatch {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #548fdf;
+}
+.hole-swatch {
+  background: #d48342;
+}
+.current-swatch {
+  height: 2px;
+  width: 12px;
+  border-radius: 0;
+  background: #858b80;
+}
+.accuracy-note {
+  margin: 12px 0 0;
+  font-size: 8px;
+  line-height: 1.5;
+  color: #858b80;
+}
+.particle-footnote {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 15px;
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 7px;
+  letter-spacing: 0.05em;
+  color: #858b80;
+}
+@media (max-width: 800px) {
+  .particle-layout {
+    grid-template-columns: minmax(0, 1.2fr) minmax(230px, 0.8fr);
+  }
+  .particle-stage {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+  .particle-circuit {
+    min-height: 310px;
+  }
+}
+@media (max-width: 620px) {
+  .particle-heading {
+    padding: 17px 14px;
+  }
+  .particle-heading h2 {
+    font-size: 19px;
+  }
+  .particle-layout {
+    grid-template-columns: 1fr;
+  }
+  .particle-stage {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 7px 7px 12px;
+  }
+  .particle-circuit {
+    min-height: 270px;
+  }
+  .particle-controls {
+    padding: 20px 16px;
+  }
+  .particle-status {
+    font-size: 7px;
+  }
+  .particle-status > span:last-child {
+    font-size: 6px;
+  }
+  .particle-footnote {
+    padding: 6px 9px;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 6px;
+  }
+  .particle-footnote span:last-child {
+    width: 100%;
+  }
+}
