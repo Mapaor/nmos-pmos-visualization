@@ -180,6 +180,10 @@
 .hole-label {
   fill: #d48342;
 }
+.pmos-direction-label {
+  font-size: 6px;
+  letter-spacing: 0.025em;
+}
 .particle-status {
   display: flex;
   align-items: center;

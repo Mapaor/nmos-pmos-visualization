@@ -21,8 +21,8 @@ export default function PmosTab({ gateVoltage, drainVoltage, onGateVoltageChange
       <div className="particle-stage">
         <svg className="particle-circuit" viewBox="0 0 760 470" role="img" aria-label={`PMOS transistor. Gate-to-source voltage is negative ${Math.round(gateVoltage * 100)} percent; drain-to-source voltage ${Math.round(drainBias * 100)} percent. ${conducting ? 'Channel conducts.' : 'No current flows.'}`}>
           <defs>
-            <marker id="pmos-current-arrow" markerWidth="8" markerHeight="8" refX="5" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#858b80" /></marker>
-            <marker id="pmos-hole-arrow" markerWidth="8" markerHeight="8" refX="5" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#d48342" /></marker>
+            <marker id="pmos-current-arrow" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 z" fill="#858b80" /></marker>
+            <marker id="pmos-hole-arrow" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 z" fill="#d48342" /></marker>
           </defs>
           <text x="170" y="75" textAnchor="middle" className="particle-part-label">BATTERY</text>
           <text x="350" y="75" textAnchor="middle" className="particle-part-label">LAMP</text>
@@ -58,10 +58,10 @@ export default function PmosTab({ gateVoltage, drainVoltage, onGateVoltageChange
           <path d="M565 180 V240" className="field-indicator" />
           <text x="575" y="205" className="field-label">SUBSTRATE</text>
           {carriers.map((particle, index) => <circle key={index} cx={particle.x} cy={particle.y} r="4.5" className="hole-particle" style={{ opacity: conducting ? particle.edgeOpacity : 0 }} />)}
-          <line x1="675" y1="405" x2="675" y2="355" className="current-direction" markerEnd="url(#pmos-current-arrow)" />
-          <text x="650" y="380" textAnchor="middle" transform="rotate(-90 650 380)" className="current-label">CONVENTIONAL CURRENT · S → D</text>
-          <line x1="725" y1="405" x2="725" y2="355" className="hole-direction" markerEnd="url(#pmos-hole-arrow)" />
-          <text x="700" y="380" textAnchor="middle" transform="rotate(-90 700 380)" className="hole-label">HOLES · S → D</text>
+          <line x1="590" y1="165" x2="590" y2="128" className="current-direction" markerEnd="url(#pmos-current-arrow)" />
+          <line x1="610" y1="165" x2="610" y2="128" className="hole-direction" markerEnd="url(#pmos-hole-arrow)" />
+          <text x="630" y="145" className="current-label pmos-direction-label">CONVENTIONAL CURRENT · S → D</text>
+          <text x="630" y="158" className="hole-label pmos-direction-label">HOLES · S → D</text>
         </svg>
         <div className="particle-status"><span className={`state-led${conducting ? ' led-on' : ''}`} /><strong>{conducting ? `CHANNEL + VDS − · CURRENT FLOWS` : channelFormed ? 'CHANNEL EXISTS · VDS IS ZERO' : 'NO INDUCED CHANNEL'}</strong><span>{conducting ? 'holes move source → drain' : channelFormed ? 'no source-to-drain push, so no current' : 'gate field has not formed a channel'}</span></div>
       </div>

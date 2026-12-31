@@ -20,8 +20,8 @@ export default function NmosTab({ gateVoltage, drainVoltage, onGateVoltageChange
       <div className="particle-stage">
         <svg className="particle-circuit" viewBox="0 0 760 470" role="img" aria-label={`NMOS transistor. Gate to source voltage ${Math.round(gateVoltage * 100)} percent; drain to source voltage ${Math.round(drainVoltage * 100)} percent. ${conducting ? 'Channel conducts.' : 'No current flows.'}`}>
           <defs>
-            <marker id="nmos-current-arrow" markerWidth="8" markerHeight="8" refX="5" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#858b80" /></marker>
-            <marker id="nmos-electron-arrow" markerWidth="8" markerHeight="8" refX="5" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#548fdf" /></marker>
+            <marker id="nmos-current-arrow" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 z" fill="#858b80" /></marker>
+            <marker id="nmos-electron-arrow" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 z" fill="#548fdf" /></marker>
           </defs>
           <text x="170" y="75" textAnchor="middle" className="particle-part-label">BATTERY</text>
           <text x="350" y="75" textAnchor="middle" className="particle-part-label">LAMP</text>
@@ -57,10 +57,10 @@ export default function NmosTab({ gateVoltage, drainVoltage, onGateVoltageChange
           <path d="M565 180 V240" className="field-indicator" />
           <text x="575" y="205" className="field-label">SUBSTRATE</text>
           {carriers.map((particle, index) => <circle key={index} cx={particle.x} cy={particle.y} r="4.5" className="electron-particle" style={{ opacity: conducting ? particle.edgeOpacity : 0 }} />)}
-          <line x1="570" y1="403" x2="470" y2="403" className="current-direction" markerEnd="url(#nmos-current-arrow)" />
-          <text x="363" y="407" textAnchor="end" className="current-label">CONVENTIONAL CURRENT · D → S</text>
-          <line x1="470" y1="438" x2="570" y2="438" className="electron-direction" markerEnd="url(#nmos-electron-arrow)" />
-          <text x="580" y="442" className="electron-label">ELECTRONS · S → D</text>
+          <line x1="590" y1="128" x2="590" y2="165" className="current-direction" markerEnd="url(#nmos-current-arrow)" />
+          <line x1="610" y1="165" x2="610" y2="128" className="electron-direction" markerEnd="url(#nmos-electron-arrow)" />
+          <text x="630" y="145" className="current-label pmos-direction-label">CONVENTIONAL CURRENT · D → S</text>
+          <text x="630" y="158" className="electron-label pmos-direction-label">ELECTRONS · S → D</text>
         </svg>
         <div className="particle-status"><span className={`state-led${conducting ? ' led-on' : ''}`} /><strong>{conducting ? `CHANNEL + VDS ${signedDrainVoltage > 0 ? '+' : '−'} · CURRENT FLOWS` : channelFormed ? 'CHANNEL EXISTS · VDS IS ZERO' : 'NO INDUCED CHANNEL'}</strong><span>{conducting ? 'electrons move source → drain' : channelFormed ? 'no source-to-drain push, so no current' : 'gate field has not formed a channel'}</span></div>
       </div>
