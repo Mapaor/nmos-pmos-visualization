@@ -7,12 +7,12 @@ export default function NmosTab({ gateVoltage, drainVoltage, onGateVoltageChange
   const channelFormed = gateVoltage > threshold;
   const conducting = channelFormed && drainVoltage > 0.05;
   const signedDrainVoltage = drainVoltage;
-  const carriers = useCarrierPositions(conducting, 1, 5).map((position) => ({
+  const carriers = useCarrierPositions(conducting, 1, 5, drainVoltage).map((position) => ({
     x: 530,
     y: 258 - position * 96,
     edgeOpacity: Math.max(0, Math.min(1, position / 0.2, (1 - position) / 0.2)),
   }));
-  const lampIntensity = conducting ? Math.max(0.18, Math.abs(drainVoltage)) : 0;
+  const lampIntensity = conducting ? 0.12 + 0.88 * Math.min(1, Math.max(0, (drainVoltage - 0.05) / (0.6 - 0.05))) ** 1.8 : 0;
 
   return <section className="particle-lesson nmos-tab">
     <div className="particle-heading"><div><p className="tutorial-kicker">N-CHANNEL MOSFET · PHYSICAL PICTURE</p><h2>NMOS: build a channel</h2><p>Raise the gate control and watch the path appear.</p></div><span className="particle-step">ONE TRANSISTOR</span></div>
@@ -62,16 +62,16 @@ export default function NmosTab({ gateVoltage, drainVoltage, onGateVoltageChange
           <text x="630" y="145" className="current-label pmos-direction-label">CONVENTIONAL CURRENT · D → S</text>
           <text x="630" y="158" className="electron-label pmos-direction-label">ELECTRONS · S → D</text>
         </svg>
-        <div className="particle-status"><span className={`state-led${conducting ? ' led-on' : ''}`} /><strong>{conducting ? `CHANNEL + VDS ${signedDrainVoltage > 0 ? '+' : '−'} · CURRENT FLOWS` : channelFormed ? 'CHANNEL EXISTS · VDS IS ZERO' : 'NO INDUCED CHANNEL'}</strong><span>{conducting ? 'electrons move source → drain' : channelFormed ? 'no source-to-drain push, so no current' : 'gate field has not formed a channel'}</span></div>
+        <div className="particle-status"><span className={`state-led${conducting ? ' led-on' : ''}`} /><strong>{conducting ? `CHANNEL + VDS ${signedDrainVoltage > 0 ? '+' : '−'} · CURRENT FLOWS` : channelFormed ? 'CHANNEL EXISTS · VDS IS ZERO' : 'NO INDUCED CHANNEL'}</strong><span>{conducting ? `electrons move source → drain · ${Math.round(drainVoltage * 100)}% speed` : channelFormed ? 'no source-to-drain push, so no current' : 'gate field has not formed a channel'}</span></div>
       </div>
       <aside className="particle-controls">
         <p className="tutorial-kicker">YOU CONTROL THE GATE</p><h3>Change the electric field.</h3>
-        <p>The insulated gate sets up an electric field. That field controls whether a channel exists between source and drain. A separate voltage across source and drain (VDS) is what pushes charge through an existing channel.</p>
+        <p>The insulated gate sets up an electric field. That field controls whether a channel exists between source and drain. A separate voltage across source and drain (VDS) pushes electrons through an existing channel. Their illustrative speed rises until VDSsat, then stays constant.</p>
         <label className="slider-label" htmlFor="nmos-gate-voltage"><span>Gate-to-source voltage · VGS</span><output>+{Math.round(gateVoltage * 100)}%</output></label>
         <div className={`gate-slider-wrap${channelFormed ? ' threshold-crossed' : ''}`} style={{ '--threshold-position': `${threshold * 100}%` }}><input id="nmos-gate-voltage" type="range" min="0" max="100" value={Math.round(gateVoltage * 100)} onChange={(event) => onGateVoltageChange(Number(event.target.value) / 100)} style={{ '--slider-position': `${gateVoltage * 100}%` }} /><span className="threshold-mark" aria-hidden="true" /><span className="threshold-label">Vₜ</span></div>
         <div className="slider-ends"><span>0%</span><span>100%</span></div><p className="threshold-explainer">Vₜ marks the approximate point where a conducting channel starts to form.</p>
         <label className="slider-label second-slider-label" htmlFor="nmos-drain-voltage"><span>Drain-to-source voltage · VDS = VD − VS</span><output>{drainVoltage > 0 ? '+' : ''}{Math.round(drainVoltage * 100)}%</output></label>
-        <input id="nmos-drain-voltage" type="range" min="0" max="100" value={Math.round(drainVoltage * 100)} onChange={(event) => onDrainVoltageChange(Number(event.target.value) / 100)} style={{ '--slider-position': `${drainVoltage * 100}%` }} />
+        <div className="drain-slider-wrap" style={{ '--saturation-position': '60%' }}><input id="nmos-drain-voltage" type="range" min="0" max="100" value={Math.round(drainVoltage * 100)} onChange={(event) => onDrainVoltageChange(Number(event.target.value) / 100)} style={{ '--slider-position': `${drainVoltage * 100}%` }} /><span className="saturation-mark" aria-hidden="true" /><span className="saturation-label">V<sub>DSsat</sub></span></div>
         <div className="slider-ends"><span>0 VDS</span><span>+100% VDS</span></div>
         <div className="physical-rule"><span className="rule-glyph">{conducting ? '↔' : channelFormed ? '∥' : '⊣'}</span><p><strong>{conducting ? 'Channel exists and VDS drives current.' : channelFormed ? 'Channel exists, but VDS is zero.' : 'Gate field has not formed a channel.'}</strong><small>NMOS channel forms as VGS rises above its threshold.</small></p></div>
         <div className="flow-key"><span><i className="electron-swatch" />Electrons (−)</span><span><i className="current-swatch" />Conventional current (+)</span></div>

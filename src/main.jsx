@@ -13,16 +13,16 @@ const tabs = [
   { id: 'nor', name: 'NOR gate', tag: 'FOUR TRANSISTORS' },
 ];
 
-function carrierPositions(conducting, direction, count = 8) {
+function carrierPositions(conducting, direction, count = 8, velocity = 1) {
   const [positions, setPositions] = useState(() => Array.from({ length: count }, (_, index) => index / count));
 
   useEffect(() => {
     if (!conducting) return undefined;
     const timer = window.setInterval(() => {
-      setPositions((current) => current.map((position) => (position + direction * 0.004 + 1) % 1));
+      setPositions((current) => current.map((position) => (position + direction * 0.004 * (0.5 + Math.min(velocity, 0.6) * 14.5) + 1) % 1));
     }, 40);
     return () => window.clearInterval(timer);
-  }, [conducting, direction]);
+  }, [conducting, direction, velocity]);
 
   return positions;
 }

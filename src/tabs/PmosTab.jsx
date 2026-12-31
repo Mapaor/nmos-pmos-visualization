@@ -8,12 +8,12 @@ export default function PmosTab({ gateVoltage, drainVoltage, onGateVoltageChange
   const drainBias = -drainVoltage;
   const conducting = channelFormed && Math.abs(drainBias) > 0.05;
   const signedDrainVoltage = drainBias;
-  const carriers = useCarrierPositions(conducting, 1, 5).map((position) => ({
+  const carriers = useCarrierPositions(conducting, 1, 5, Math.abs(drainBias)).map((position) => ({
     x: 530,
     y: 258 - position * 96,
     edgeOpacity: Math.max(0, Math.min(1, position / 0.2, (1 - position) / 0.2)),
   }));
-  const lampIntensity = conducting ? Math.max(0.18, Math.abs(drainBias)) : 0;
+  const lampIntensity = conducting ? 0.12 + 0.88 * Math.min(1, Math.max(0, (Math.abs(drainBias) - 0.05) / (0.6 - 0.05))) ** 1.8 : 0;
 
   return <section className="particle-lesson pmos-tab">
     <div className="particle-heading"><div><p className="tutorial-kicker">P-CHANNEL MOSFET · PHYSICAL PICTURE</p><h2>PMOS: build a channel</h2><p>Increase the negative gate-to-source voltage and watch the path appear.</p></div><span className="particle-step">ONE TRANSISTOR</span></div>
@@ -63,16 +63,16 @@ export default function PmosTab({ gateVoltage, drainVoltage, onGateVoltageChange
           <text x="630" y="145" className="current-label pmos-direction-label">CONVENTIONAL CURRENT · S → D</text>
           <text x="630" y="158" className="hole-label pmos-direction-label">HOLES · S → D</text>
         </svg>
-        <div className="particle-status"><span className={`state-led${conducting ? ' led-on' : ''}`} /><strong>{conducting ? `CHANNEL + VDS − · CURRENT FLOWS` : channelFormed ? 'CHANNEL EXISTS · VDS IS ZERO' : 'NO INDUCED CHANNEL'}</strong><span>{conducting ? 'holes move source → drain' : channelFormed ? 'no source-to-drain push, so no current' : 'gate field has not formed a channel'}</span></div>
+        <div className="particle-status"><span className={`state-led${conducting ? ' led-on' : ''}`} /><strong>{conducting ? `CHANNEL + VDS − · CURRENT FLOWS` : channelFormed ? 'CHANNEL EXISTS · VDS IS ZERO' : 'NO INDUCED CHANNEL'}</strong><span>{conducting ? `holes move source → drain · ${Math.round(Math.abs(drainBias) * 100)}% speed` : channelFormed ? 'no source-to-drain push, so no current' : 'gate field has not formed a channel'}</span></div>
       </div>
       <aside className="particle-controls">
         <p className="tutorial-kicker">YOU CONTROL THE GATE</p><h3>Change the electric field.</h3>
-        <p>The insulated gate sets up an electric field. A sufficiently negative gate-to-source voltage forms a PMOS channel. A separate voltage across source and drain (VDS) pushes holes through that channel.</p>
+        <p>The insulated gate sets up an electric field. A sufficiently negative gate-to-source voltage forms a PMOS channel. A separate voltage across source and drain (VDS) pushes holes through that channel. Their illustrative speed rises with |VDS| until VDSsat, then stays constant.</p>
         <label className="slider-label" htmlFor="pmos-gate-voltage"><span>Gate-to-source voltage · VGS</span><output>−{Math.round(gateVoltage * 100)}%</output></label>
         <div className={`gate-slider-wrap reverse-gate-slider${channelFormed ? ' threshold-crossed' : ''}`} style={{ '--threshold-position': `${threshold * 100}%` }}><input id="pmos-gate-voltage" type="range" min="0" max="100" value={Math.round(gateVoltage * 100)} onChange={(event) => onGateVoltageChange(Number(event.target.value) / 100)} style={{ '--slider-position': `${gateVoltage * 100}%`, '--slider-thumb-color': gateVoltage > 0 ? '#75bb55' : '#aeb3a9' }} /><span className="threshold-mark" aria-hidden="true" /><span className="threshold-label">Vₜ</span></div>
         <div className="slider-ends reverse-slider-ends"><span>−100%</span><span>0%</span></div><p className="threshold-explainer">Vₜ marks the approximate point where a conducting channel starts to form.</p>
         <label className="slider-label second-slider-label" htmlFor="pmos-drain-voltage"><span>Drain-to-source voltage · VDS = VD − VS</span><output>{signedDrainVoltage < 0 ? '−' : ''}{Math.round(Math.abs(signedDrainVoltage) * 100)}%</output></label>
-        <input id="pmos-drain-voltage" type="range" min="0" max="100" value={Math.round(drainVoltage * 100)} onChange={(event) => onDrainVoltageChange(Number(event.target.value) / 100)} style={{ '--slider-position': `${drainVoltage * 100}%`, '--slider-thumb-color': drainVoltage > 0 ? '#75bb55' : '#aeb3a9' }} className="reverse-drain-slider" />
+        <div className="drain-slider-wrap reverse-drain-slider-wrap" style={{ '--saturation-position': '40%' }}><input id="pmos-drain-voltage" type="range" min="0" max="100" value={Math.round(drainVoltage * 100)} onChange={(event) => onDrainVoltageChange(Number(event.target.value) / 100)} style={{ '--slider-position': `${drainVoltage * 100}%`, '--slider-thumb-color': drainVoltage > 0 ? '#75bb55' : '#aeb3a9' }} className="reverse-drain-slider" /><span className="saturation-mark" aria-hidden="true" /><span className="saturation-label">V<sub>DSsat</sub></span></div>
         <div className="slider-ends reverse-slider-ends"><span>−100% VDS</span><span>0 VDS</span></div>
         <div className="physical-rule"><span className="rule-glyph">{conducting ? '↔' : channelFormed ? '∥' : '⊣'}</span><p><strong>{conducting ? 'Channel exists and VDS drives current.' : channelFormed ? 'Channel exists, but VDS is zero.' : 'Gate field has not formed a channel.'}</strong><small>PMOS channel forms as VGS becomes sufficiently negative relative to its source.</small></p></div>
         <div className="flow-key"><span><i className="hole-swatch" />Holes (+)</span><span><i className="current-swatch" />Conventional current (+)</span></div>

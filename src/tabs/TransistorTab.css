@@ -83,6 +83,7 @@
 }
 .lamp-on {
   fill: #ffe48a;
+  fill-opacity: var(--lamp-intensity);
   filter: drop-shadow(0 0 13px rgba(240, 193, 65, var(--lamp-intensity)));
 }
 .lamp-filament {
@@ -246,8 +247,34 @@
   font-size: 9px;
   color: #4b7140;
 }
-.gate-slider-wrap {
+.gate-slider-wrap,
+.drain-slider-wrap {
   position: relative;
+}
+.drain-slider-wrap {
+  --saturation-position: 60%;
+}
+.saturation-mark {
+  position: absolute;
+  left: var(--saturation-position);
+  top: 2px;
+  height: 13px;
+  border-left: 1px dashed #6f9c56;
+  pointer-events: none;
+}
+.saturation-label {
+  position: absolute;
+  left: var(--saturation-position);
+  top: 14px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-family: var(--mono);
+  font-size: 7px;
+  color: #55833f;
+}
+.reverse-drain-slider-wrap .saturation-mark,
+.reverse-drain-slider-wrap .saturation-label {
+  left: calc(100% - var(--saturation-position));
 }
 .particle-controls input[type="range"] {
   width: 100%;
