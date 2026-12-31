@@ -55,7 +55,10 @@ export default function NmosBasicTab({ gateVoltage, drainVoltage, onGateVoltageC
 
           <line x1="530" y1="170" x2="530" y2="250" className={`particle-channel${channelFormed ? ' channel-opened' : ''}`} />
           <line x1="565" y1="210" x2="610" y2="210" className="gate-control-wire secondary-circuit-wire" />
-          <line x1="450" y1="210" x2="450" y2="350" className="gate-control-wire secondary-circuit-wire" />
+          <line x1="450" y1="210" x2="450" y2="304" className="gate-control-wire secondary-circuit-wire" />
+          <line x1="450" y1="316" x2="450" y2="350" className="gate-control-wire secondary-circuit-wire" />
+          <path d="M450 304 A6 6 0 0 1 450 316" fill="none" stroke="var(--paper)" strokeWidth="4" />
+          <path d="M450 304 A6 6 0 0 1 450 316" className="gate-control-wire secondary-circuit-wire" fill="none" />
           <line x1="610" y1="210" x2="610" y2="240" className="gate-control-wire secondary-circuit-wire" />
           <line x1="610" y1="320" x2="610" y2="350" className="gate-control-wire secondary-circuit-wire" />
           <line x1="610" y1="240" x2="610" y2="320" className="gate-control-wire secondary-circuit-wire" />
