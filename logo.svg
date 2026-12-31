@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- Circular background -->
+  <circle cx="100" cy="100" r="94" fill="#FFF4CC"/>
+
+  <g fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- Upper contact: BLUE-GRAY -->
+    <g stroke="#607D9B">
+      <path d="M100 65 H145"/>
+      <path d="M145 65 V40"/>
+    </g>
+
+    <!-- Lower contact: BLUE-GRAY -->
+    <g stroke="#607D9B">
+      <path d="M100 135 H145"/>
+      <path d="M145 135 V160"/>
+    </g>
+
+    <!-- Gate: BLACK -->
+    <g stroke="#171717" opacity="0.9">
+      <path d="M25 100 H75"/>
+      <path d="M75 65 V135"/>
+    </g>
+
+    <!-- Drain and Source: GREEN (foreground) -->
+    <path d="M100 50 V150" stroke="#35B96B"/>
+
+  </g>
+</svg>

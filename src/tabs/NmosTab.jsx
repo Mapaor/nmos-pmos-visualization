@@ -21,8 +21,21 @@ export default function NmosTab({ gateVoltage, drainVoltage, onGateVoltageChange
         <svg className="particle-circuit" viewBox="0 0 760 470" role="img" aria-label={`NMOS transistor. Gate to source voltage ${Math.round(gateVoltage * 100)} percent; drain to source voltage ${Math.round(drainVoltage * 100)} percent. ${conducting ? 'Channel conducts.' : 'No current flows.'}`}>
           <defs>
             <marker id="nmos-current-arrow" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 z" fill="#858b80" /></marker>
-            <marker id="nmos-electron-arrow" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 z" fill="#548fdf" /></marker>
+            <marker id="nmos-electron-arrow" markerWidth="7" height="7" refX="5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 z" fill="#548fdf" /></marker>
+            <marker id="nmos-corner-current-arrow" markerWidth="4" markerHeight="4" refX="3" refY="2" orient="auto"><path d="M0 0 L4 2 L0 4 z" fill="#858b80" /></marker>
           </defs>
+          <circle cx="55" cy="420" r="52" className="lamp-bulb circuit-corner-circle" />
+          <g className="circuit-corner-symbol">
+            <line x1="55" y1="395" x2="55" y2="407" className="corner-terminal-wire" />
+            <line x1="55" y1="433" x2="55" y2="445" className="corner-terminal-wire" />
+            <line x1="55" y1="407" x2="55" y2="433" className="corner-channel" />
+            <line x1="38" y1="420" x2="49" y2="420" className="corner-gate-wire" />
+            <line x1="49" y1="407" x2="49" y2="433" className="corner-gate" />
+            <text x="55" y="392" textAnchor="middle" className="corner-terminal-label">D</text>
+            <text x="55" y="456" textAnchor="middle" className="corner-terminal-label">S</text>
+            <text x="36" y="423" textAnchor="end" className="corner-terminal-label">G</text>
+            <line x1="73" y1="408" x2="73" y2="432" className="corner-current-arrow" markerEnd="url(#nmos-corner-current-arrow)" />
+          </g>
           <text x="170" y="75" textAnchor="middle" className="particle-part-label">BATTERY</text>
           <text x="130" y="220" textAnchor="end" className="gate-voltage-label">VDS +{Math.round(drainVoltage * 100)}%</text>
           <text x="350" y="75" textAnchor="middle" className="particle-part-label">LAMP</text>
@@ -65,7 +78,7 @@ export default function NmosTab({ gateVoltage, drainVoltage, onGateVoltageChange
           <text x="630" y="145" className="current-label pmos-direction-label">CONVENTIONAL CURRENT · D → S</text>
           <text x="630" y="158" className="electron-label pmos-direction-label">ELECTRONS · S → D</text>
         </svg>
-        <div className="particle-status"><span className={`state-led${conducting ? ' led-on' : ''}`} /><strong>{conducting ? `CHANNEL + VDS ${signedDrainVoltage > 0 ? '+' : '−'} · CURRENT FLOWS` : channelFormed ? 'CHANNEL EXISTS · VDS IS ZERO' : 'NO INDUCED CHANNEL'}</strong><span>{conducting ? `electrons move source → drain · ${Math.round(drainVoltage * 100)}% speed` : channelFormed ? 'no source-to-drain push, so no current' : 'gate field has not formed a channel'}</span></div>
+        {(conducting || channelFormed) && <div className="particle-status"><span className={`state-led${conducting ? ' led-on' : ''}`} /><strong>{conducting ? `CHANNEL + VDS ${signedDrainVoltage > 0 ? '+' : '−'} · CURRENT FLOWS` : 'CHANNEL EXISTS · VDS IS ZERO'}</strong><span>{conducting ? `electrons move source → drain · ${Math.round(drainVoltage * 100)}% speed` : 'no source-to-drain push, so no current'}</span></div>}
       </div>
       <aside className="particle-controls">
         <p className="tutorial-kicker">YOU CONTROL THE GATE</p><h3>Change the electric field.</h3>
@@ -76,7 +89,7 @@ export default function NmosTab({ gateVoltage, drainVoltage, onGateVoltageChange
         <label className="slider-label second-slider-label" htmlFor="nmos-drain-voltage"><span>Drain-to-source voltage · VDS = VD − VS</span><output>{drainVoltage > 0 ? '+' : ''}{Math.round(drainVoltage * 100)}%</output></label>
         <div className="drain-slider-wrap" style={{ '--saturation-position': '60%' }}><input id="nmos-drain-voltage" type="range" min="0" max="100" value={Math.round(drainVoltage * 100)} onChange={(event) => onDrainVoltageChange(Number(event.target.value) / 100)} style={{ '--slider-position': `${drainVoltage * 100}%` }} /><span className="saturation-mark" aria-hidden="true" /><span className="saturation-label">V<sub>DSsat</sub></span></div>
         <div className="slider-ends"><span>0 VDS</span><span>+100% VDS</span></div>
-        <div className="physical-rule"><span className="rule-glyph">{conducting ? '↔' : channelFormed ? '∥' : '⊣'}</span><p><strong>{conducting ? 'Channel exists and VDS drives current.' : channelFormed ? 'Channel exists, but VDS is zero.' : 'Gate field has not formed a channel.'}</strong><small>NMOS channel forms as VGS rises above its threshold.</small></p></div>
+
         <div className="flow-key"><span><i className="electron-swatch" />Electrons (−)</span><span><i className="current-swatch" />Conventional current (+)</span></div>
         <p className="accuracy-note">Electrons move source → drain through the channel. Carriers do not cross the insulated gate. Motion is illustrative, not a device-level simulation.</p>
       </aside>
