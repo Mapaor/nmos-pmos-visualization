@@ -29,6 +29,7 @@ export default function PmosSchematicSwitchTab({ gateVoltage, drainVoltage, onGa
           <text x="130" y="220" textAnchor="end" className="gate-voltage-label">VDD {drainBias < 0 ? '−' : '+'}{Math.round(Math.abs(drainBias) * 100)}%</text>
           <text x="350" y="75" textAnchor="middle" className="particle-part-label">LAMP</text>
           <path d="M170 195 V110 H320" className={`particle-wire${conducting ? ' wire-conducting' : ''}`} />
+          <line x1="610" y1="210" x2="610" y2="260" className="particle-wire" />
           <path d="M530 250 V260 H610 V310 H170 V235" className={`particle-wire${conducting ? ' wire-conducting' : ''}`} />
           <line x1="153" y1="235" x2="187" y2="235" className="battery-terminal" />
           <line x1="161" y1="195" x2="179" y2="195" className="battery-terminal short" />
@@ -56,7 +57,6 @@ export default function PmosSchematicSwitchTab({ gateVoltage, drainVoltage, onGa
             </>
           )}
           <line x1="565" y1="210" x2="610" y2="210" className="particle-wire" />
-          <line x1="610" y1="210" x2="610" y2="260" className="particle-wire" />
           <line x1="450" y1="210" x2="450" y2="246" className="particle-wire" />
           <g aria-hidden="true">
             <circle cx="450" cy="240" r="9" fill="#747d72" />

@@ -27,6 +27,7 @@ export default function NmosSchematicSwitchTab({ gateVoltage, drainVoltage, onGa
           <text x="130" y="220" textAnchor="end" className="gate-voltage-label">VDD +{Math.round(drainVoltage * 100)}%</text>
           <text x="350" y="75" textAnchor="middle" className="particle-part-label">LAMP</text>
           <path d="M170 195 V110 H320" className={`particle-wire${conducting ? ' wire-conducting' : ''}`} />
+          <line x1="610" y1="210" x2="610" y2={isSchematicView ? 260 : 240} className="particle-wire" />
           <path d="M530 250 V260 H610 V310 H170 V235" className={`particle-wire${conducting ? ' wire-conducting' : ''}`} />
 
           {!isSchematicView && <path d="M575 252 V268 M580 255 V265 M585 258 V262" className="gate-control-wire secondary-circuit-wire" />}
@@ -56,7 +57,6 @@ export default function NmosSchematicSwitchTab({ gateVoltage, drainVoltage, onGa
             </>
           )}
           <line x1="565" y1="210" x2="610" y2="210" className="particle-wire" />
-          <line x1="610" y1="210" x2="610" y2={isSchematicView ? 260 : 240} className="particle-wire" />
           {!isSchematicView && <path d="M602 240 H618 M605 245 H615 M608 250 H612" className="gate-control-wire secondary-circuit-wire" />}
           <line x1="450" y1="210" x2="450" y2="246" className="particle-wire" />
           <g aria-hidden="true">
