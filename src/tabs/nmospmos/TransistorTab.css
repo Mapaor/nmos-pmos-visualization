@@ -198,6 +198,27 @@
   stroke-width: 2;
   stroke-dasharray: 4 4;
 }
+
+.schematic-capacitor-resistor-tab .particle-gate,
+.schematic-capacitor-resistor-tab .particle-channel,
+.schematic-capacitor-resistor-tab .field-indicator {
+  fill: none;
+  stroke: #747d72;
+  stroke-width: 3;
+  stroke-dasharray: none;
+  stroke-linecap: round;
+  opacity: 1;
+}
+
+.pmos-tab.schematic-capacitor-resistor-tab .particle-gate,
+.pmos-tab.schematic-capacitor-resistor-tab .particle-channel,
+.pmos-tab.schematic-capacitor-resistor-tab .field-indicator {
+  stroke: #747d72;
+  stroke-width: 3;
+  stroke-dasharray: none;
+  stroke-linecap: round;
+  opacity: 1;
+}
 .substrate-type-arrow {
   stroke: #b9beb3;
   stroke-width: 1.5;
