@@ -41,12 +41,18 @@ export default function PmosSchematicSwitchTab({ gateVoltage, drainVoltage, onGa
           <path d="M380 110 H610 V160 H530 V170" className={`particle-wire${conducting ? ' wire-conducting' : ''}`} />
 
           {channelFormed ? (
-            <line x1="530" y1="170" x2="530" y2="250" className="particle-channel channel-opened" />
+            <>
+              <line x1="530" y1="170" x2="530" y2="250" className="particle-channel channel-opened" />
+              <circle cx="530" cy="198" r="3" fill="none" className="channel-opened" strokeWidth="2" />
+              <circle cx="530" cy="221" r="3" fill="none" className="channel-opened" strokeWidth="2" />
+            </>
           ) : (
             <>
               <line x1="530" y1="170" x2="530" y2="196" className="particle-channel" />
               <line x1="530" y1="221" x2="530" y2="250" className="particle-channel" />
               <line x1="530" y1="221" x2="520" y2="201" className="particle-channel" />
+              <circle cx="530" cy="221" r="3" fill="none" stroke="#b8bdb2" strokeWidth="2" />
+              <circle cx="520" cy="201" r="3" fill="none" stroke="#b8bdb2" strokeWidth="2" />
             </>
           )}
           <line x1="565" y1="210" x2="610" y2="210" className="particle-wire" />
