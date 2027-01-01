@@ -25,7 +25,7 @@ export default function NmosSchematicTransistorTab({ gateVoltage, drainVoltage, 
             <marker id="nmos-corner-current-arrow" markerWidth="4" markerHeight="4" refX="3" refY="2" orient="auto"><path d="M0 0 L4 2 L0 4 z" fill="#858b80" /></marker>
           </defs>
           <circle cx="55" cy="420" r="52" className="lamp-bulb circuit-corner-circle" />
-          <image href="/NMOS-transistor.png" x="130" y="368" width="212" height="104" preserveAspectRatio="xMidYMid meet" />
+          <image href="/NMOS-transistor.png" x="130" y="354" width="336" height="132" preserveAspectRatio="xMidYMid meet" />
           <g className="circuit-corner-symbol">
             <line x1="55" y1="395" x2="55" y2="407" className="corner-terminal-wire" />
             <line x1="55" y1="433" x2="55" y2="445" className="corner-terminal-wire" />
