@@ -80,13 +80,17 @@ export default function PmosSchematicTransistorTab({ gateVoltage, drainVoltage, 
           </g>
           <line x1="500" y1="180" x2="500" y2="240" className="particle-wire" />
           <path d="M450 210 H500" className="particle-wire" />
-          <text x="480" y="201" textAnchor="middle" className="particle-part-label">GATE</text>
+          <text x="480" y="196" textAnchor="middle" className="particle-part-label">GATE</text>
           <text x="450" y="270" textAnchor="middle" className="gate-voltage-label">VGB −{Math.round(gateVoltage * 100)}%</text>
-          <text x="553" y="210" textAnchor="middle" transform="rotate(-90 553 210)" className="particle-small-label">{channelFormed ? 'INDUCED CHANNEL' : 'NO CHANNEL'}</text>
-          <text x="530" y="159" textAnchor="middle" className="terminal-label">DRAIN −</text>
+
+          <text x="530" y="154" textAnchor="middle" className="terminal-label">DRAIN −</text>
           <text x="530" y="272" textAnchor="middle" className="terminal-label">SOURCE +</text>
           <path d="M565 180 V240" className="field-indicator" />
-          <text x="575" y="201" className="field-label">SUBSTRATE</text>
+          <text x="575" y="196" className="field-label">SUBSTRATE</text>
+          <text x="553" y="223" textAnchor="end" className="field-label">P</text>
+          <text x="580" y="223" className="field-label">N</text>
+          <line x1="560" y1="220" x2="570" y2="220" className="substrate-type-arrow" />
+          <path d="M570 217 L574 220 L570 223 Z" className="substrate-type-arrowhead" />
           {carriers.map((particle, index) => <g key={index} style={{ opacity: conducting ? particle.edgeOpacity : 0 }}><circle cx={particle.x} cy={particle.y} r="4.5" fill="#d48342" stroke="#fff" strokeWidth="1" /><circle cx={particle.x} cy={particle.y} r="2" fill="#fbfbf7" stroke="none" /></g>)}
           <line x1="590" y1="165" x2="590" y2="128" className="current-direction" markerEnd="url(#pmos-current-arrow)" />
           <line x1="610" y1="165" x2="610" y2="128" className="hole-direction" markerEnd="url(#pmos-hole-arrow)" />

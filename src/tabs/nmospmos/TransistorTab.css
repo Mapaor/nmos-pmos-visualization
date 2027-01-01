@@ -60,6 +60,7 @@
   font-size: 8px;
   letter-spacing: 0.12em;
 }
+
 .battery-body {
   fill: #e9efe3;
   stroke: #7f887b;
@@ -196,6 +197,17 @@
   stroke: #d6dacf;
   stroke-width: 2;
   stroke-dasharray: 4 4;
+}
+.substrate-type-arrow {
+  stroke: #d6dacf;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+.substrate-type-arrowhead {
+  fill: #d6dacf;
+  stroke: #d6dacf;
+  stroke-width: 0.8;
+  stroke-linejoin: round;
 }
 .field-active {
   stroke: #8acb68;

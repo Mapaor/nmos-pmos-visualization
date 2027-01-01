@@ -65,13 +65,17 @@ export default function NmosSchematicTransistorTab({ gateVoltage, drainVoltage, 
           </g>
           <line x1="500" y1="180" x2="500" y2="240" className="particle-wire" />
           <path d="M450 210 H500" className="particle-wire" />
-          <text x="480" y="201" textAnchor="middle" className="particle-part-label">GATE</text>
+          <text x="480" y="196" textAnchor="middle" className="particle-part-label">GATE</text>
           <text x="450" y="270" textAnchor="middle" className="gate-voltage-label">VG +{Math.round(gateVoltage * 100)}%</text>
-          <text x="553" y="210" textAnchor="middle" transform="rotate(-90 553 210)" className="particle-small-label">{channelFormed ? 'INDUCED CHANNEL' : 'NO CHANNEL'}</text>
+
           <text x="530" y="154" textAnchor="middle" className="terminal-label">DRAIN +</text>
           <text x="530" y="272" textAnchor="middle" className="terminal-label">SOURCE −</text>
           <path d="M565 180 V240" className="field-indicator" />
-          <text x="575" y="201" className="field-label">SUBSTRATE</text>
+          <text x="575" y="196" className="field-label">SUBSTRATE</text>
+          <text x="550" y="223" textAnchor="end" className="field-label">N</text>
+          <text x="577" y="223" className="field-label">P</text>
+          <line x1="570" y1="220" x2="560" y2="220" className="substrate-type-arrow" />
+          <path d="M560 217 L556 220 L560 223 Z" className="substrate-type-arrowhead" />
           {carriers.map((particle, index) => <circle key={index} cx={particle.x} cy={particle.y} r="4.5" className="electron-particle" style={{ opacity: conducting ? particle.edgeOpacity : 0 }} />)}
           <line x1="590" y1="128" x2="590" y2="165" className="current-direction" markerEnd="url(#nmos-current-arrow)" />
           <line x1="610" y1="165" x2="610" y2="128" className="electron-direction" markerEnd="url(#nmos-electron-arrow)" />
