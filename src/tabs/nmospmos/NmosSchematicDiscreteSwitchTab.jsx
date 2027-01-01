@@ -3,8 +3,10 @@ import './TransistorTab.css';
 
 const threshold = 0.52;
 
-export default function NmosSchematicDiscreteSwitchTab({ gateVoltage, drainVoltage, onGateVoltageChange, onDrainVoltageChange, useCarrierPositions, isSchematicView = false }) {
+export default function NmosSchematicDiscreteSwitchTab({ gateVoltage, drainVoltage, onGateVoltageChange, onDrainVoltageChange, gateLabelMode, onGateLabelModeChange, useCarrierPositions, isSchematicView = false }) {
   const discreteGateVoltage = gateVoltage >= 0.5 ? 1 : 0;
+  const binaryDisplay = gateLabelMode === 'binary';
+  const gateDisplayValue = binaryDisplay ? String(discreteGateVoltage) : discreteGateVoltage ? 'VDD' : '0';
   const channelFormed = discreteGateVoltage > threshold;
   const conducting = channelFormed && drainVoltage > 0.05;
   const signedDrainVoltage = drainVoltage;
@@ -67,7 +69,7 @@ export default function NmosSchematicDiscreteSwitchTab({ gateVoltage, drainVolta
           <line x1="500" y1="180" x2="500" y2="240" className="particle-wire" />
           <path d="M450 210 H500" className="particle-wire" />
           <text x="480" y="196" textAnchor="middle" className="particle-part-label">GATE</text>
-          <text x="450" y="270" textAnchor="middle" className="gate-voltage-label">VG {discreteGateVoltage ? 'VDD' : '0'}</text>
+          <text x="450" y="270" textAnchor="middle" className="gate-voltage-label">VG {gateDisplayValue}</text>
 
           <text x="530" y="154" textAnchor="middle" className="terminal-label">DRAIN +</text>
           <text x="530" y="272" textAnchor="middle" className="terminal-label">SOURCE −</text>
@@ -88,9 +90,10 @@ export default function NmosSchematicDiscreteSwitchTab({ gateVoltage, drainVolta
       <aside className="particle-controls">
         <p className="tutorial-kicker">YOU CONTROL THE GATE</p><h3>Change the electric field.</h3>
         <p>The insulated gate sets up an electric field. That field controls whether a channel exists between source and drain. A separate voltage across source and drain (VDS) pushes electrons through an existing channel. Their illustrative speed rises until VDSsat, then stays constant.</p>
-        <label className="slider-label" htmlFor="nmos-gate-voltage"><span>Gate voltage · VG</span><output>{discreteGateVoltage ? 'VDD' : '0'}</output></label>
+        <div className="gate-display-control"><span className="gate-display-label">Display as</span><div className="gate-display-toggle" role="group" aria-label="Gate voltage display mode"><button type="button" aria-pressed={!binaryDisplay} onClick={() => onGateLabelModeChange('voltage')}>Voltage</button><button type="button" aria-pressed={binaryDisplay} onClick={() => onGateLabelModeChange('binary')}>Binary</button></div></div>
+        <label className="slider-label" htmlFor="nmos-gate-voltage"><span>Gate voltage · VG</span><output>{gateDisplayValue}</output></label>
         <div className={`gate-slider-wrap${channelFormed ? ' threshold-crossed' : ''}`} style={{ '--threshold-position': `${threshold * 100}%` }}><input id="nmos-gate-voltage" type="range" min="0" max="100" step="100" value={Math.round(discreteGateVoltage * 100)} onChange={(event) => onGateVoltageChange(Number(event.target.value) / 100)} style={{ '--slider-position': `${discreteGateVoltage * 100}%` }} /><span className="threshold-mark" aria-hidden="true" /><span className="threshold-label">Vₜ</span></div>
-        <div className="slider-ends"><span>0</span><span>VDD</span></div><p className="threshold-explainer">Vₜ marks the approximate point where a conducting channel starts to form.</p>
+        <div className="slider-ends"><span>0</span><span>{binaryDisplay ? '1' : 'VDD'}</span></div><p className="threshold-explainer">Vₜ marks the approximate point where a conducting channel starts to form.</p>
         <label className="slider-label second-slider-label" htmlFor="nmos-drain-voltage"><span>Drain supply voltage · VDD</span><output>{drainVoltage > 0 ? '+' : ''}{Math.round(drainVoltage * 100)}%</output></label>
         <p className="voltage-formula">VDD = VDS + VLamp, where VDS = VD − VS</p>
         <div className="drain-slider-wrap" style={{ '--saturation-position': '60%' }}><input id="nmos-drain-voltage" type="range" min="0" max="100" value={Math.round(drainVoltage * 100)} onChange={(event) => onDrainVoltageChange(Number(event.target.value) / 100)} style={{ '--slider-position': `${drainVoltage * 100}%` }} /><span className="saturation-mark" aria-hidden="true" /><span className="saturation-label">V<sub>DSsat</sub> + VLamp</span></div>

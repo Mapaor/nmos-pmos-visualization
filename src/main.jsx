@@ -131,6 +131,7 @@ function App() {
   const [nmosDrainVoltage, setNmosDrainVoltage] = useState(0);
   const [pmosGateVoltage, setPmosGateVoltage] = useState(0);
   const [pmosDrainVoltage, setPmosDrainVoltage] = useState(0);
+  const [gateLabelMode, setGateLabelMode] = useState('voltage');
   const selectedTab = tabs.find((tab) => tab.id === activeTab);
   const selectedTransistorGroup = transistorGroups.find((group) => group.id === transistorGroup);
   const NmosComponent = nmosViews[transistorView];
@@ -218,6 +219,8 @@ function App() {
           drainVoltage={nmosDrainVoltage}
           onGateVoltageChange={setNmosGateVoltage}
           onDrainVoltageChange={setNmosDrainVoltage}
+          gateLabelMode={gateLabelMode}
+          onGateLabelModeChange={setGateLabelMode}
           useCarrierPositions={carrierPositions}
           isSchematicView={transistorGroup === 'schematic'}
         />
@@ -228,6 +231,8 @@ function App() {
           drainVoltage={pmosDrainVoltage}
           onGateVoltageChange={setPmosGateVoltage}
           onDrainVoltageChange={setPmosDrainVoltage}
+          gateLabelMode={gateLabelMode}
+          onGateLabelModeChange={setGateLabelMode}
           useCarrierPositions={carrierPositions}
           isSchematicView={transistorGroup === 'schematic'}
           showSchematicCornerControls={transistorGroup === 'schematic'}
