@@ -70,7 +70,7 @@ export default function NmosSchematicDiscreteSwitchTab({ gateVoltage, drainVolta
           <line x1="500" y1="180" x2="500" y2="240" className="particle-wire" />
           <path d="M450 210 H500" className="particle-wire" />
           <text x="480" y="196" textAnchor="middle" className="particle-part-label">GATE</text>
-          <text x="430" y="244" textAnchor="end" className="gate-voltage-label discrete-switch-voltage-label">VG {gateDisplayValue}</text>
+          <text x="430" y="244" textAnchor="end" className="gate-voltage-label discrete-switch-voltage-label">VG = {gateDisplayValue}</text>
 
           <text x="530" y="154" textAnchor="middle" className="terminal-label">DRAIN +</text>
           <text x="530" y="272" textAnchor="middle" className="terminal-label">SOURCE −</text>
