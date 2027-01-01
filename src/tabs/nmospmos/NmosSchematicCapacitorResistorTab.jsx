@@ -5,6 +5,7 @@ const threshold = 0.52;
 
 export default function NmosSchematicCapacitorResistorTab({ gateVoltage, drainVoltage, onGateVoltageChange, onDrainVoltageChange, useCarrierPositions }) {
   const channelFormed = gateVoltage > threshold;
+  const channelZigzagAmplitude = 40 - 32 * Math.min(1, Math.max(0, gateVoltage / threshold));
   const conducting = channelFormed && drainVoltage > 0.05;
   const signedDrainVoltage = drainVoltage;
   const carriers = useCarrierPositions(conducting, 1, 5, drainVoltage).map((position) => ({
@@ -41,7 +42,7 @@ export default function NmosSchematicCapacitorResistorTab({ gateVoltage, drainVo
           <path d="M338 110 L344 102 L350 118 L356 102 L362 110" className={`lamp-filament${conducting ? ' filament-on' : ''}`} />
           <path d="M380 110 H530 V170" className={`particle-wire${conducting ? ' wire-conducting' : ''}`} />
 
-          <path d="M530 170 L522 180 L538 190 L522 200 L538 210 L522 220 L538 230 L530 240 V250" className={`particle-channel${channelFormed ? ' channel-opened' : ''}`} />
+          <path d={`M530 170 L${530 - channelZigzagAmplitude} 180 L${530 + channelZigzagAmplitude} 190 L${530 - channelZigzagAmplitude} 200 L${530 + channelZigzagAmplitude} 210 L${530 - channelZigzagAmplitude} 220 L${530 + channelZigzagAmplitude} 230 L530 240 V250`} className={`particle-channel${channelFormed ? ' channel-opened' : ''}`} />
           <line x1="565" y1="210" x2="610" y2="210" className="gate-control-wire secondary-circuit-wire" />
           <path d="M450 304 A6 6 0 0 1 450 316" fill="none" stroke="var(--paper)" strokeWidth="4" />
           <path d="M450 210 V304 A6 6 0 0 1 450 316 V350" className="gate-control-wire secondary-circuit-wire" fill="none" />
