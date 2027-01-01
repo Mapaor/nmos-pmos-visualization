@@ -4,7 +4,7 @@ import './TransistorTab.css';
 const threshold = 0.52;
 const drainSaturation = 0.6;
 
-export default function PmosSchematicTransistorTab({ gateVoltage, drainVoltage, onGateVoltageChange, onDrainVoltageChange, useCarrierPositions, isSchematicView = false, showSchematicCornerControls = false }) {
+export default function PmosSchematicTransistorTab({ gateVoltage, drainVoltage, onGateVoltageChange, onDrainVoltageChange, useCarrierPositions }) {
   const channelFormed = gateVoltage > threshold;
   const drainBias = -drainVoltage;
   const conducting = channelFormed && Math.abs(drainBias) > 0.05;
@@ -16,7 +16,7 @@ export default function PmosSchematicTransistorTab({ gateVoltage, drainVoltage, 
   }));
   const lampIntensity = conducting ? 0.3 + 0.7 * Math.min(1, Math.max(0, (Math.abs(drainBias) - 0.05) / (drainSaturation - 0.05))) ** 1.8 : 0;
 
-  return <section className={`particle-lesson pmos-tab${isSchematicView ? ' schematic-transistor-view' : ''}${showSchematicCornerControls ? ' show-schematic-corner-controls' : ''}`}>
+  return <section className="particle-lesson pmos-tab schematic-transistor-view show-schematic-corner-controls">
     <div className="particle-heading"><div><p className="tutorial-kicker">P-CHANNEL MOSFET · PHYSICAL PICTURE</p><h2>PMOS: build a channel</h2><p>Increase the negative gate-to-source voltage and watch the path appear.</p></div><span className="particle-step">ONE TRANSISTOR</span></div>
     <div className="particle-layout">
       <div className="particle-stage">
@@ -59,9 +59,7 @@ export default function PmosSchematicTransistorTab({ gateVoltage, drainVoltage, 
           <text x="130" y="220" textAnchor="end" className="gate-voltage-label">VDD {drainBias < 0 ? '−' : '+'}{Math.round(Math.abs(drainBias) * 100)}%</text>
           <text x="350" y="75" textAnchor="middle" className="particle-part-label">LAMP</text>
           <path d="M170 195 V110 H320" className={`particle-wire${conducting ? ' wire-conducting' : ''}`} />
-          <path d="M530 250 V310 H170 V235" className={`particle-wire${conducting ? ' wire-conducting' : ''}`} />
-          <line x1="530" y1="260" x2={isSchematicView ? 610 : 575} y2="260" className="gate-control-wire secondary-circuit-wire" />
-          {!isSchematicView && <path d="M575 252 V268 M580 255 V265 M585 258 V262" className="gate-control-wire secondary-circuit-wire" />}
+          <path d="M530 250 V260 H610 V310 H170 V235" className={`particle-wire${conducting ? ' wire-conducting' : ''}`} />
           <line x1="153" y1="235" x2="187" y2="235" className="battery-terminal" />
           <line x1="161" y1="195" x2="179" y2="195" className="battery-terminal short" />
           <text x="196" y="199" className="battery-polarity">−</text>
@@ -70,19 +68,18 @@ export default function PmosSchematicTransistorTab({ gateVoltage, drainVoltage, 
           <line x1="320" y1="110" x2="338" y2="110" className={`particle-wire${conducting ? ' wire-conducting' : ''}`} />
           <line x1="362" y1="110" x2="380" y2="110" className={`particle-wire${conducting ? ' wire-conducting' : ''}`} />
           <path d="M338 110 L344 102 L350 118 L356 102 L362 110" className={`lamp-filament${conducting ? ' filament-on' : ''}`} />
-          <path d="M380 110 H530 V170" className={`particle-wire${conducting ? ' wire-conducting' : ''}`} />
+          <path d="M380 110 H610 V160 H530 V170" className={`particle-wire${conducting ? ' wire-conducting' : ''}`} />
 
           <line x1="530" y1="170" x2="530" y2="250" className={`particle-channel${channelFormed ? ' channel-opened' : ''}`} />
-          <line x1="565" y1="210" x2="610" y2="210" className="gate-control-wire secondary-circuit-wire" />
-          <line x1="610" y1="210" x2="610" y2={isSchematicView ? 260 : 240} className="gate-control-wire secondary-circuit-wire" />
-          {!isSchematicView && <path d="M602 240 H618 M605 245 H615 M608 250 H612" className="gate-control-wire secondary-circuit-wire" />}
-          <line x1="450" y1="210" x2="450" y2="246" className="gate-control-wire secondary-circuit-wire" />
+          <line x1="565" y1="210" x2="610" y2="210" className="particle-wire" />
+          <line x1="610" y1="210" x2="610" y2="260" className="particle-wire" />
+          <line x1="450" y1="210" x2="450" y2="246" className="particle-wire" />
           <g aria-hidden="true">
             <circle cx="450" cy="240" r="9" fill="#747d72" />
             <text x="450" y="245" textAnchor="middle" fill="#fff" fontSize="13" fontWeight="700">+</text>
           </g>
-          <line x1="500" y1="180" x2="500" y2="240" className="particle-gate secondary-circuit-wire" />
-          <path d="M450 210 H500" className="gate-control-wire secondary-circuit-wire" />
+          <line x1="500" y1="180" x2="500" y2="240" className="particle-wire" />
+          <path d="M450 210 H500" className="particle-wire" />
           <text x="480" y="201" textAnchor="middle" className="particle-part-label">GATE</text>
           <text x="450" y="270" textAnchor="middle" className="gate-voltage-label">VGB −{Math.round(gateVoltage * 100)}%</text>
           <text x="553" y="210" textAnchor="middle" transform="rotate(-90 553 210)" className="particle-small-label">{channelFormed ? 'INDUCED CHANNEL' : 'NO CHANNEL'}</text>
