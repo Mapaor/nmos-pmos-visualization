@@ -79,6 +79,7 @@ export default function NmosSchematicTransistorTab({ gateVoltage, drainVoltage, 
           <text x="577" y="223" className="field-label">P</text>
           <line x1="570" y1="220" x2="560" y2="220" className="substrate-type-arrow" />
           <path d="M560 217 L556 220 L560 223 Z" className="substrate-type-arrowhead" />
+          <text x="565" y="232" textAnchor="middle" className="source-current-label"><tspan x="565" dy="0">CHANNEL</tspan><tspan x="565" dy="6">POLARITY</tspan></text>
           {carriers.map((particle, index) => <circle key={index} cx={particle.x} cy={particle.y} r="4.5" className="electron-particle" style={{ opacity: conducting ? particle.edgeOpacity : 0 }} />)}
           <line x1="590" y1="128" x2="590" y2="165" className="current-direction" markerEnd="url(#nmos-current-arrow)" />
           <line x1="610" y1="165" x2="610" y2="128" className="electron-direction" markerEnd="url(#nmos-electron-arrow)" />

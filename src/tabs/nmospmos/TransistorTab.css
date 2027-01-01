@@ -199,13 +199,13 @@
   stroke-dasharray: 4 4;
 }
 .substrate-type-arrow {
-  stroke: #d6dacf;
+  stroke: #b9beb3;
   stroke-width: 1.5;
   stroke-linecap: round;
 }
 .substrate-type-arrowhead {
-  fill: #d6dacf;
-  stroke: #d6dacf;
+  fill: #b9beb3;
+  stroke: #b9beb3;
   stroke-width: 0.8;
   stroke-linejoin: round;
 }

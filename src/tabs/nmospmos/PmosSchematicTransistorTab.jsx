@@ -94,6 +94,7 @@ export default function PmosSchematicTransistorTab({ gateVoltage, drainVoltage, 
           <text x="580" y="223" className="field-label">N</text>
           <line x1="560" y1="220" x2="570" y2="220" className="substrate-type-arrow" />
           <path d="M570 217 L574 220 L570 223 Z" className="substrate-type-arrowhead" />
+          <text x="565" y="232" textAnchor="middle" className="source-current-label"><tspan x="565" dy="0">CHANNEL</tspan><tspan x="565" dy="6">POLARITY</tspan></text>
           {carriers.map((particle, index) => <g key={index} style={{ opacity: conducting ? particle.edgeOpacity : 0 }}><circle cx={particle.x} cy={particle.y} r="4.5" fill="#d48342" stroke="#fff" strokeWidth="1" /><circle cx={particle.x} cy={particle.y} r="2" fill="#fbfbf7" stroke="none" /></g>)}
           <line x1="590" y1="165" x2="590" y2="128" className="current-direction" markerEnd="url(#pmos-current-arrow)" />
           <line x1="610" y1="165" x2="610" y2="128" className="hole-direction" markerEnd="url(#pmos-hole-arrow)" />
