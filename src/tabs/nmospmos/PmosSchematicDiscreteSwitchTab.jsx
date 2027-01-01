@@ -65,7 +65,7 @@ export default function PmosSchematicDiscreteSwitchTab({ gateVoltage, drainVolta
           <path d="M450 240 V285 H610" className="gate-node-link" />
           <g aria-hidden="true">
             <circle cx="450" cy="240" r="9" fill="#747d72" />
-            <text x="450" y="245" textAnchor="middle" fill="#fff" fontSize="13" fontWeight="700">+</text>
+            <text x="450" y="245" textAnchor="middle" fill="#fff" fontSize="13" fontWeight="700">−</text>
           </g>
           <line x1="500" y1="180" x2="500" y2="240" className="particle-wire" />
           <path d="M450 210 H500" className="particle-wire" />
@@ -98,7 +98,7 @@ export default function PmosSchematicDiscreteSwitchTab({ gateVoltage, drainVolta
         <p className="tutorial-kicker">YOU CONTROL THE GATE</p><h3>Change the electric field.</h3>
         <p>The insulated gate sets up an electric field. A sufficiently negative gate-to-source voltage forms a PMOS channel. A separate voltage across source and drain (VDS) pushes holes through that channel. Their illustrative speed rises with |VDS| until VDSsat, then stays constant.</p>
         <div className="gate-display-control"><span className="gate-display-label">Display as</span><div className="gate-display-toggle" role="group" aria-label="Gate voltage display mode"><button type="button" aria-pressed={!binaryDisplay} onClick={() => onGateLabelModeChange('voltage')}>Voltage</button><button type="button" aria-pressed={binaryDisplay} onClick={() => onGateLabelModeChange('binary')}>Binary</button></div></div>
-        <label className="slider-label" htmlFor="pmos-gate-voltage"><span>Gate-to-body voltage · VG</span><output>{gateDisplayValue}</output></label>
+        <label className="slider-label" htmlFor="pmos-gate-voltage"><span>Gate voltage · VG</span><output>{gateDisplayValue}</output></label>
         <div className={`gate-slider-wrap reverse-gate-slider${channelFormed ? ' threshold-crossed' : ''}`} style={{ '--threshold-position': `${threshold * 100}%` }}><input id="pmos-gate-voltage" type="range" min="0" max="100" step="100" value={Math.round(discreteGateVoltage * 100)} onChange={(event) => onGateVoltageChange(Number(event.target.value) / 100)} style={{ '--slider-position': `${discreteGateVoltage * 100}%`, '--slider-thumb-color': discreteGateVoltage > 0 ? '#75bb55' : '#aeb3a9' }} /><span className="threshold-mark" aria-hidden="true" /><span className="threshold-label">Vₜ</span></div>
         <div className="slider-ends reverse-slider-ends"><span>{binaryDisplay ? '1' : 'VDD'}</span><span>0</span></div><p className="threshold-explainer">Vₜ marks the approximate point where a conducting channel starts to form.</p>
         <label className="slider-label second-slider-label" htmlFor="pmos-drain-voltage"><span>Drain supply voltage · VDD</span><output>{signedDrainVoltage < 0 ? '−' : ''}{Math.round(Math.abs(signedDrainVoltage) * 100)}%</output></label>

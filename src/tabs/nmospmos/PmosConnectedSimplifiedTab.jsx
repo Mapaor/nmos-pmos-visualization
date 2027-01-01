@@ -80,6 +80,7 @@ export default function PmosConnectedSimplifiedTab({ gateVoltage, drainVoltage, 
             <circle cx="610" cy="240" r="9" fill="#747d72" />
             <text x="610" y="244" textAnchor="middle" fill="#fff" fontSize="13" fontWeight="700">+</text>
           </g>
+          <text x="624" y="244" textAnchor="start" className="terminal-label">VB</text>
           <line x1="450" y1="210" x2="450" y2="246" className="gate-control-wire secondary-circuit-wire" />
           <g aria-hidden="true">
             <circle cx="450" cy="240" r="9" fill="#747d72" />
