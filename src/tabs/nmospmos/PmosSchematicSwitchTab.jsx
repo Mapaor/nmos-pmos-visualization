@@ -65,7 +65,7 @@ export default function PmosSchematicSwitchTab({ gateVoltage, drainVoltage, onGa
           <line x1="500" y1="180" x2="500" y2="240" className="particle-wire" />
           <path d="M450 210 H500" className="particle-wire" />
           <text x="480" y="196" textAnchor="middle" className="particle-part-label">GATE</text>
-          <text x="450" y="270" textAnchor="middle" className="gate-voltage-label">VGB −{Math.round(gateVoltage * 100)}%</text>
+          <text x="450" y="270" textAnchor="middle" className="gate-voltage-label">VG −{Math.round(gateVoltage * 100)}%</text>
 
           <text x="530" y="154" textAnchor="middle" className="terminal-label">DRAIN −</text>
           <text x="530" y="272" textAnchor="middle" className="terminal-label">SOURCE +</text>
@@ -86,7 +86,7 @@ export default function PmosSchematicSwitchTab({ gateVoltage, drainVoltage, onGa
       <aside className="particle-controls">
         <p className="tutorial-kicker">YOU CONTROL THE GATE</p><h3>Change the electric field.</h3>
         <p>The insulated gate sets up an electric field. A sufficiently negative gate-to-source voltage forms a PMOS channel. A separate voltage across source and drain (VDS) pushes holes through that channel. Their illustrative speed rises with |VDS| until VDSsat, then stays constant.</p>
-        <label className="slider-label" htmlFor="pmos-gate-voltage"><span>Gate-to-body voltage · VGB</span><output>−{Math.round(gateVoltage * 100)}%</output></label>
+        <label className="slider-label" htmlFor="pmos-gate-voltage"><span>Gate-to-body voltage · VG</span><output>−{Math.round(gateVoltage * 100)}%</output></label>
         <div className={`gate-slider-wrap reverse-gate-slider${channelFormed ? ' threshold-crossed' : ''}`} style={{ '--threshold-position': `${threshold * 100}%` }}><input id="pmos-gate-voltage" type="range" min="0" max="100" value={Math.round(gateVoltage * 100)} onChange={(event) => onGateVoltageChange(Number(event.target.value) / 100)} style={{ '--slider-position': `${gateVoltage * 100}%`, '--slider-thumb-color': gateVoltage > 0 ? '#75bb55' : '#aeb3a9' }} /><span className="threshold-mark" aria-hidden="true" /><span className="threshold-label">Vₜ</span></div>
         <div className="slider-ends reverse-slider-ends"><span>−100%</span><span>0%</span></div><p className="threshold-explainer">Vₜ marks the approximate point where a conducting channel starts to form.</p>
         <label className="slider-label second-slider-label" htmlFor="pmos-drain-voltage"><span>Drain supply voltage · VDD</span><output>{signedDrainVoltage < 0 ? '−' : ''}{Math.round(Math.abs(signedDrainVoltage) * 100)}%</output></label>
@@ -98,6 +98,6 @@ export default function PmosSchematicSwitchTab({ gateVoltage, drainVoltage, onGa
         <p className="accuracy-note">Holes move source → drain through the channel; electrons do not represent PMOS conduction here. Carriers do not cross the insulated gate. Motion is illustrative, not a device-level simulation.</p>
       </aside>
     </div>
-    <div className="particle-footnote"><span>VGB CONTROLS THE CHANNEL · VDS DRIVES CURRENT</span><span>NO CHARGE CROSSES THE INSULATED GATE</span></div>
+    <div className="particle-footnote"><span>VG CONTROLS THE CHANNEL · VDS DRIVES CURRENT</span><span>NO CHARGE CROSSES THE INSULATED GATE</span></div>
   </section>;
 }

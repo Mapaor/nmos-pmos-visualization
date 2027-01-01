@@ -70,7 +70,7 @@ export default function NmosSchematicDiscreteSwitchTab({ gateVoltage, drainVolta
           <line x1="500" y1="180" x2="500" y2="240" className="particle-wire" />
           <path d="M450 210 H500" className="particle-wire" />
           <text x="480" y="196" textAnchor="middle" className="particle-part-label">GATE</text>
-          <text x="430" y="244" textAnchor="end" className="gate-voltage-label">VG {gateDisplayValue}</text>
+          <text x="430" y="244" textAnchor="end" className="gate-voltage-label discrete-switch-voltage-label">VG {gateDisplayValue}</text>
 
           <text x="530" y="154" textAnchor="middle" className="terminal-label">DRAIN +</text>
           <text x="530" y="272" textAnchor="middle" className="terminal-label">SOURCE −</text>
@@ -79,7 +79,7 @@ export default function NmosSchematicDiscreteSwitchTab({ gateVoltage, drainVolta
           <path d="M632 228 V242 M638 230 V240 M644 232 V238" className="particle-wire" />
           <circle cx="610" cy="285" r="4" className={`particle-junction-dot${conducting ? ' junction-conducting' : ''}`} />
           <text x="620" y="289" className="gate-voltage-label">VS = 0</text>
-          <text x="530" y="299" textAnchor="middle" className="gate-voltage-label">VGS {gateDisplayValue}</text>
+          <text x="530" y="299" textAnchor="middle" className="gate-voltage-label discrete-switch-voltage-label">VGS {gateDisplayValue}</text>
 
           <path d="M565 180 V240" className="field-indicator" />
           <text x="575" y="196" className="field-label">SUBSTRATE</text>

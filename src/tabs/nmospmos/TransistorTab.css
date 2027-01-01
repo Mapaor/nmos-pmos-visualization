@@ -198,6 +198,9 @@
 .gate-voltage-label {
   fill: #535c51;
 }
+.schematic-transistor-view .discrete-switch-voltage-label {
+  fill: #548fdf;
+}
 .terminal-label,
 .field-label {
   font-family: var(--mono);
