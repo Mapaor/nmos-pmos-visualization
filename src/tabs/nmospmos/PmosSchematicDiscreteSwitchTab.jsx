@@ -60,6 +60,7 @@ export default function PmosSchematicDiscreteSwitchTab({ gateVoltage, drainVolta
               <circle cx="520" cy="201" r="3" fill="#b8bdb2" stroke="#b8bdb2" strokeWidth="2" />
             </>
           )}
+          <text x="541" y="212" textAnchor="start" className="gate-voltage-label discrete-switch-voltage-label">{channelFormed ? 'ON' : 'OFF'}</text>
           <line x1="565" y1="210" x2="610" y2="210" className="particle-wire" />
           <line x1="450" y1="210" x2="450" y2="246" className="particle-wire" />
           <path d="M450 240 V285 H610" className="gate-node-link" />

@@ -6,7 +6,7 @@ const threshold = 0.52;
 export default function NmosSchematicDiscreteSwitchTab({ gateVoltage, drainVoltage, onGateVoltageChange, onDrainVoltageChange, gateLabelMode, onGateLabelModeChange, useCarrierPositions, isSchematicView = false }) {
   const discreteGateVoltage = gateVoltage >= 0.5 ? 1 : 0;
   const binaryDisplay = gateLabelMode === 'binary';
-  const gateDisplayValue = binaryDisplay ? String(discreteGateVoltage) : discreteGateVoltage ? 'VDD' : '0';
+  const gateDisplayValue = binaryDisplay ? String(discreteGateVoltage) : discreteGateVoltage ? '+VDD' : '0';
   const channelFormed = discreteGateVoltage > threshold;
   const conducting = channelFormed && drainVoltage > 0.05;
   const signedDrainVoltage = drainVoltage;
@@ -59,6 +59,7 @@ export default function NmosSchematicDiscreteSwitchTab({ gateVoltage, drainVolta
               <circle cx="520" cy="201" r="3" fill="#b8bdb2" stroke="#b8bdb2" strokeWidth="2" />
             </>
           )}
+          <text x="541" y="212" textAnchor="start" className="gate-voltage-label discrete-switch-voltage-label">{channelFormed ? 'ON' : 'OFF'}</text>
           <line x1="565" y1="210" x2="610" y2="210" className="particle-wire" />
           {!isSchematicView && <path d="M602 240 H618 M605 245 H615 M608 250 H612" className="gate-control-wire secondary-circuit-wire" />}
           <line x1="450" y1="210" x2="450" y2="246" className="particle-wire" />
