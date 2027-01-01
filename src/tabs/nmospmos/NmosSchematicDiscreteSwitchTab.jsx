@@ -75,10 +75,10 @@ export default function NmosSchematicDiscreteSwitchTab({ gateVoltage, drainVolta
           <text x="530" y="154" textAnchor="middle" className="terminal-label">DRAIN +</text>
           <text x="530" y="272" textAnchor="middle" className="terminal-label">SOURCE −</text>
 
-          <line x1="610" y1="235" x2="632" y2="235" className={`particle-wire${conducting ? ' wire-conducting' : ''}`} />
-          <path d="M632 228 V242 M638 230 V240 M644 232 V238" className={`particle-wire${conducting ? ' wire-conducting' : ''}`} />
+          <line x1="610" y1="235" x2="632" y2="235" className="particle-wire" />
+          <path d="M632 228 V242 M638 230 V240 M644 232 V238" className="particle-wire" />
           <circle cx="610" cy="285" r="4" className={`particle-junction-dot${conducting ? ' junction-conducting' : ''}`} />
-          <text x="620" y="289" className="gate-voltage-label">VS 0</text>
+          <text x="620" y="289" className="gate-voltage-label">VS = 0</text>
           <text x="530" y="299" textAnchor="middle" className="gate-voltage-label">VGS {gateDisplayValue}</text>
 
           <path d="M565 180 V240" className="field-indicator" />
@@ -87,6 +87,8 @@ export default function NmosSchematicDiscreteSwitchTab({ gateVoltage, drainVolta
           {carriers.map((particle, index) => <circle key={index} cx={particle.x} cy={particle.y} r="4.5" className="electron-particle" style={{ opacity: conducting ? particle.edgeOpacity : 0 }} />)}
           <line x1="590" y1="128" x2="590" y2="165" className="current-direction" markerEnd="url(#nmos-current-arrow)" />
           <line x1="610" y1="165" x2="610" y2="128" className="electron-direction" markerEnd="url(#nmos-electron-arrow)" />
+          <circle cx="610" cy="134" r="4" className={`particle-junction-dot${conducting ? ' junction-conducting' : ''}`} />
+          <text x="620" y="138" className="gate-voltage-label">VD = {binaryDisplay ? '1' : 'VDD'}</text>
           <text x="630" y="145" className="current-label pmos-direction-label">CONVENTIONAL CURRENT · D → S</text>
           <text x="630" y="158" className="electron-label pmos-direction-label">ELECTRONS · S → D</text>
         </svg>

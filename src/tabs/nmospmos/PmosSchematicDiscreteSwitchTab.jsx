@@ -75,10 +75,10 @@ export default function PmosSchematicDiscreteSwitchTab({ gateVoltage, drainVolta
           <text x="530" y="154" textAnchor="middle" className="terminal-label">DRAIN −</text>
           <text x="530" y="272" textAnchor="middle" className="terminal-label">SOURCE +</text>
 
-          <line x1="610" y1="235" x2="632" y2="235" className={`particle-wire${conducting ? ' wire-conducting' : ''}`} />
-          <path d="M632 228 V242 M638 230 V240 M644 232 V238" className={`particle-wire${conducting ? ' wire-conducting' : ''}`} />
+          <line x1="610" y1="235" x2="632" y2="235" className="particle-wire" />
+          <path d="M632 228 V242 M638 230 V240 M644 232 V238" className="particle-wire" />
           <circle cx="610" cy="285" r="4" className={`particle-junction-dot${conducting ? ' junction-conducting' : ''}`} />
-          <text x="620" y="289" className="gate-voltage-label">VS 0</text>
+          <text x="620" y="289" className="gate-voltage-label">VS = 0</text>
           <text x="530" y="299" textAnchor="middle" className="gate-voltage-label">VGS {vgsDisplayValue}</text>
 
           <path d="M565 180 V240" className="field-indicator" />
@@ -87,6 +87,8 @@ export default function PmosSchematicDiscreteSwitchTab({ gateVoltage, drainVolta
           {carriers.map((particle, index) => <g key={index} style={{ opacity: conducting ? particle.edgeOpacity : 0 }}><circle cx={particle.x} cy={particle.y} r="4.5" fill="#d48342" stroke="#fff" strokeWidth="1" /><circle cx={particle.x} cy={particle.y} r="2" fill="#fbfbf7" stroke="none" /></g>)}
           <line x1="590" y1="165" x2="590" y2="128" className="current-direction" markerEnd="url(#pmos-current-arrow)" />
           <line x1="610" y1="165" x2="610" y2="128" className="hole-direction" markerEnd="url(#pmos-hole-arrow)" />
+          <circle cx="610" cy="134" r="4" className={`particle-junction-dot${conducting ? ' junction-conducting' : ''}`} />
+          <text x="620" y="138" className="gate-voltage-label">VD = {binaryDisplay ? '1' : '−|VDD|'}</text>
           <text x="630" y="145" className="current-label pmos-direction-label">CONVENTIONAL CURRENT · S → D</text>
           <text x="630" y="158" className="hole-label pmos-direction-label">HOLES · S → D</text>
         </svg>
