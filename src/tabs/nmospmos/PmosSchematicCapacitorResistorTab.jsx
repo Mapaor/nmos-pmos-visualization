@@ -6,7 +6,10 @@ const drainSaturation = 0.6;
 
 export default function PmosSchematicCapacitorResistorTab({ gateVoltage, drainVoltage, onGateVoltageChange, onDrainVoltageChange, useCarrierPositions }) {
   const channelFormed = gateVoltage > threshold;
-  const channelZigzagAmplitude = 40 - 32 * Math.min(1, Math.max(0, gateVoltage / threshold));
+  const gateVoltageProgress = Math.max(0, Math.min(1, gateVoltage));
+  const channelZigzagAmplitude = gateVoltageProgress <= threshold
+    ? 40 - 32 * (gateVoltageProgress / threshold)
+    : 8 - 6 * ((gateVoltageProgress - threshold) / (1 - threshold));
   const drainBias = -drainVoltage;
   const conducting = channelFormed && Math.abs(drainBias) > 0.05;
   const signedDrainVoltage = drainBias;
@@ -45,7 +48,7 @@ export default function PmosSchematicCapacitorResistorTab({ gateVoltage, drainVo
           <path d="M338 110 L344 102 L350 118 L356 102 L362 110" className={`lamp-filament${conducting ? ' filament-on' : ''}`} />
           <path d="M380 110 H530 V170" className={`particle-wire${conducting ? ' wire-conducting' : ''}`} />
 
-          <path d={`M530 170 L${530 - channelZigzagAmplitude} 180 L${530 + channelZigzagAmplitude} 190 L${530 - channelZigzagAmplitude} 200 L${530 + channelZigzagAmplitude} 210 L${530 - channelZigzagAmplitude} 220 L${530 + channelZigzagAmplitude} 230 L530 240 V250`} className={`particle-channel${channelFormed ? ' channel-opened' : ''}`} style={{ stroke: '#747d72', strokeWidth: 3, strokeDasharray: 'none', strokeLinecap: 'round', strokeLinejoin: 'round', opacity: 1 }} />
+          <path d={`M530 170 L${530 - channelZigzagAmplitude} 180 L${530 + channelZigzagAmplitude} 190 L${530 - channelZigzagAmplitude} 200 L${530 + channelZigzagAmplitude} 210 L${530 - channelZigzagAmplitude} 220 L${530 + channelZigzagAmplitude} 230 L530 240 V250`} className={`particle-channel${channelFormed ? ' channel-opened' : ''}`} style={{ stroke: channelFormed ? '#89ca68' : '#747d72', strokeWidth: 3, strokeDasharray: 'none', strokeLinecap: 'round', strokeLinejoin: 'round', opacity: 1 }} />
           <line x1="565" y1="210" x2="610" y2="210" className="gate-control-wire secondary-circuit-wire" />
           <path d="M450 304 A6 6 0 0 1 450 316" fill="none" stroke="var(--paper)" strokeWidth="4" />
           <path d="M450 210 V304 A6 6 0 0 1 450 316 V350" className="gate-control-wire secondary-circuit-wire" fill="none" />
