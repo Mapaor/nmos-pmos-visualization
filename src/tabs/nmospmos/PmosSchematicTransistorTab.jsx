@@ -4,7 +4,7 @@ import './TransistorTab.css';
 const threshold = 0.52;
 const drainSaturation = 0.6;
 
-export default function PmosSchematicTransistorTab({ gateVoltage, drainVoltage, onGateVoltageChange, onDrainVoltageChange, useCarrierPositions, isSchematicView = false }) {
+export default function PmosSchematicTransistorTab({ gateVoltage, drainVoltage, onGateVoltageChange, onDrainVoltageChange, useCarrierPositions, isSchematicView = false, showSchematicCornerControls = false }) {
   const channelFormed = gateVoltage > threshold;
   const drainBias = -drainVoltage;
   const conducting = channelFormed && Math.abs(drainBias) > 0.05;
@@ -16,7 +16,7 @@ export default function PmosSchematicTransistorTab({ gateVoltage, drainVoltage, 
   }));
   const lampIntensity = conducting ? 0.3 + 0.7 * Math.min(1, Math.max(0, (Math.abs(drainBias) - 0.05) / (drainSaturation - 0.05))) ** 1.8 : 0;
 
-  return <section className={`particle-lesson pmos-tab${isSchematicView ? ' schematic-transistor-view' : ''}`}>
+  return <section className={`particle-lesson pmos-tab${isSchematicView ? ' schematic-transistor-view' : ''}${showSchematicCornerControls ? ' show-schematic-corner-controls' : ''}`}>
     <div className="particle-heading"><div><p className="tutorial-kicker">P-CHANNEL MOSFET · PHYSICAL PICTURE</p><h2>PMOS: build a channel</h2><p>Increase the negative gate-to-source voltage and watch the path appear.</p></div><span className="particle-step">ONE TRANSISTOR</span></div>
     <div className="particle-layout">
       <div className="particle-stage">

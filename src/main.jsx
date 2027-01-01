@@ -220,7 +220,7 @@ function App() {
           onDrainVoltageChange={setPmosDrainVoltage}
           useCarrierPositions={carrierPositions}
           isSchematicView={transistorGroup === 'schematic'}
-          showSchematicCornerControls={transistorView === 'schematic-capacitor-resistor'}
+          showSchematicCornerControls={transistorGroup === 'schematic'}
         />
       )}
       {activeTab === 'pull-up' && <PullUpTab />}
