@@ -164,6 +164,18 @@
 .wire-conducting {
   stroke: #78bd58;
 }
+.gate-node-link {
+  fill: none;
+  stroke: #aeb3a8;
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+.particle-junction-dot {
+  fill: #aeb3a8;
+}
+.particle-junction-dot.junction-conducting {
+  fill: #78bd58;
+}
 .particle-channel {
   stroke: #b8bdb2;
   stroke-width: 5;

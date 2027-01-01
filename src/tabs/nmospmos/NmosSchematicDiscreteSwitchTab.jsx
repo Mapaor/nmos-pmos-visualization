@@ -62,6 +62,7 @@ export default function NmosSchematicDiscreteSwitchTab({ gateVoltage, drainVolta
           <line x1="610" y1="210" x2="610" y2={isSchematicView ? 260 : 240} className="particle-wire" />
           {!isSchematicView && <path d="M602 240 H618 M605 245 H615 M608 250 H612" className="gate-control-wire secondary-circuit-wire" />}
           <line x1="450" y1="210" x2="450" y2="246" className="particle-wire" />
+          <path d="M450 240 V285 H610" className="gate-node-link" />
           <g aria-hidden="true">
             <circle cx="450" cy="240" r="9" fill="#747d72" />
             <text x="450" y="245" textAnchor="middle" fill="#fff" fontSize="13" fontWeight="700">+</text>
@@ -69,13 +70,16 @@ export default function NmosSchematicDiscreteSwitchTab({ gateVoltage, drainVolta
           <line x1="500" y1="180" x2="500" y2="240" className="particle-wire" />
           <path d="M450 210 H500" className="particle-wire" />
           <text x="480" y="196" textAnchor="middle" className="particle-part-label">GATE</text>
-          <text x="450" y="270" textAnchor="middle" className="gate-voltage-label">VG {gateDisplayValue}</text>
+          <text x="430" y="244" textAnchor="end" className="gate-voltage-label">VG {gateDisplayValue}</text>
 
           <text x="530" y="154" textAnchor="middle" className="terminal-label">DRAIN +</text>
           <text x="530" y="272" textAnchor="middle" className="terminal-label">SOURCE −</text>
-          <line x1="565" y1="272" x2="580" y2="272" className="source-direction-arrow" />
-          <path d="M580 268 L586 272 L580 276 Z" className="source-direction-arrowhead" />
-          <text x="573" y="285" textAnchor="middle" className="source-current-label"><tspan x="573" dy="0">CONVENTIONAL</tspan><tspan x="573" dy="6">CURRENT</tspan></text>
+
+          <line x1="610" y1="235" x2="632" y2="235" className={`particle-wire${conducting ? ' wire-conducting' : ''}`} />
+          <path d="M632 228 V242 M638 230 V240 M644 232 V238" className={`particle-wire${conducting ? ' wire-conducting' : ''}`} />
+          <circle cx="610" cy="285" r="4" className={`particle-junction-dot${conducting ? ' junction-conducting' : ''}`} />
+          <text x="530" y="299" textAnchor="middle" className="gate-voltage-label">VG {gateDisplayValue}</text>
+
           <path d="M565 180 V240" className="field-indicator" />
           <text x="575" y="196" className="field-label">SUBSTRATE</text>
 
