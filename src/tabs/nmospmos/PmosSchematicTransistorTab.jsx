@@ -85,6 +85,9 @@ export default function PmosSchematicTransistorTab({ gateVoltage, drainVoltage, 
 
           <text x="530" y="154" textAnchor="middle" className="terminal-label">DRAIN −</text>
           <text x="530" y="272" textAnchor="middle" className="terminal-label">SOURCE +</text>
+          <line x1="580" y1="272" x2="565" y2="272" className="source-direction-arrow" />
+          <path d="M565 268 L559 272 L565 276 Z" className="source-direction-arrowhead" />
+          <text x="573" y="285" textAnchor="middle" className="source-current-label"><tspan x="573" dy="0">CONVENTIONAL</tspan><tspan x="573" dy="6">CURRENT</tspan></text>
           <path d="M565 180 V240" className="field-indicator" />
           <text x="575" y="196" className="field-label">SUBSTRATE</text>
           <text x="553" y="223" textAnchor="end" className="field-label">P</text>

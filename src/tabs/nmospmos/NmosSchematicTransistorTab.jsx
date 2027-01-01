@@ -70,6 +70,9 @@ export default function NmosSchematicTransistorTab({ gateVoltage, drainVoltage, 
 
           <text x="530" y="154" textAnchor="middle" className="terminal-label">DRAIN +</text>
           <text x="530" y="272" textAnchor="middle" className="terminal-label">SOURCE −</text>
+          <line x1="565" y1="272" x2="580" y2="272" className="source-direction-arrow" />
+          <path d="M580 268 L586 272 L580 276 Z" className="source-direction-arrowhead" />
+          <text x="573" y="285" textAnchor="middle" className="source-current-label"><tspan x="573" dy="0">CONVENTIONAL</tspan><tspan x="573" dy="6">CURRENT</tspan></text>
           <path d="M565 180 V240" className="field-indicator" />
           <text x="575" y="196" className="field-label">SUBSTRATE</text>
           <text x="550" y="223" textAnchor="end" className="field-label">N</text>

@@ -209,6 +209,17 @@
   stroke-width: 0.8;
   stroke-linejoin: round;
 }
+.source-direction-arrow {
+  stroke: #aeb3a8;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.source-direction-arrowhead {
+  fill: #aeb3a8;
+  stroke: #aeb3a8;
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
 .field-active {
   stroke: #8acb68;
 }
@@ -242,8 +253,14 @@
 .hole-direction {
   stroke: #d48342;
 }
-.current-label {
+.current-label,
+.source-current-label {
   fill: #737a70;
+}
+.source-current-label {
+  font-family: var(--mono);
+  font-size: 6px;
+  letter-spacing: 0.025em;
 }
 .electron-label {
   fill: #548fdf;
