@@ -8,6 +8,7 @@ import NmosConnectedSimplifiedTab from './tabs/nmospmos/NmosConnectedSimplifiedT
 import NmosConnectedSimplifiedGndTab from './tabs/nmospmos/NmosConnectedSimplifiedGndTab';
 import NmosSchematicCapacitorResistorTab from './tabs/nmospmos/NmosSchematicCapacitorResistorTab';
 import NmosSchematicTransistorTab from './tabs/nmospmos/NmosSchematicTransistorTab';
+import NmosSchematicSwitchTab from './tabs/nmospmos/NmosSchematicSwitchTab';
 import NmosBasicSimplifiedGndTab from './tabs/nmospmos/NmosBasicSimplifiedGndTab';
 import NmosConnectedTab from './tabs/nmospmos/NmosConnectedTab';
 import NmosEquivalentTab from './tabs/nmospmos/NmosEquivalentTab';
@@ -19,6 +20,7 @@ import PmosConnectedSimplifiedTab from './tabs/nmospmos/PmosConnectedSimplifiedT
 import PmosConnectedSimplifiedGndTab from './tabs/nmospmos/PmosConnectedSimplifiedGndTab';
 import PmosSchematicCapacitorResistorTab from './tabs/nmospmos/PmosSchematicCapacitorResistorTab';
 import PmosSchematicTransistorTab from './tabs/nmospmos/PmosSchematicTransistorTab';
+import PmosSchematicSwitchTab from './tabs/nmospmos/PmosSchematicSwitchTab';
 import PmosBasicSimplifiedGndTab from './tabs/nmospmos/PmosBasicSimplifiedGndTab';
 import PmosConnectedTab from './tabs/nmospmos/PmosConnectedTab';
 import PmosEquivalentTab from './tabs/nmospmos/PmosEquivalentTab';
@@ -46,6 +48,7 @@ const nmosViews = {
   'connected-simplified': NmosConnectedSimplifiedTab,
     'connected-simplified-gnd': NmosConnectedSimplifiedGndTab,
   'schematic-transistor': NmosSchematicTransistorTab,
+  'schematic-switch': NmosSchematicSwitchTab,
   'schematic-capacitor-resistor': NmosSchematicCapacitorResistorTab,
   real: NmosEquivalentTab,
   'real-gnd': NmosEquivalentGndTab,
@@ -59,6 +62,7 @@ const pmosViews = {
   'connected-simplified': PmosConnectedSimplifiedTab,
     'connected-simplified-gnd': PmosConnectedSimplifiedGndTab,
   'schematic-transistor': PmosSchematicTransistorTab,
+  'schematic-switch': PmosSchematicSwitchTab,
   'schematic-capacitor-resistor': PmosSchematicCapacitorResistorTab,
   real: PmosEquivalentTab,
   'real-gnd': PmosEquivalentGndTab,
@@ -95,6 +99,7 @@ const transistorGroups = [
     views: [
       { id: 'schematic-transistor', name: 'Transistor' },
       { id: 'schematic-capacitor-resistor', name: 'Capacitor & Resistor' },
+      { id: 'schematic-switch', name: 'Switch' },
     ],
   },
 ];
