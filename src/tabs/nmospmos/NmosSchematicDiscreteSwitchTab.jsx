@@ -4,7 +4,8 @@ import './TransistorTab.css';
 const threshold = 0.52;
 
 export default function NmosSchematicDiscreteSwitchTab({ gateVoltage, drainVoltage, onGateVoltageChange, onDrainVoltageChange, useCarrierPositions, isSchematicView = false }) {
-  const channelFormed = gateVoltage > threshold;
+  const discreteGateVoltage = gateVoltage >= 0.5 ? 1 : 0;
+  const channelFormed = discreteGateVoltage > threshold;
   const conducting = channelFormed && drainVoltage > 0.05;
   const signedDrainVoltage = drainVoltage;
   const carriers = useCarrierPositions(conducting, 1, 5, drainVoltage).map((position) => ({
@@ -18,7 +19,7 @@ export default function NmosSchematicDiscreteSwitchTab({ gateVoltage, drainVolta
     <div className="particle-heading"><div><p className="tutorial-kicker">N-CHANNEL MOSFET · PHYSICAL PICTURE</p><h2>NMOS: build a channel</h2><p>Raise the gate control and watch the path appear.</p></div><span className="particle-step">ONE TRANSISTOR</span></div>
     <div className="particle-layout">
       <div className="particle-stage">
-        <svg className="particle-circuit" viewBox="0 0 760 470" role="img" aria-label={`NMOS transistor. Gate to source voltage ${Math.round(gateVoltage * 100)} percent; drain to source voltage ${Math.round(drainVoltage * 100)} percent. ${conducting ? 'Channel conducts.' : 'No current flows.'}`}>
+        <svg className="particle-circuit" viewBox="0 0 760 470" role="img" aria-label={`NMOS transistor. Gate to source voltage ${Math.round(discreteGateVoltage * 100)} percent; drain to source voltage ${Math.round(drainVoltage * 100)} percent. ${conducting ? 'Channel conducts.' : 'No current flows.'}`}>
           <defs>
             <marker id="nmos-current-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 z" fill="#858b80" /></marker>
             <marker id="nmos-electron-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 z" fill="#548fdf" /></marker>
@@ -66,7 +67,7 @@ export default function NmosSchematicDiscreteSwitchTab({ gateVoltage, drainVolta
           <line x1="500" y1="180" x2="500" y2="240" className="particle-wire" />
           <path d="M450 210 H500" className="particle-wire" />
           <text x="480" y="196" textAnchor="middle" className="particle-part-label">GATE</text>
-          <text x="450" y="270" textAnchor="middle" className="gate-voltage-label">VG +{Math.round(gateVoltage * 100)}%</text>
+          <text x="450" y="270" textAnchor="middle" className="gate-voltage-label">VG {discreteGateVoltage ? 'VDD' : '0'}</text>
 
           <text x="530" y="154" textAnchor="middle" className="terminal-label">DRAIN +</text>
           <text x="530" y="272" textAnchor="middle" className="terminal-label">SOURCE −</text>
@@ -87,9 +88,9 @@ export default function NmosSchematicDiscreteSwitchTab({ gateVoltage, drainVolta
       <aside className="particle-controls">
         <p className="tutorial-kicker">YOU CONTROL THE GATE</p><h3>Change the electric field.</h3>
         <p>The insulated gate sets up an electric field. That field controls whether a channel exists between source and drain. A separate voltage across source and drain (VDS) pushes electrons through an existing channel. Their illustrative speed rises until VDSsat, then stays constant.</p>
-        <label className="slider-label" htmlFor="nmos-gate-voltage"><span>Gate voltage · VG</span><output>+{Math.round(gateVoltage * 100)}%</output></label>
-        <div className={`gate-slider-wrap${channelFormed ? ' threshold-crossed' : ''}`} style={{ '--threshold-position': `${threshold * 100}%` }}><input id="nmos-gate-voltage" type="range" min="0" max="100" value={Math.round(gateVoltage * 100)} onChange={(event) => onGateVoltageChange(Number(event.target.value) / 100)} style={{ '--slider-position': `${gateVoltage * 100}%` }} /><span className="threshold-mark" aria-hidden="true" /><span className="threshold-label">Vₜ</span></div>
-        <div className="slider-ends"><span>0%</span><span>100%</span></div><p className="threshold-explainer">Vₜ marks the approximate point where a conducting channel starts to form.</p>
+        <label className="slider-label" htmlFor="nmos-gate-voltage"><span>Gate voltage · VG</span><output>{discreteGateVoltage ? 'VDD' : '0'}</output></label>
+        <div className={`gate-slider-wrap${channelFormed ? ' threshold-crossed' : ''}`} style={{ '--threshold-position': `${threshold * 100}%` }}><input id="nmos-gate-voltage" type="range" min="0" max="100" step="100" value={Math.round(discreteGateVoltage * 100)} onChange={(event) => onGateVoltageChange(Number(event.target.value) / 100)} style={{ '--slider-position': `${discreteGateVoltage * 100}%` }} /><span className="threshold-mark" aria-hidden="true" /><span className="threshold-label">Vₜ</span></div>
+        <div className="slider-ends"><span>0</span><span>VDD</span></div><p className="threshold-explainer">Vₜ marks the approximate point where a conducting channel starts to form.</p>
         <label className="slider-label second-slider-label" htmlFor="nmos-drain-voltage"><span>Drain supply voltage · VDD</span><output>{drainVoltage > 0 ? '+' : ''}{Math.round(drainVoltage * 100)}%</output></label>
         <p className="voltage-formula">VDD = VDS + VLamp, where VDS = VD − VS</p>
         <div className="drain-slider-wrap" style={{ '--saturation-position': '60%' }}><input id="nmos-drain-voltage" type="range" min="0" max="100" value={Math.round(drainVoltage * 100)} onChange={(event) => onDrainVoltageChange(Number(event.target.value) / 100)} style={{ '--slider-position': `${drainVoltage * 100}%` }} /><span className="saturation-mark" aria-hidden="true" /><span className="saturation-label">V<sub>DSsat</sub> + VLamp</span></div>
