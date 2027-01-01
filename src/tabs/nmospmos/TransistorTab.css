@@ -243,6 +243,18 @@
   font-size: 6px;
   letter-spacing: 0.025em;
 }
+.schematic-transistor-view .current-direction,
+.schematic-transistor-view .electron-direction,
+.schematic-transistor-view .hole-direction,
+.schematic-transistor-view .corner-current-arrow,
+.schematic-transistor-view .current-label,
+.schematic-transistor-view .electron-label,
+.schematic-transistor-view .hole-label {
+  display: none;
+}
+.schematic-transistor-view.show-schematic-corner-controls .corner-current-arrow {
+  display: initial;
+}
 .particle-status {
   display: flex;
   align-items: center;
