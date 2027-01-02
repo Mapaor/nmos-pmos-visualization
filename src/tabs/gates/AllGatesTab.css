@@ -192,11 +192,44 @@
   margin: 0;
 }
 
+.all-gates-logic-symbol-wrap {
+  padding: 16px 24px 22px;
+  border-top: 1px solid var(--line);
+}
+
+.all-gates-logic-symbol-wrap .tutorial-kicker {
+  margin: 0 0 8px;
+}
+
+.all-gates-logic-symbol {
+  display: block;
+  width: min(100%, 360px);
+  height: auto;
+  margin: 0 auto;
+  overflow: visible;
+}
+
+.all-gates-logic-symbol path,
+.all-gates-logic-symbol circle {
+  fill: none;
+  stroke: #646c61;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.all-gates-logic-symbol text {
+  fill: #70766e;
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
 @media (max-width: 600px) {
   .all-gates-heading,
   .all-gates-card-heading,
   .all-gates-controls,
-  .all-gates-explanation {
+  .all-gates-explanation,
+  .all-gates-logic-symbol-wrap {
     padding-right: 16px;
     padding-left: 16px;
   }

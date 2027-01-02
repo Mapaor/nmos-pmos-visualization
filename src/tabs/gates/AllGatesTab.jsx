@@ -6,13 +6,13 @@ const gates = [
     id: 'and',
     name: 'AND',
     construction: 'NAND + NOT',
-    explanation: 'NAND gives the opposite of AND. Add a NOT gate to invert it again: the output is 1 only when both inputs are 1.',
+    explanation: 'The NAND output is 1 for inputs 00, 01, and 10, so the following NOT gate makes the final output 0. For inputs 11, NAND outputs 0 and NOT turns it into 1. The final AND output is 1 only when both inputs are 1.',
   },
   {
-    id: 'not',
-    name: 'NOT',
-    construction: 'NOR WITH TIED INPUTS',
-    explanation: 'Connect the same input to both inputs of a NOR gate. When A is 0, the output is 1; when A is 1, the output is 0. This behaves just like the NOT gate you already know.',
+    id: 'or',
+    name: 'OR',
+    construction: 'NOR + NOT',
+    explanation: 'NOR gives the opposite of OR. Add a NOT gate to invert it again: the output is 1 when either input is 1, including when both inputs are 1.',
   },
   {
     id: 'xor',
@@ -31,6 +31,12 @@ const gates = [
     name: 'Buffer',
     construction: 'NOT + NOT',
     explanation: 'The first NOT flips the input, and the second flips it back. Two inversions cancel, so the output always matches the input.',
+  },
+  {
+    id: 'not',
+    name: 'NOT from NOR',
+    construction: 'NOR WITH TIED INPUTS',
+    explanation: 'Connect A to both inputs of a NOR gate. When A is 0, both NOR inputs are 0 and the output is 1. When A is 1, both NOR inputs are 1 and the output is 0. The result is NOT A.',
   },
 ];
 
@@ -69,6 +75,7 @@ function GateSymbol({ type, x, y }) {
 function GateDiagram({ id, name, inputA, inputB, output }) {
   const isXor = id === 'xor' || id === 'xnor';
   const firstNand = Number(!(inputA && inputB));
+  const firstNor = Number(!(inputA || inputB));
   const upperNand = Number(!(inputA && firstNand));
   const lowerNand = Number(!(inputB && firstNand));
   const xorOutput = Number(!(upperNand && lowerNand));
@@ -77,7 +84,7 @@ function GateDiagram({ id, name, inputA, inputB, output }) {
     <div className="all-gates-diagram-scroll" role="region" aria-label={`${name} circuit diagram`} tabIndex={0}>
       <svg className={`all-gates-diagram${isXor ? ' is-wide' : ''}`} viewBox={isXor ? '0 0 900 330' : '0 0 620 210'} role="img" aria-labelledby={`all-${id}-diagram-title all-${id}-diagram-description`}>
         <title id={`all-${id}-diagram-title`}>{`${name} built from known logic gates`}</title>
-        <desc id={`all-${id}-diagram-description`}>{gates.find((gate) => gate.id === id).explanation} Input A is {inputA}.{id !== 'not' && id !== 'buffer' ? ` Input B is ${inputB}.` : ''} Output is {output}. Green wires carry 1; gray wires carry 0.</desc>
+        <desc id={`all-${id}-diagram-description`}>{gates.find((gate) => gate.id === id).explanation} Input A is {inputA}.{id !== 'buffer' && id !== 'not' ? ` Input B is ${inputB}.` : ''} Output is {output}. Green wires carry 1; gray wires carry 0.</desc>
         {isXor ? (
           <>
             <Wire d="M60 80 H120 V144 H150 M120 80 H290 V74 H330" value={inputA} />
@@ -101,16 +108,17 @@ function GateDiagram({ id, name, inputA, inputB, output }) {
           </>
         ) : (
           <>
-            {id === 'and' ? (
+            {id === 'and' || id === 'or' ? (
               <>
                 <Wire d="M80 60 H150 V89 H200" value={inputA} />
                 <Wire d="M80 150 H150 V121 H200" value={inputB} />
-                <Wire d="M296 105 H360" value={firstNand} />
+                <Wire d="M296 105 H360" value={id === 'and' ? firstNand : firstNor} />
                 <Wire d="M456 105 H510" value={output} />
-                <GateSymbol type="nand" x={200} y={105} />
+                <GateSymbol type={id === 'and' ? 'nand' : 'nor'} x={200} y={105} />
                 <GateSymbol type="not" x={360} y={105} />
                 <text x="30" y="65">A = {inputA}</text>
                 <text x="30" y="155">B = {inputB}</text>
+                <text x="328" y="91" textAnchor="middle">{id === 'and' ? firstNand : firstNor}</text>
               </>
             ) : id === 'not' ? (
               <>
@@ -138,20 +146,76 @@ function GateDiagram({ id, name, inputA, inputB, output }) {
   );
 }
 
+function LogicSymbol({ type }) {
+  const isUnary = type === 'not' || type === 'buffer';
+  const isExclusive = type === 'xor' || type === 'xnor';
+  const descriptions = {
+    and: 'An AND gate with a flat input side and a rounded output side. The output is A AND B.',
+    or: 'An OR gate with a curved input side and a pointed output side. The output is A OR B.',
+    xor: 'An XOR gate shaped like OR with an extra curved line at its inputs. The output is 1 when A and B differ.',
+    xnor: 'An XOR gate with a small inversion circle at its output. The output is 1 when A and B are the same.',
+    buffer: 'A triangle without an inversion circle. The output equals input A.',
+    not: 'A triangle with a small inversion circle at its output. The output is NOT A.',
+  };
+  const outputLabel = type === 'buffer' ? 'A' : type === 'not' ? 'NOT A' : `A ${type.toUpperCase()} B`;
+
+  return (
+    <div className="all-gates-logic-symbol-wrap">
+      <p className="tutorial-kicker">LOGIC SYMBOL</p>
+      <svg className="all-gates-logic-symbol" viewBox="0 0 360 120" role="img" aria-labelledby={`all-${type}-symbol-title all-${type}-symbol-description`}>
+        <title id={`all-${type}-symbol-title`}>{`${type === 'buffer' ? 'Buffer' : type.toUpperCase()} logic symbol`}</title>
+        <desc id={`all-${type}-symbol-description`}>{descriptions[type]}</desc>
+        {isUnary ? (
+          <>
+            <path d="M55 60 H112 M112 20 L112 100 L181.3 60 Z" />
+            {type === 'not' ? (
+              <>
+                <circle cx="193.3" cy="60" r="12" />
+                <path d="M205.3 60 H305" />
+              </>
+            ) : <path d="M181.3 60 H305" />}
+          </>
+        ) : (
+          <>
+            {type === 'and' ? (
+              <path d="M55 40 H112 M55 80 H112 M112 20 H152 A40 40 0 0 1 152 100 H112 Z M192 60 H250" />
+            ) : (
+              <>
+                <path d="M55 40 H116.5 M55 80 H116.5 M106 20 Q160 20 198 60 Q160 100 106 100 Q134 60 106 20 Z" />
+                {isExclusive && <path d="M96 20 Q124 60 96 100" />}
+                {type === 'xnor' ? (
+                  <>
+                    <circle cx="210" cy="60" r="12" />
+                    <path d="M222 60 H250" />
+                  </>
+                ) : <path d="M198 60 H250" />}
+              </>
+            )}
+            <text x="35" y="85" textAnchor="end">B</text>
+          </>
+        )}
+        <text x="35" y={isUnary ? 65 : 45} textAnchor="end">A</text>
+        <text x={isUnary ? 320 : 260} y="65">{outputLabel}</text>
+      </svg>
+    </div>
+  );
+}
+
 function GateCard({ gate }) {
   const [inputA, setInputA] = useState(0);
   const [inputB, setInputB] = useState(0);
-  const isUnary = gate.id === 'not' || gate.id === 'buffer';
+  const isUnary = gate.id === 'buffer' || gate.id === 'not';
   const output = gate.id === 'and' ? Number(Boolean(inputA && inputB))
-    : gate.id === 'not' ? Number(!inputA)
+    : gate.id === 'or' ? Number(Boolean(inputA || inputB))
       : gate.id === 'xor' ? Number(inputA !== inputB)
-        : gate.id === 'xnor' ? Number(inputA === inputB) : inputA;
+        : gate.id === 'xnor' ? Number(inputA === inputB)
+          : gate.id === 'not' ? Number(!inputA) : inputA;
 
   return (
     <section className="all-gates-card" aria-labelledby={`all-${gate.id}-title`}>
       <header className="all-gates-card-heading">
         <p className="tutorial-kicker">{gate.construction}</p>
-        <h3 id={`all-${gate.id}-title`}>{gate.name}{gate.id === 'buffer' ? ' (NOT NOT)' : ' gate'}</h3>
+        <h3 id={`all-${gate.id}-title`}>{gate.name}{gate.id === 'buffer' ? ' (NOT NOT)' : gate.id === 'not' ? '' : ' gate'}</h3>
       </header>
       <div className="all-gates-controls">
         {(isUnary ? [['A', inputA, setInputA]] : [['A', inputA, setInputA], ['B', inputB, setInputB]]).map(([label, value, setValue]) => (
@@ -175,6 +239,7 @@ function GateCard({ gate }) {
         <p className="tutorial-kicker">HOW IT WORKS</p>
         <p>{gate.explanation}</p>
       </div>
+      <LogicSymbol type={gate.id} />
     </section>
   );
 }
