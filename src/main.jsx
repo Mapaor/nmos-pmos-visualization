@@ -32,6 +32,8 @@ import PmosEquivalentGndTab from './tabs/nmospmos/PmosEquivalentGndTab';
 
 import CmosTab from './tabs/cmos/CmosTab';
 import NotGateTab from './tabs/gates/NotGateTab';
+import NandGateTab from './tabs/gates/NandGateTab';
+import NorGateTab from './tabs/gates/NorGateTab';
 
 const tabs = [
   { id: 'nmos', name: 'NMOS', tag: 'ONE TRANSISTOR' },
@@ -246,7 +248,9 @@ function App() {
 
       {activeTab === 'cmos' && <CmosTab />}
       {activeTab === 'not' && <NotGateTab />}
-      {!['nmos', 'pmos', 'cmos', 'not'].includes(activeTab) && (
+      {activeTab === 'nand' && <NandGateTab />}
+      {activeTab === 'nor' && <NorGateTab />}
+      {!['nmos', 'pmos', 'cmos', 'not', 'nand', 'nor'].includes(activeTab) && (
         <section className="blank-concept-tab" aria-label={`${selectedTab.name} lesson content`} />
       )}
 
