@@ -39,16 +39,16 @@ export default function CmosCombinedCircuit() {
         aria-label={`CMOS inverter. Input ${input}. PMOS ${pmosOn ? 'on' : 'off'}, NMOS ${nmosOn ? 'on' : 'off'}, output ${output}.`}
       >
         <title>CMOS inverter circuit</title>
-        <desc>A PMOS connects the output to VDD when the shared input is low. An NMOS connects the output to ground when the shared input is high.</desc>
+        <desc>A PMOS pull-up branch connects the output to VDD when the shared input is low. An NMOS pull-down branch connects the output to ground when the shared input is high.</desc>
 
-        <path className="cmos-combined-wire" d="M220 55 H320 M270 55 V110 M270 160 V205 H450 M270 205 V250 M270 300 V360" />
-        {pmosOn && <path className="cmos-combined-active-wire" d="M270 55 V110 M270 160 V205" />}
-        {nmosOn && <path className="cmos-combined-active-wire" d="M270 205 V250 M270 300 V360" />}
+        <path className="cmos-combined-wire" d="M220 55 H320 M270 55 V110 M270 160 V210 H420 M270 210 V250 M270 300 V376" />
+        {pmosOn && <path className="cmos-combined-active-wire" d="M270 55 V110 M270 160 V210 H420" />}
+        {nmosOn && <path className="cmos-combined-active-wire" d="M270 210 H420 M270 210 V250 M270 300 V376" />}
 
-        <path className="cmos-combined-input-wire" d="M100 135 V285 M80 210 H100 M100 135 H220 M100 285 H220" />
+        <path className="cmos-combined-input-wire" d="M100 135 V275 M80 210 H100 M100 135 H220 M100 275 H220" />
         <circle className="cmos-combined-node" cx="100" cy="135" r="4" />
         <circle className="cmos-combined-node" cx="100" cy="210" r="4" />
-        <circle className="cmos-combined-node" cx="100" cy="285" r="4" />
+        <circle className="cmos-combined-node" cx="100" cy="275" r="4" />
 
         <line className="cmos-combined-gate" x1="220" y1="110" x2="220" y2="160" />
         <circle className="cmos-combined-gate-bubble" cx="235" cy="135" r="7" />
@@ -59,16 +59,18 @@ export default function CmosCombinedCircuit() {
         <line className="cmos-combined-channel" x1="270" y1="250" x2="270" y2="300" />
         {nmosOn && <line className="cmos-combined-channel-on" x1="270" y1="250" x2="270" y2="300" />}
 
-        <circle className="cmos-combined-output-node" cx="270" cy="205" r="5" />
+        <circle className="cmos-combined-output-node" cx="270" cy="210" r="5" />
         <path className="cmos-combined-ground" d="M246 376 H294 M253 384 H287 M261 392 H279" />
 
         <text className="cmos-combined-port-label" x="345" y="60">VDD</text>
         <text className="cmos-combined-input-label" x="14" y="215">INPUT {input}</text>
-        <text className="cmos-combined-device-label" x="330" y="132">PMOS</text>
-        <text className={`cmos-combined-state${pmosOn ? ' is-on' : ''}`} x="330" y="150">{pmosOn ? 'ON' : 'OFF'}</text>
-        <text className="cmos-combined-device-label" x="330" y="272">NMOS</text>
-        <text className={`cmos-combined-state${nmosOn ? ' is-on' : ''}`} x="330" y="290">{nmosOn ? 'ON' : 'OFF'}</text>
-        <text className="cmos-combined-port-label" x="465" y="210">OUTPUT {output}</text>
+
+        <text className="cmos-combined-device-label" x="310" y="132">PMOS</text>
+        <text className={`cmos-combined-state${pmosOn ? ' is-on' : ''}`} x="310" y="150">{pmosOn ? 'ON' : 'OFF'}</text>
+
+        <text className="cmos-combined-device-label" x="310" y="272">NMOS</text>
+        <text className={`cmos-combined-state${nmosOn ? ' is-on' : ''}`} x="310" y="290">{nmosOn ? 'ON' : 'OFF'}</text>
+        <text className="cmos-combined-port-label" x="435" y="215">OUTPUT {output}</text>
         <text className="cmos-combined-port-label" x="307" y="385">GND</text>
       </svg>
     </section>

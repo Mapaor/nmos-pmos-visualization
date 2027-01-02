@@ -819,6 +819,7 @@
   padding: 10px 16px 18px;
   overflow: visible;
 }
+
 .cmos-combined-wire,
 .cmos-combined-input-wire {
   fill: none;
@@ -891,6 +892,7 @@
   font-size: 14px;
   font-weight: 700;
 }
+
 .cmos-combined-state {
   font-size: 10px;
 }
