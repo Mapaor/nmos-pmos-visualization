@@ -34,6 +34,7 @@ import CmosTab from './tabs/cmos/CmosTab';
 import NotGateTab from './tabs/gates/NotGateTab';
 import NandGateTab from './tabs/gates/NandGateTab';
 import NorGateTab from './tabs/gates/NorGateTab';
+import AllGatesTab from './tabs/gates/AllGatesTab';
 
 const tabs = [
   { id: 'nmos', name: 'NMOS', tag: 'ONE TRANSISTOR' },
@@ -43,6 +44,7 @@ const tabs = [
   { id: 'not', name: 'NOT gate', tag: 'TWO TRANSISTORS' },
   { id: 'nand', name: 'NAND gate', tag: 'FOUR TRANSISTORS' },
   { id: 'nor', name: 'NOR gate', tag: 'FOUR TRANSISTORS' },
+  { id: 'all-gates', name: 'All Gates', tag: 'COMBINING LOGIC GATES' },
 ];
 
 const nmosViews = {
@@ -250,7 +252,8 @@ function App() {
       {activeTab === 'not' && <NotGateTab />}
       {activeTab === 'nand' && <NandGateTab />}
       {activeTab === 'nor' && <NorGateTab />}
-      {!['nmos', 'pmos', 'cmos', 'not', 'nand', 'nor'].includes(activeTab) && (
+      {activeTab === 'all-gates' && <AllGatesTab />}
+      {!['nmos', 'pmos', 'cmos', 'not', 'nand', 'nor', 'all-gates'].includes(activeTab) && (
         <section className="blank-concept-tab" aria-label={`${selectedTab.name} lesson content`} />
       )}
 
