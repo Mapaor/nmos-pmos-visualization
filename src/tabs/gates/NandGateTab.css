@@ -1,0 +1,208 @@
+.nand-gate-panel {
+  margin-top: 18px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.nand-gate-heading {
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.nand-gate-heading .tutorial-kicker {
+  margin: 0;
+}
+
+.nand-gate-heading h2 {
+  margin: 7px 0 3px;
+  font-size: 23px;
+  letter-spacing: -0.05em;
+}
+
+.nand-gate-heading > p:last-child {
+  margin: 0;
+  color: #70766e;
+  font-size: 11px;
+}
+
+.nand-gate-controls {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.nand-input-control {
+  display: grid;
+  gap: 7px;
+}
+
+.nand-input-label,
+.nand-output {
+  color: #545c51;
+  font-size: 10px;
+}
+
+.nand-input-segmented {
+  display: flex;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.nand-input-segmented button {
+  min-width: 38px;
+  padding: 7px 10px;
+  border: 0;
+  background: transparent;
+  color: #545c51;
+  cursor: pointer;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.nand-input-segmented button + button {
+  border-left: 1px solid var(--line);
+}
+
+.nand-input-segmented button[aria-pressed="true"] {
+  background: #e9efe3;
+  color: #4b7140;
+}
+
+.nand-output {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.nand-output output {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #f1f3ed;
+  color: #4b7140;
+  font-family: var(--mono);
+  font-size: 16px;
+}
+
+.nand-output small {
+  color: #70766e;
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.06em;
+}
+
+.nand-circuit {
+  display: block;
+  width: min(100%, 740px);
+  height: auto;
+  margin: 0 auto;
+  padding: 14px 16px 8px;
+  overflow: visible;
+}
+
+.nand-wire,
+.nand-input-wire {
+  fill: none;
+  stroke: #858b80;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nand-input-wire {
+  stroke-width: 2.5;
+}
+
+.nand-active-wire {
+  fill: none;
+  stroke: #75bb55;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nand-gate {
+  stroke: #646c61;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.nand-pmos-bubble {
+  fill: var(--paper);
+  stroke: #646c61;
+  stroke-width: 2.5;
+}
+
+.nand-input-junction {
+  fill: #858b80;
+}
+
+.nand-channel {
+  stroke: #aeb3a9;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.nand-channel-on {
+  stroke: #75bb55;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.nand-output-node {
+  fill: #858b80;
+}
+
+.nand-output-node.is-high {
+  fill: #75bb55;
+  stroke: var(--paper);
+  stroke-width: 2;
+}
+
+.nand-ground {
+  fill: none;
+  stroke: #858b80;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.nand-port-label,
+.nand-input-value,
+.nand-device-label {
+  fill: #70766e;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+
+.nand-device-label {
+  font-size: 9px;
+}
+
+.nand-gate-explanation {
+  margin: 0;
+  padding: 0 24px 22px;
+  color: #545c51;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .nand-gate-controls {
+    gap: 16px;
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .nand-gate-explanation {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+}
