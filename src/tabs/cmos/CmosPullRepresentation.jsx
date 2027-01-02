@@ -38,7 +38,7 @@ export default function CmosPullRepresentation({ type, input }) {
         {isConnected && <line className="cmos-combined-channel-on" x1="180" y1="100" x2="180" y2="150" />}
         {!isPullUp && <path className="cmos-combined-ground" d="M162 216 H198 M168 224 H192 M175 232 H185" />}
 
-        <text className="cmos-combined-input-label" x="20" y="116">INPUT {input}</text>
+        <text className="cmos-combined-input-label" x="12" y="131">INPUT {input}</text>
         <text className="cmos-combined-port-label" x="180" y="32" textAnchor="middle">{upperLabel}</text>
         <text className={`cmos-combined-state${isConnected ? ' is-on' : ''}`} x="230" y="130">{device} · {isConnected ? 'ON' : 'OFF'}</text>
         <text className="cmos-combined-port-label" x="180" y="246" textAnchor="middle">{lowerLabel}</text>
