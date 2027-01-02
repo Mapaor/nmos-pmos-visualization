@@ -45,10 +45,12 @@ export default function CmosCombinedCircuit() {
         {pmosOn && <path className="cmos-combined-active-wire" d="M270 55 V110 M270 160 V210 H420" />}
         {nmosOn && <path className="cmos-combined-active-wire" d="M270 210 H420 M270 210 V250 M270 300 V376" />}
 
-        <path className="cmos-combined-input-wire" d="M100 135 V275 M80 210 H100 M100 135 H220 M100 275 H220" />
-        <circle className="cmos-combined-node" cx="100" cy="135" r="4" />
+        <path className="cmos-combined-input-wire" d="M100 135 V275 M60 210 H100 M100 135 H220 M100 275 H220" />
+
+        <text className="cmos-combined-input-label" x="90" y="135" textAnchor="end">{input}</text>
         <circle className="cmos-combined-node" cx="100" cy="210" r="4" />
-        <circle className="cmos-combined-node" cx="100" cy="275" r="4" />
+
+        <text className="cmos-combined-input-label" x="90" y="275" textAnchor="end">{input}</text>
 
         <line className="cmos-combined-gate" x1="220" y1="110" x2="220" y2="160" />
         <circle className="cmos-combined-gate-bubble" cx="235" cy="135" r="7" />
@@ -65,11 +67,11 @@ export default function CmosCombinedCircuit() {
         <text className="cmos-combined-port-label" x="345" y="60">VDD</text>
         <text className="cmos-combined-input-label" x="14" y="215">INPUT {input}</text>
 
-        <text className="cmos-combined-device-label" x="310" y="132">PMOS</text>
-        <text className={`cmos-combined-state${pmosOn ? ' is-on' : ''}`} x="310" y="150">{pmosOn ? 'ON' : 'OFF'}</text>
+        <text className="cmos-combined-device-label" x="295" y="132">PMOS</text>
+        <text className={`cmos-combined-state${pmosOn ? ' is-on' : ''}`} x="295" y="150">{pmosOn ? 'ON' : 'OFF'}</text>
 
-        <text className="cmos-combined-device-label" x="310" y="272">NMOS</text>
-        <text className={`cmos-combined-state${nmosOn ? ' is-on' : ''}`} x="310" y="290">{nmosOn ? 'ON' : 'OFF'}</text>
+        <text className="cmos-combined-device-label" x="295" y="272">NMOS</text>
+        <text className={`cmos-combined-state${nmosOn ? ' is-on' : ''}`} x="295" y="290">{nmosOn ? 'ON' : 'OFF'}</text>
         <text className="cmos-combined-port-label" x="435" y="215">OUTPUT {output}</text>
         <text className="cmos-combined-port-label" x="307" y="385">GND</text>
       </svg>
