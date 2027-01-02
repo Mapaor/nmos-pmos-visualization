@@ -98,7 +98,23 @@ export default function NorGateTab() {
         <text className="nor-device-label" x="400" y="302">NMOS B</text>
       </svg>
 
-      <p className="nor-gate-explanation">Both inputs must be low to turn on the series PMOS path and pull the output high. Either high input turns on its NMOS and creates a parallel path to ground. Green channels show transistors that are on; green wires trace a complete path from VDD or to ground.</p>
+      <div className="nor-gate-explanation">
+        <p className="tutorial-kicker">HOW IT WORKS</p>
+        <p>When both inputs are 0, the series PMOS transistors turn on and pull the output up to 1. When either input is 1, its NMOS turns on and creates a parallel path to ground, pulling the output down to 0. NOR means NOT OR: the output is the opposite of OR. Green channels show transistors that are on; green wires trace a complete path from VDD or to ground.</p>
+      </div>
+      <div className="nor-gate-symbol-wrap">
+        <p className="tutorial-kicker">LOGIC SYMBOL</p>
+        <svg className="nor-gate-symbol" viewBox="0 0 360 120" role="img" aria-labelledby="nor-symbol-title nor-symbol-description">
+          <title id="nor-symbol-title">NOR gate logic symbol</title>
+          <desc id="nor-symbol-description">An OR gate with a curved input side, a pointed output side, and a small circle at its output representing inversion. The output is NOT (A OR B).</desc>
+          <path d="M55 40 H116.5 M55 80 H116.5 M222 60 H250" />
+          <path d="M106 20 Q160 20 198 60 Q160 100 106 100 Q134 60 106 20 Z" />
+          <circle cx="210" cy="60" r="12" />
+          <text x="35" y="45" textAnchor="end">A</text>
+          <text x="35" y="85" textAnchor="end">B</text>
+          <text x="260" y="65">NOT (A OR B)</text>
+        </svg>
+      </div>
     </section>
   );
 }

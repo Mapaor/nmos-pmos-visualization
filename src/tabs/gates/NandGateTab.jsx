@@ -96,7 +96,23 @@ export default function NandGateTab() {
         <text className="nand-device-label" x="325" y="365">NMOS B</text>
       </svg>
 
-      <p className="nand-gate-explanation">Either low input turns on a PMOS path to the output. Both inputs must be high to complete the NMOS path to ground. Green channels show transistors that are on; green wires trace the complete path to the output.</p>
+      <div className="nand-gate-explanation">
+        <p className="tutorial-kicker">HOW IT WORKS</p>
+        <p>When either input is 0, a parallel PMOS path turns on and pulls the output up to 1. Only when both inputs are 1 do the series NMOS transistors complete a path to ground, pulling the output down to 0. NAND means NOT AND: the output is the opposite of AND. Green channels show transistors that are on; green wires trace the complete path to the output.</p>
+      </div>
+      <div className="nand-gate-symbol-wrap">
+        <p className="tutorial-kicker">LOGIC SYMBOL</p>
+        <svg className="nand-gate-symbol" viewBox="0 0 360 120" role="img" aria-labelledby="nand-symbol-title nand-symbol-description">
+          <title id="nand-symbol-title">NAND gate logic symbol</title>
+          <desc id="nand-symbol-description">An AND gate with a flat input side, a rounded output side, and a small circle at its output representing inversion. The output is NOT (A AND B).</desc>
+          <path d="M55 40 H112 M55 80 H112 M216 60 H250" />
+          <path d="M112 20 H152 A40 40 0 0 1 152 100 H112 Z" />
+          <circle cx="204" cy="60" r="12" />
+          <text x="35" y="45" textAnchor="end">A</text>
+          <text x="35" y="85" textAnchor="end">B</text>
+          <text x="260" y="65">NOT (A AND B)</text>
+        </svg>
+      </div>
     </section>
   );
 }
