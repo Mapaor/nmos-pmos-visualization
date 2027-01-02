@@ -54,11 +54,12 @@ export default function CmosPmosLogicSwitch({ gateVoltage, drainVoltage = 0, onG
           <text x="480" y="196" textAnchor="middle" className="particle-part-label">GATE</text>
           <text x="430" y="244" textAnchor="end" className="gate-voltage-label discrete-switch-voltage-label">INPUT = {gateDisplayValue}</text>
 
-          <text x="530" y="154" textAnchor="middle" className="terminal-label">DRAIN</text>
-          <text x="530" y="272" textAnchor="middle" className="terminal-label">SOURCE</text>
+          <text x="530" y="154" textAnchor="middle" className="terminal-label">SOURCE</text>
+          <text x="530" y="272" textAnchor="middle" className="terminal-label">DRAIN</text>
 
 
           <circle cx="610" cy="285" r="4" className={`particle-junction-dot${conducting ? ' junction-conducting' : ''}`} />
+          <text x="620" y="289" className="gate-voltage-label">OUTPUT = {channelFormed ? '1' : '0'}</text>
           
 
 
@@ -69,7 +70,6 @@ export default function CmosPmosLogicSwitch({ gateVoltage, drainVoltage = 0, onG
           <line x1="590" y1="165" x2="590" y2="128" className="current-direction" markerEnd="url(#pmos-current-arrow)" />
           <line x1="610" y1="165" x2="610" y2="128" className="hole-direction" markerEnd="url(#pmos-hole-arrow)" />
           <circle cx="610" cy="134" r="4" className={`particle-junction-dot${conducting ? ' junction-conducting' : ''}`} />
-          <text x="620" y="138" className="gate-voltage-label">OUTPUT = {channelFormed ? '1' : '0'}</text>
           <text x="630" y="145" className="current-label pmos-direction-label">CONVENTIONAL CURRENT · S → D</text>
           <text x="630" y="158" className="hole-label pmos-direction-label">HOLES · S → D</text>
         </svg>
