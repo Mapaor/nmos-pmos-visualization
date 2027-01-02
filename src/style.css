@@ -38,16 +38,22 @@ button {
 }
 .tutorial-logo {
   font-family: Arial, sans-serif;
-  text-decoration: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
   color: var(--ink);
   font-size: 16px;
   font-weight: 800;
   letter-spacing: -0.07em;
+  word-spacing: -0.08em;
 }
-.tutorial-logo span {
-  font-weight: 500;
+.tutorial-logo-number {
+  color: var(--green-ink);
+  font-size: 1em;
+  font-weight: 800;
+}
+.tutorial-logo-logic {
   color: #7e847a;
-  margin-left: 3px;
+  font-weight: 500;
 }
 .tutorial-header-right {
   display: flex;
@@ -158,6 +164,57 @@ button {
   outline: 2px solid #81c760;
   outline-offset: 2px;
 }
+.resource-page {
+  min-height: 390px;
+  padding: 28px 0 44px;
+  max-width: 760px;
+}
+.resource-page h2 {
+  margin: 8px 0 12px;
+  font-size: 26px;
+  letter-spacing: -0.03em;
+}
+.resource-page > p:not(.tutorial-kicker),
+.resource-item > p {
+  max-width: 620px;
+  color: #70766e;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.resource-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  color: var(--green-ink);
+  font-size: 12px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  text-decoration-color: #b6d5a5;
+  text-underline-offset: 4px;
+}
+.resource-link:hover {
+  color: var(--ink);
+}
+.resource-link:focus-visible {
+  outline: 2px solid var(--green-ink);
+  outline-offset: 4px;
+}
+.resource-list {
+  margin-top: 20px;
+}
+.resource-item + .resource-item {
+  margin-top: 20px;
+}
+.resource-item h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+.resource-item > p {
+  margin: 8px 0;
+}
+
 .blank-concept-tab {
   min-height: 390px;
 }

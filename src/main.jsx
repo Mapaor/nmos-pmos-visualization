@@ -35,8 +35,11 @@ import NotGateTab from './tabs/gates/NotGateTab';
 import NandGateTab from './tabs/gates/NandGateTab';
 import NorGateTab from './tabs/gates/NorGateTab';
 import AllGatesTab from './tabs/gates/AllGatesTab';
+import SemiconductorPhysicsTab from './tabs/other/SemiconductorPhysicsTab';
+import ComplexCircuitsTab from './tabs/other/ComplexCircuitsTab';
 
 const tabs = [
+  { id: 'semiconductor-physics', name: 'Semiconductor Physics', tag: 'SEMICONDUCTOR FUNDAMENTALS' },
   { id: 'nmos', name: 'NMOS', tag: 'ONE TRANSISTOR' },
   { id: 'pmos', name: 'PMOS', tag: 'ONE TRANSISTOR' },
 
@@ -45,6 +48,7 @@ const tabs = [
   { id: 'nand', name: 'NAND gate', tag: 'FOUR TRANSISTORS' },
   { id: 'nor', name: 'NOR gate', tag: 'FOUR TRANSISTORS' },
   { id: 'all-gates', name: 'All Gates', tag: 'COMBINING LOGIC GATES' },
+  { id: 'complex-circuits', name: 'Complex Circuits', tag: 'BEYOND LOGIC GATES' },
 ];
 
 const nmosViews = {
@@ -135,7 +139,7 @@ function carrierPositions(conducting, direction, count = 8, velocity = 1) {
 function App() {
   const [activeTab, setActiveTab] = useState('nmos');
   const [transistorGroup, setTransistorGroup] = useState('basic');
-  const [transistorView, setTransistorView] = useState('basic-gnd');
+  const [transistorView, setTransistorView] = useState('basic');
   const [nmosGateVoltage, setNmosGateVoltage] = useState(0.2);
   const [nmosDrainVoltage, setNmosDrainVoltage] = useState(0);
   const [pmosGateVoltage, setPmosGateVoltage] = useState(0);
@@ -149,7 +153,7 @@ function App() {
   return (
     <main className="tutorial-shell">
       <header className="tutorial-header">
-        <a className="tutorial-logo" href="#top">little<span>logic</span></a>
+        <a className="tutorial-logo" href="#top">transistors <span className="tutorial-logo-number">2</span> <span className="tutorial-logo-logic">gates</span></a>
         <div className="tutorial-header-right">
           <a
             className="github-link"
@@ -167,9 +171,8 @@ function App() {
       </header>
 
       <section className="tutorial-intro" id="top">
-        <p className="tutorial-kicker">BEFORE 0 AND 1 · BEFORE LOGIC</p>
         <h1>Logic gates.<br /><span>From transistors.</span></h1>
-        <p>Explore a transistor as a physical device first. A small gate voltage changes the channel; the battery and lamp make the result visible.</p>
+        <p>Explore a transistor as a physical device first, a small gate voltage creates a channel, then electrons can move through it. Understand how the transistor can be though of, how it can be simplified and schematizied. Then proceed onto learning how one can build logic gates from transistors.</p>
       </section>
 
       <nav className="concept-nav" aria-label="Learning path">
@@ -181,7 +184,7 @@ function App() {
             aria-current={activeTab === tab.id ? 'page' : undefined}
             onClick={() => setActiveTab(tab.id)}
           >
-            <span>{String(index + 1).padStart(2, '0')}</span>{tab.name}
+            <span>{String(index).padStart(2, '0')}</span>{tab.name}
           </button>
         ))}
       </nav>
@@ -253,12 +256,17 @@ function App() {
       {activeTab === 'nand' && <NandGateTab />}
       {activeTab === 'nor' && <NorGateTab />}
       {activeTab === 'all-gates' && <AllGatesTab />}
-      {!['nmos', 'pmos', 'cmos', 'not', 'nand', 'nor', 'all-gates'].includes(activeTab) && (
+      {activeTab === 'semiconductor-physics' && <SemiconductorPhysicsTab />}
+      {activeTab === 'complex-circuits' && <ComplexCircuitsTab />}
+      {!['semiconductor-physics', 'nmos', 'pmos', 'cmos', 'not', 'nand', 'nor', 'all-gates', 'complex-circuits'].includes(activeTab) && (
         <section className="blank-concept-tab" aria-label={`${selectedTab.name} lesson content`} />
       )}
 
 
-      <footer className="tutorial-footer"><span>littlelogic</span><span>FIRST PRINCIPLES, NO SHORTCUTS.</span></footer>
+      <footer className="tutorial-footer">
+        <span>For issues or questions: pardo.marti@gmail.com</span>
+        <span><a href="https://github.com/Mapaor/nmos-pmos-visualization" target="_blank" rel="noreferrer">SOURCE CODE</a></span>
+      </footer>
     </main>
   );
 }
