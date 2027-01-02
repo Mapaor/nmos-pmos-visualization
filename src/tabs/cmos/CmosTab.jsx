@@ -30,6 +30,12 @@ export default function CmosTab() {
           <CmosPullRepresentation type="up" input={pmosInput} />
         </div>
       </div>
+      <section className="cmos-power-panel" aria-labelledby="cmos-power-title">
+        <p className="tutorial-kicker">COMPLEMENTARY LOGIC</p>
+        <h2 id="cmos-power-title">The Power of CMOS</h2>
+        <p>PMOS and NMOS respond to opposite input levels. Together, they can pull an output high or low: the PMOS connects it to VDD when the input is 0, and the NMOS connects it to ground when the input is 1.</p>
+        <p>The inverter below is just the simplest example—one complementary pair implements NOT. Arrange more transistors in series and parallel to build NAND, NOR, AND, OR, and combinations that realize virtually any digital logic.</p>
+      </section>
       <CmosCombinedCircuit />
     </>
   );

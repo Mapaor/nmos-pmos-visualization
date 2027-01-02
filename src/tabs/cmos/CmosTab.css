@@ -1030,3 +1030,36 @@
     padding: 10px 4px 14px;
   }
 }
+
+.cmos-power-panel {
+  margin-top: 18px;
+  padding: 20px 24px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+.cmos-power-panel .tutorial-kicker {
+  margin: 0;
+}
+.cmos-power-panel h2 {
+  margin: 7px 0 10px;
+  font-size: 23px;
+  letter-spacing: -0.05em;
+}
+.cmos-power-panel p:not(.tutorial-kicker) {
+  max-width: 850px;
+  margin: 0 0 9px;
+  color: #70766e;
+  font-size: 11px;
+  line-height: 1.7;
+}
+.cmos-power-panel p:last-child {
+  margin-bottom: 0;
+}
+@media (max-width: 620px) {
+  .cmos-power-panel {
+    padding: 17px 14px;
+  }
+  .cmos-power-panel h2 {
+    font-size: 19px;
+  }
+}
