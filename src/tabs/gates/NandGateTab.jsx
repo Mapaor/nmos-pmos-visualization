@@ -59,7 +59,7 @@ export default function NandGateTab() {
         {output === 1 && <path className="nand-active-wire" d={pmosAOn ? 'M240 230 H670' : 'M310 230 H670'} />}
         {pullDownOn && <path className="nand-active-wire" d="M310 230 V285 M310 335 V375 M310 425 V465" />}
 
-        <path className="nand-input-wire" d="M-45 140 H186 M90 140 V310 H250 M434 140 H535 V400 H370 M535 400 H710" />
+        <path className="nand-input-wire" d="M-45 140 H186 M90 140 V310 H270 M434 140 H535 V400 H350 M535 400 H710" />
         <circle className="nand-input-junction" cx="90" cy="140" r="4" />
         <circle className="nand-input-junction" cx="535" cy="400" r="4" />
         <circle className="nand-pmos-bubble" cx="193" cy="140" r="7" />
@@ -73,11 +73,11 @@ export default function NandGateTab() {
         <line className="nand-channel" x1="380" y1="115" x2="380" y2="165" />
         {pmosBOn && <line className="nand-channel-on" x1="380" y1="115" x2="380" y2="165" />}
 
-        <line className="nand-gate" x1="250" y1="285" x2="250" y2="335" />
+        <line className="nand-gate" x1="270" y1="285" x2="270" y2="335" />
         <line className="nand-channel" x1="310" y1="285" x2="310" y2="335" />
         {nmosAOn && <line className="nand-channel-on" x1="310" y1="285" x2="310" y2="335" />}
 
-        <line className="nand-gate" x1="370" y1="375" x2="370" y2="425" />
+        <line className="nand-gate" x1="350" y1="375" x2="350" y2="425" />
         <line className="nand-channel" x1="310" y1="375" x2="310" y2="425" />
         {nmosBOn && <line className="nand-channel-on" x1="310" y1="375" x2="310" y2="425" />}
 
@@ -90,10 +90,10 @@ export default function NandGateTab() {
         <text className="nand-input-value" x="-45" y="130">INPUT A = {inputA}</text>
         <text className="nand-input-value" x="620" y="390">INPUT B = {inputB}</text>
 
-        <text className="nand-device-label" x="250" y="105">PMOS A</text>
+        <text className="nand-device-label" x="195" y="105">PMOS A</text>
         <text className="nand-device-label" x="390" y="105">PMOS B</text>
-        <text className="nand-device-label" x="325" y="315">NMOS A</text>
-        <text className="nand-device-label" x="325" y="405">NMOS B</text>
+        <text className="nand-device-label" x="260" y="275">NMOS A</text>
+        <text className="nand-device-label" x="325" y="365">NMOS B</text>
       </svg>
 
       <p className="nand-gate-explanation">Either low input turns on a PMOS path to the output. Both inputs must be high to complete the NMOS path to ground. Green channels show transistors that are on; green wires trace the complete path to the output.</p>
