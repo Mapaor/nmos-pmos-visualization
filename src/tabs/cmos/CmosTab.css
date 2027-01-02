@@ -749,3 +749,284 @@
     grid-template-columns: 1fr;
   }
 }
+
+.cmos-combined-panel {
+  margin-top: 18px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+.cmos-combined-heading {
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.cmos-combined-heading .tutorial-kicker {
+  margin: 0;
+}
+.cmos-combined-heading h2 {
+  margin: 7px 0 3px;
+  font-size: 23px;
+  letter-spacing: -0.05em;
+}
+.cmos-combined-heading > p:last-child {
+  margin: 0;
+  color: #70766e;
+  font-size: 11px;
+}
+.cmos-combined-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--line);
+}
+.cmos-combined-input-control {
+  width: min(260px, 100%);
+}
+.cmos-combined-input-control .slider-label {
+  margin-top: 0;
+}
+.cmos-combined-output {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #545c51;
+  font-size: 10px;
+}
+.cmos-combined-output output {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #f1f3ed;
+  color: #4b7140;
+  font-family: var(--mono);
+  font-size: 16px;
+}
+.cmos-combined-output small {
+  color: #70766e;
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.06em;
+}
+.cmos-combined-circuit {
+  display: block;
+  width: min(100%, 760px);
+  height: auto;
+  margin: 0 auto;
+  padding: 10px 16px 18px;
+  overflow: visible;
+}
+.cmos-combined-wire,
+.cmos-combined-input-wire {
+  fill: none;
+  stroke: #858b80;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cmos-combined-input-wire {
+  stroke-width: 2.5;
+}
+.cmos-combined-active-wire {
+  fill: none;
+  stroke: #75bb55;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cmos-combined-gate {
+  stroke: #646c61;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.cmos-combined-gate-bubble {
+  fill: var(--paper);
+  stroke: #646c61;
+  stroke-width: 2.5;
+}
+.cmos-combined-channel {
+  stroke: #aeb3a9;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.cmos-combined-channel-on {
+  stroke: #75bb55;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.cmos-combined-node,
+.cmos-combined-output-node {
+  fill: #858b80;
+}
+.cmos-combined-output-node {
+  fill: #75bb55;
+  stroke: var(--paper);
+  stroke-width: 2;
+}
+.cmos-combined-ground {
+  fill: none;
+  stroke: #858b80;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.cmos-combined-port-label,
+.cmos-combined-input-label,
+.cmos-combined-device-label,
+.cmos-combined-state {
+  fill: #70766e;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.05em;
+}
+.cmos-combined-input-label,
+.cmos-combined-port-label {
+  fill: #4b7140;
+  font-size: 11px;
+}
+.cmos-combined-device-label {
+  fill: #454d42;
+  font-size: 14px;
+  font-weight: 700;
+}
+.cmos-combined-state {
+  font-size: 10px;
+}
+.cmos-combined-state.is-on {
+  fill: #4b7140;
+}
+.cmos-transistor-column {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.cmos-pull-representation {
+  min-width: 0;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+.cmos-pull-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px 11px;
+  border-bottom: 1px solid var(--line);
+}
+.cmos-pull-heading .tutorial-kicker {
+  margin: 0;
+}
+.cmos-pull-heading h3 {
+  margin: 6px 0 3px;
+  font-size: 15px;
+  letter-spacing: -0.03em;
+}
+.cmos-pull-heading > div > p:last-child {
+  margin: 0;
+  color: #70766e;
+  font-size: 9px;
+}
+.cmos-pull-state {
+  flex: none;
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  color: #858b80;
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.06em;
+}
+.cmos-pull-state.is-on {
+  border-color: #b6d4a5;
+  color: #4b7140;
+  background: #f1f7ec;
+}
+.cmos-pull-diagram {
+  display: block;
+  width: min(100%, 360px);
+  height: auto;
+  margin: 0 auto;
+  padding: 8px 10px 12px;
+  box-sizing: border-box;
+}
+.cmos-pull-wire,
+.cmos-pull-control {
+  fill: none;
+  stroke: #858b80;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cmos-pull-control {
+  stroke-width: 2;
+  stroke-dasharray: 4 4;
+}
+.cmos-pull-wire-active {
+  fill: none;
+  stroke: #75bb55;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.cmos-pull-contact {
+  stroke: #646c61;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.cmos-pull-node {
+  fill: #646c61;
+}
+.cmos-pull-switch-lever {
+  stroke: #646c61;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.cmos-pull-switch-closed {
+  stroke: #75bb55;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.cmos-pull-ground {
+  fill: none;
+  stroke: #858b80;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.cmos-pull-input-label,
+.cmos-pull-terminal-label {
+  fill: #4b7140;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+.cmos-pull-terminal-label {
+  font-size: 9px;
+}
+@media (max-width: 620px) {
+  .cmos-pull-heading {
+    padding: 12px;
+  }
+  .cmos-pull-heading h3 {
+    font-size: 14px;
+  }
+  .cmos-combined-heading {
+    padding: 17px 14px;
+  }
+  .cmos-combined-heading h2 {
+    font-size: 19px;
+  }
+  .cmos-combined-controls {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 14px;
+    padding: 14px;
+  }
+  .cmos-combined-input-control {
+    width: 100%;
+  }
+  .cmos-combined-circuit {
+    padding: 10px 4px 14px;
+  }
+}
