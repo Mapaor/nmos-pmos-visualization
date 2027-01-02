@@ -17,7 +17,7 @@ export default function PmosConnectedSimplifiedGndTab({ gateVoltage, drainVoltag
   const lampIntensity = conducting ? 0.3 + 0.7 * Math.min(1, Math.max(0, (Math.abs(drainBias) - 0.05) / (drainSaturation - 0.05))) ** 1.8 : 0;
 
   return <section className="particle-lesson pmos-tab">
-    <div className="particle-heading"><div><p className="tutorial-kicker">P-CHANNEL MOSFET · PHYSICAL PICTURE</p><h2>PMOS: build a channel</h2><p>Increase the negative gate-to-source voltage and watch the path appear.</p></div><span className="particle-step">ONE TRANSISTOR</span></div>
+    <div className="particle-heading"><div><p className="tutorial-kicker">P-CHANNEL MOSFET · PHYSICAL PICTURE</p><h2>PMOS: P-channel</h2><p>Increase the negative gate-to-source voltage and watch the path appear.</p></div><span className="particle-step">ONE TRANSISTOR</span></div>
     <div className="particle-layout">
       <div className="particle-stage">
         <svg className="particle-circuit" viewBox="0 0 760 470" role="img" aria-label={`PMOS transistor. Gate-to-source voltage is negative ${Math.round(gateVoltage * 100)} percent; drain-to-source voltage ${Math.round(drainBias * 100)} percent. ${conducting ? 'Channel conducts.' : 'No current flows.'}`}>

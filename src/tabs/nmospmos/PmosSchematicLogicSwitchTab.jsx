@@ -20,7 +20,7 @@ export default function PmosSchematicLogicSwitchTab({ gateVoltage, drainVoltage,
 
 
   return <section className="particle-lesson pmos-tab schematic-transistor-view show-schematic-corner-controls">
-    <div className="particle-heading"><div><p className="tutorial-kicker">P-CHANNEL MOSFET · PHYSICAL PICTURE</p><h2>PMOS: build a channel</h2><p>Increase the negative gate-to-source voltage and watch the path appear.</p></div><span className="particle-step">ONE TRANSISTOR</span></div>
+    <div className="particle-heading"><div><p className="tutorial-kicker">P-CHANNEL MOSFET · PHYSICAL PICTURE</p><h2>PMOS: P-channel</h2><p>Increase the negative gate-to-source voltage and watch the path appear.</p></div><span className="particle-step">ONE TRANSISTOR</span></div>
     <div className="particle-layout">
       <div className="particle-stage">
         <svg className="particle-circuit" viewBox="0 0 760 470" role="img" aria-label={`PMOS transistor. Gate-to-source voltage is negative ${Math.round(discreteGateVoltage * 100)} percent; drain-to-source voltage ${Math.round(drainBias * 100)} percent. ${conducting ? 'Channel conducts.' : 'No current flows.'}`}>

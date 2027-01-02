@@ -86,7 +86,7 @@ button {
   color: var(--muted);
 }
 .tutorial-intro {
-  padding: 48px 0 28px;
+  padding: 32px 0 28px;
   max-width: 680px;
 }
 .tutorial-intro h1 {
@@ -252,7 +252,7 @@ button {
     font-size: 15px;
   }
   .tutorial-intro {
-    padding: 38px 0 22px;
+    padding: 26px 0 22px;
   }
   .tutorial-intro h1 {
     font-size: 44px;

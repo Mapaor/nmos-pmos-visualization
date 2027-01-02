@@ -15,7 +15,7 @@ export default function NmosEquivalentGndTab({ gateVoltage, drainVoltage, onGate
   const lampIntensity = conducting ? 0.3 + 0.7 * Math.min(1, Math.max(0, (drainVoltage - 0.05) / (0.6 - 0.05))) ** 1.8 : 0;
 
   return <section className="particle-lesson nmos-tab">
-    <div className="particle-heading"><div><p className="tutorial-kicker">N-CHANNEL MOSFET · PHYSICAL PICTURE</p><h2>NMOS: build a channel</h2><p>Raise the gate control and watch the path appear.</p></div><span className="particle-step">ONE TRANSISTOR</span></div>
+    <div className="particle-heading"><div><p className="tutorial-kicker">N-CHANNEL MOSFET · PHYSICAL PICTURE</p><h2>NMOS: N-channel</h2><p>Raise the gate voltage and watch the channel appear. Raise the supply voltage and watch the carriers move.</p></div><span className="particle-step">ONE TRANSISTOR</span></div>
     <div className="particle-layout">
       <div className="particle-stage">
         <svg className="particle-circuit" viewBox="0 0 760 470" role="img" aria-label={`NMOS transistor. Gate to source voltage ${Math.round(gateVoltage * 100)} percent; drain to source voltage ${Math.round(drainVoltage * 100)} percent. ${conducting ? 'Channel conducts.' : 'No current flows.'}`}>
