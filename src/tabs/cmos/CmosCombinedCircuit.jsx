@@ -34,41 +34,42 @@ export default function CmosCombinedCircuit() {
 
       <svg
         className="cmos-combined-circuit"
-        viewBox="0 0 760 500"
+        viewBox="0 0 580 440"
         role="img"
         aria-label={`CMOS inverter. Input ${input}. PMOS ${pmosOn ? 'on' : 'off'}, NMOS ${nmosOn ? 'on' : 'off'}, output ${output}.`}
       >
         <title>CMOS inverter circuit</title>
         <desc>A PMOS connects the output to VDD when the shared input is low. An NMOS connects the output to ground when the shared input is high.</desc>
 
-        <path className="cmos-combined-wire" d="M330 72 H430 M380 72 V180 M380 240 V290 H575 M380 290 V340 M380 400 V430" />
-        {pmosOn && <path className="cmos-combined-active-wire" d="M380 72 V180 M380 240 V290" />}
-        {nmosOn && <path className="cmos-combined-active-wire" d="M380 290 V340 M380 400 V430" />}
+        <path className="cmos-combined-wire" d="M220 55 H320 M270 55 V110 M270 160 V205 H450 M270 205 V250 M270 300 V360" />
+        {pmosOn && <path className="cmos-combined-active-wire" d="M270 55 V110 M270 160 V205" />}
+        {nmosOn && <path className="cmos-combined-active-wire" d="M270 205 V250 M270 300 V360" />}
 
-        <path className="cmos-combined-input-wire" d="M145 210 V370 M80 290 H145 M145 210 H330 M145 370 H330" />
-        <circle className="cmos-combined-node" cx="145" cy="210" r="4" />
-        <circle className="cmos-combined-node" cx="145" cy="370" r="4" />
+        <path className="cmos-combined-input-wire" d="M100 135 V285 M80 210 H100 M100 135 H220 M100 285 H220" />
+        <circle className="cmos-combined-node" cx="100" cy="135" r="4" />
+        <circle className="cmos-combined-node" cx="100" cy="210" r="4" />
+        <circle className="cmos-combined-node" cx="100" cy="285" r="4" />
 
-        <line className="cmos-combined-gate" x1="330" y1="180" x2="330" y2="240" />
-        <circle className="cmos-combined-gate-bubble" cx="347" cy="210" r="8" />
-        <line className="cmos-combined-channel" x1="380" y1="180" x2="380" y2="240" />
-        {pmosOn && <line className="cmos-combined-channel-on" x1="380" y1="180" x2="380" y2="240" />}
+        <line className="cmos-combined-gate" x1="220" y1="110" x2="220" y2="160" />
+        <circle className="cmos-combined-gate-bubble" cx="235" cy="135" r="7" />
+        <line className="cmos-combined-channel" x1="270" y1="110" x2="270" y2="160" />
+        {pmosOn && <line className="cmos-combined-channel-on" x1="270" y1="110" x2="270" y2="160" />}
 
-        <line className="cmos-combined-gate" x1="330" y1="340" x2="330" y2="400" />
-        <line className="cmos-combined-channel" x1="380" y1="340" x2="380" y2="400" />
-        {nmosOn && <line className="cmos-combined-channel-on" x1="380" y1="340" x2="380" y2="400" />}
+        <line className="cmos-combined-gate" x1="220" y1="250" x2="220" y2="300" />
+        <line className="cmos-combined-channel" x1="270" y1="250" x2="270" y2="300" />
+        {nmosOn && <line className="cmos-combined-channel-on" x1="270" y1="250" x2="270" y2="300" />}
 
-        <circle className="cmos-combined-output-node" cx="380" cy="290" r="5" />
-        <path className="cmos-combined-ground" d="M356 446 H404 M363 454 H397 M371 462 H389" />
+        <circle className="cmos-combined-output-node" cx="270" cy="205" r="5" />
+        <path className="cmos-combined-ground" d="M246 376 H294 M253 384 H287 M261 392 H279" />
 
-        <text className="cmos-combined-port-label" x="455" y="78">VDD</text>
-        <text className="cmos-combined-input-label" x="24" y="295">INPUT {input}</text>
-        <text className="cmos-combined-device-label" x="470" y="202">PMOS</text>
-        <text className={`cmos-combined-state${pmosOn ? ' is-on' : ''}`} x="470" y="222">{pmosOn ? 'ON' : 'OFF'}</text>
-        <text className="cmos-combined-device-label" x="470" y="362">NMOS</text>
-        <text className={`cmos-combined-state${nmosOn ? ' is-on' : ''}`} x="470" y="382">{nmosOn ? 'ON' : 'OFF'}</text>
-        <text className="cmos-combined-port-label" x="595" y="295">OUTPUT {output}</text>
-        <text className="cmos-combined-port-label" x="416" y="466">GND</text>
+        <text className="cmos-combined-port-label" x="345" y="60">VDD</text>
+        <text className="cmos-combined-input-label" x="14" y="215">INPUT {input}</text>
+        <text className="cmos-combined-device-label" x="330" y="132">PMOS</text>
+        <text className={`cmos-combined-state${pmosOn ? ' is-on' : ''}`} x="330" y="150">{pmosOn ? 'ON' : 'OFF'}</text>
+        <text className="cmos-combined-device-label" x="330" y="272">NMOS</text>
+        <text className={`cmos-combined-state${nmosOn ? ' is-on' : ''}`} x="330" y="290">{nmosOn ? 'ON' : 'OFF'}</text>
+        <text className="cmos-combined-port-label" x="465" y="210">OUTPUT {output}</text>
+        <text className="cmos-combined-port-label" x="307" y="385">GND</text>
       </svg>
     </section>
   );

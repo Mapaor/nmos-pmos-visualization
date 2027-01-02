@@ -813,7 +813,7 @@
 }
 .cmos-combined-circuit {
   display: block;
-  width: min(100%, 760px);
+  width: min(100%, 580px);
   height: auto;
   margin: 0 auto;
   padding: 10px 16px 18px;
@@ -952,58 +952,7 @@
   padding: 8px 10px 12px;
   box-sizing: border-box;
 }
-.cmos-pull-wire,
-.cmos-pull-control {
-  fill: none;
-  stroke: #858b80;
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.cmos-pull-control {
-  stroke-width: 2;
-  stroke-dasharray: 4 4;
-}
-.cmos-pull-wire-active {
-  fill: none;
-  stroke: #75bb55;
-  stroke-width: 4;
-  stroke-linecap: round;
-}
-.cmos-pull-contact {
-  stroke: #646c61;
-  stroke-width: 3;
-  stroke-linecap: round;
-}
-.cmos-pull-node {
-  fill: #646c61;
-}
-.cmos-pull-switch-lever {
-  stroke: #646c61;
-  stroke-width: 3;
-  stroke-linecap: round;
-}
-.cmos-pull-switch-closed {
-  stroke: #75bb55;
-  stroke-width: 4;
-  stroke-linecap: round;
-}
-.cmos-pull-ground {
-  fill: none;
-  stroke: #858b80;
-  stroke-width: 2;
-  stroke-linecap: round;
-}
-.cmos-pull-input-label,
-.cmos-pull-terminal-label {
-  fill: #4b7140;
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.04em;
-}
-.cmos-pull-terminal-label {
-  font-size: 9px;
-}
+
 @media (max-width: 620px) {
   .cmos-pull-heading {
     padding: 12px;
