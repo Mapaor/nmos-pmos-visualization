@@ -1,2 +1,2 @@
 # Online Website
-https://transistors2logicgates.vercel.app/
+https://transistors2gates.vercel.app/
