@@ -33,7 +33,7 @@ export default function CmosPullRepresentation({ type, input }) {
         {isConnected && <path className="cmos-combined-active-wire" d="M180 46 V100 M180 150 V212" />}
         <path className="cmos-combined-input-wire" d="M68 126 H140" />
         <line className="cmos-combined-gate" x1="140" y1="100" x2="140" y2="150" />
-        {isPullUp && <circle className="cmos-combined-gate-bubble" cx="155" cy="126" r="7" />}
+        {isPullUp && <circle className="cmos-combined-gate-bubble" cx="132" cy="126" r="7" />}
         <line className="cmos-combined-channel" x1="180" y1="100" x2="180" y2="150" />
         {isConnected && <line className="cmos-combined-channel-on" x1="180" y1="100" x2="180" y2="150" />}
         {!isPullUp && <path className="cmos-combined-ground" d="M162 216 H198 M168 224 H192 M175 232 H185" />}
