@@ -31,6 +31,7 @@ import PmosEquivalentTab from './tabs/nmospmos/PmosEquivalentTab';
 import PmosEquivalentGndTab from './tabs/nmospmos/PmosEquivalentGndTab';
 import PullUpTab from './tabs/pullupdown/PullUpTab';
 import PullDownTab from './tabs/pullupdown/PullDownTab';
+import CmosTab from './tabs/cmos/CmosTab';
 
 const tabs = [
   { id: 'nmos', name: 'NMOS', tag: 'ONE TRANSISTOR' },
@@ -245,17 +246,12 @@ function App() {
       )}
       {activeTab === 'pull-up' && <PullUpTab />}
       {activeTab === 'pull-down' && <PullDownTab />}
-      {!['nmos', 'pmos', 'pull-up', 'pull-down'].includes(activeTab) && (
+      {activeTab === 'cmos' && <CmosTab />}
+      {!['nmos', 'pmos', 'pull-up', 'pull-down', 'cmos'].includes(activeTab) && (
         <section className="blank-concept-tab" aria-label={`${selectedTab.name} lesson content`} />
       )}
 
-      <section className="bottom-up-note">
-        <span className="tutorial-kicker">FROM PHYSICS TO LOGIC</span>
-        <div>
-          <p>A transistor gate controls an electric field. That field changes whether a conducting channel exists. Many microscopic electrons moving through a complete path create current; only later do circuits interpret the resulting voltage as 0 or 1.</p>
-          <span>FIELD → CHANNEL → ELECTRON FLOW → VOLTAGE → LOGIC</span>
-        </div>
-      </section>
+
       <footer className="tutorial-footer"><span>littlelogic</span><span>FIRST PRINCIPLES, NO SHORTCUTS.</span></footer>
     </main>
   );
