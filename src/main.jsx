@@ -29,15 +29,13 @@ import PmosBasicSimplifiedGndTab from './tabs/nmospmos/PmosBasicSimplifiedGndTab
 import PmosConnectedTab from './tabs/nmospmos/PmosConnectedTab';
 import PmosEquivalentTab from './tabs/nmospmos/PmosEquivalentTab';
 import PmosEquivalentGndTab from './tabs/nmospmos/PmosEquivalentGndTab';
-import PullUpTab from './tabs/pullupdown/PullUpTab';
-import PullDownTab from './tabs/pullupdown/PullDownTab';
+
 import CmosTab from './tabs/cmos/CmosTab';
 
 const tabs = [
   { id: 'nmos', name: 'NMOS', tag: 'ONE TRANSISTOR' },
   { id: 'pmos', name: 'PMOS', tag: 'ONE TRANSISTOR' },
-  { id: 'pull-up', name: 'Pull-Up', tag: 'PMOS NETWORK' },
-  { id: 'pull-down', name: 'Pull-Down', tag: 'NMOS NETWORK' },
+
   { id: 'cmos', name: 'CMOS', tag: 'COMPLEMENTARY NETWORK' },
   { id: 'not', name: 'NOT gate', tag: 'TWO TRANSISTORS' },
   { id: 'nand', name: 'NAND gate', tag: 'FOUR TRANSISTORS' },
@@ -244,10 +242,9 @@ function App() {
           showSchematicCornerControls={transistorGroup === 'schematic'}
         />
       )}
-      {activeTab === 'pull-up' && <PullUpTab />}
-      {activeTab === 'pull-down' && <PullDownTab />}
+
       {activeTab === 'cmos' && <CmosTab />}
-      {!['nmos', 'pmos', 'pull-up', 'pull-down', 'cmos'].includes(activeTab) && (
+      {!['nmos', 'pmos', 'cmos'].includes(activeTab) && (
         <section className="blank-concept-tab" aria-label={`${selectedTab.name} lesson content`} />
       )}
 
